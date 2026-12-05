@@ -4,7 +4,6 @@ import {
   "moonbitstack/moonetcd",
   "moonbitstack/moonetcd/client",
   "moonbitstack/moonetcd/concurrency",
-  "moonbitlang/async",
 }
 
 pkgtype(kind: "executable")

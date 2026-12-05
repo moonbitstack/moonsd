@@ -392,8 +392,8 @@ impl WatchStream for GatewayWatchStream with fn close(self : GatewayWatchStream)
 /// Two byte strings one after the other.
 fn append(first : Bytes, second : Bytes) -> Bytes {
   let buffer = @buffer.Buffer()
-  buffer.write_bytes(first)
-  buffer.write_bytes(second)
+  buffer.write_bytesview(first)
+  buffer.write_bytesview(second)
   buffer.to_bytes()
 }
 

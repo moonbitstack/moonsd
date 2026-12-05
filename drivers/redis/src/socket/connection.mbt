@@ -150,7 +150,7 @@ pub impl @moonredis.RedisConn for Connection with fn execute_all(
 ) -> Array[@resp.RespValue] raise @moonredis.RedisError {
   let wire = @buffer.Buffer()
   for args in commands {
-    wire.write_bytes(@resp.resp_encode_command(args))
+    wire.write_bytesview(@resp.resp_encode_command(args))
   }
   write_bytes(self.conn, wire.to_bytes())
   let replies = []

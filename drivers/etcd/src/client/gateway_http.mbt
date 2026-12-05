@@ -167,7 +167,7 @@ pub async fn HttpConn::body(self : HttpConn) -> Bytes raise EtcdError {
   let buffer = @buffer.Buffer()
   for ;; {
     match self.next_event() {
-      Data(data) => buffer.write_bytes(data)
+      Data(data) => buffer.write_bytesview(data)
       End(_) => {
         // A message that ended cleanly leaves the connection reusable.
         self.reusable = true

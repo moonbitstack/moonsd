@@ -16,3 +16,14 @@ import {
 } for "test"
 
 max_concurrent_tests = 1
+
+// Work around upstream moonc v1.0.0-rc1 + moonbitlang/async@0.22.11 wasm-gc scheduler global type mismatch.
+
+warnings = "-unused_package"
+
+options(
+  targets: {
+    "hold_test.mbt": [ "native", "wasm", "js" ],
+    "moonsd_test.mbt": [ "native", "wasm", "js" ],
+  },
+)

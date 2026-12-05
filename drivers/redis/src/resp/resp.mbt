@@ -72,12 +72,12 @@ pub fn RespValue::encode_into(self : RespValue, buf : Buffer) -> Unit {
   match self {
     SimpleString(s) => {
       buf.write_byte(b'+')
-      buf.write_bytes(@utf8.encode(s))
+      buf.write_bytesview(@utf8.encode(s))
       resp_write_crlf(buf)
     }
     Error(s) => {
       buf.write_byte(b'-')
-      buf.write_bytes(@utf8.encode(s))
+      buf.write_bytesview(@utf8.encode(s))
       resp_write_crlf(buf)
     }
     Integer(n) => {
@@ -87,10 +87,10 @@ pub fn RespValue::encode_into(self : RespValue, buf : Buffer) -> Unit {
     BulkString(b) => {
       buf.write_byte(b'$')
       resp_write_int(buf, b.length().to_int64())
-      buf.write_bytes(b)
+      buf.write_bytesview(b)
       resp_write_crlf(buf)
     }
-    Null => buf.write_bytes(b"_\r\n")
+    Null => buf.write_bytesview(b"_\r\n")
     Array(items) => {
       buf.write_byte(b'*')
       resp_write_int(buf, items.length().to_int64())
@@ -98,28 +98,28 @@ pub fn RespValue::encode_into(self : RespValue, buf : Buffer) -> Unit {
         item.encode_into(buf)
       }
     }
-    Boolean(b) => buf.write_bytes(if b { b"#t\r\n" } else { b"#f\r\n" })
+    Boolean(b) => buf.write_bytesview(if b { b"#t\r\n" } else { b"#f\r\n" })
     Double(d) => {
       buf.write_byte(b',')
-      buf.write_bytes(@utf8.encode(encode_double(d)))
+      buf.write_bytesview(@utf8.encode(encode_double(d)))
       resp_write_crlf(buf)
     }
     BigNumber(s) => {
       buf.write_byte(b'(')
-      buf.write_bytes(@utf8.encode(s))
+      buf.write_bytesview(@utf8.encode(s))
       resp_write_crlf(buf)
     }
     BulkError(s) => {
       buf.write_byte(b'!')
       resp_write_int(buf, s.length().to_int64())
-      buf.write_bytes(@utf8.encode(s))
+      buf.write_bytesview(@utf8.encode(s))
       resp_write_crlf(buf)
     }
     VerbatimString(fmt, body) => {
       buf.write_byte(b'=')
       let encoded = @utf8.encode(fmt) + b":" + body
       resp_write_int(buf, encoded.length().to_int64())
-      buf.write_bytes(encoded)
+      buf.write_bytesview(encoded)
       resp_write_crlf(buf)
     }
     RespMap(pairs) => {
@@ -158,7 +158,7 @@ pub fn resp_encode_command(args : Array[Bytes]) -> Bytes {
   for arg in args {
     buf.write_byte(b'$')
     resp_write_int(buf, arg.length().to_int64())
-    buf.write_bytes(arg)
+    buf.write_bytesview(arg)
     resp_write_crlf(buf)
   }
   buf.to_bytes()
@@ -435,7 +435,7 @@ fn encode_double(d : Double) -> String {
 ///|
 /// Append a signed decimal integer to `buf`.
 fn resp_write_int(buf : Buffer, n : Int64) -> Unit {
-  buf.write_bytes(@utf8.encode(n.to_string()))
+  buf.write_bytesview(@utf8.encode(n.to_string()))
   resp_write_crlf(buf)
 }
 

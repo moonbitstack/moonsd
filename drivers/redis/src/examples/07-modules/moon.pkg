@@ -8,6 +8,5 @@ import {
   "moonbitstack/moonjson",
   "moonbitstack/moonredis",
   "moonbitstack/moonredis/socket",
-  "moonbitlang/async",
   "moonbitlang/core/json",
 }

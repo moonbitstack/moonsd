@@ -7,5 +7,4 @@ import {
   "moonbitstack/moonredis",
   "moonbitstack/moonredis/resp",
   "moonbitstack/moonredis/socket",
-  "moonbitlang/async",
 }

@@ -31,8 +31,8 @@ async fn gateway_connect() -> @client.Client? {
 /// `prefix` followed by `suffix`, as the key the gateway will base64 for the wire.
 fn key_of(prefix : Bytes, suffix : String) -> Bytes {
   let buffer = @buffer.Buffer()
-  buffer.write_bytes(prefix)
-  buffer.write_bytes(@utf8.encode(suffix))
+  buffer.write_bytesview(prefix)
+  buffer.write_bytesview(@utf8.encode(suffix))
   buffer.to_bytes()
 }
 
@@ -92,7 +92,7 @@ fn chunk(unit : String, times : Int32) -> String {
   let buffer = @buffer.Buffer()
   let piece = @utf8.encode(unit)
   for i = 0; i < times; i = i + 1 {
-    buffer.write_bytes(piece)
+    buffer.write_bytesview(piece)
   }
   @utf8.decode_lossy(buffer.to_bytes()[:])
 }
