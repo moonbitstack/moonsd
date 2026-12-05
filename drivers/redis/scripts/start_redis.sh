@@ -59,8 +59,13 @@ start 6379
 await "cli -p 6379 ping" 40
 
 ports=(7000 7001 7002 7003 7004 7005)
+cluster_args=(--cluster-enabled yes --cluster-config-file "nodes.conf" --cluster-node-timeout 2000)
+# Redis 8.12+ enables cluster-bus-port-protected-mode by default when tls-cluster is disabled.
+if command -v docker >/dev/null 2>&1; then
+  cluster_args+=(--cluster-bus-port-protected-mode no)
+fi
 for port in "${ports[@]}"; do
-  start "$port" --cluster-enabled yes --cluster-config-file "nodes.conf" --cluster-node-timeout 2000
+  start "$port" "${cluster_args[@]}"
   await "cli -p $port ping" 80
 done
 cli --cluster create "${ports[@]/#/127.0.0.1:}" --cluster-replicas 1 --cluster-yes
