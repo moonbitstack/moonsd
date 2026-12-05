@@ -21,6 +21,9 @@ await() {
     sleep 0.5
   done
   echo "timed out waiting for: $1" >&2
+  if command -v docker >/dev/null 2>&1; then
+    docker exec "$container" sh -c 'for f in /data/*/redis.log; do [ -f "$f" ] && echo "=== $f ===" && tail -n 30 "$f"; done' >&2 || true
+  fi
   return 1
 }
 
@@ -34,7 +37,9 @@ if command -v docker >/dev/null 2>&1; then
   # what adds `--loadmodule` for the four modules it ships, so every server goes through it.
   start() {
     docker exec "$container" sh -c "mkdir -p /data/$1 && chown -R redis:redis /data/$1"
-    docker exec -d "$container" /usr/local/bin/docker-entrypoint.sh redis-server \
+    local log="/data/$1/redis.log"
+    docker exec -d "$container" sh -c \
+      '/usr/local/bin/docker-entrypoint.sh "$@" >"$0" 2>&1' "$log" redis-server \
       --port "$1" --dir "/data/$1" --save "" --appendonly no "${@:2}"
   }
   cli() {
@@ -56,7 +61,7 @@ await "cli -p 6379 ping" 40
 ports=(7000 7001 7002 7003 7004 7005)
 for port in "${ports[@]}"; do
   start "$port" --cluster-enabled yes --cluster-config-file "nodes.conf" --cluster-node-timeout 2000
-  await "cli -p $port ping" 40
+  await "cli -p $port ping" 80
 done
 cli --cluster create "${ports[@]/#/127.0.0.1:}" --cluster-replicas 1 --cluster-yes
 for port in "${ports[@]}"; do
