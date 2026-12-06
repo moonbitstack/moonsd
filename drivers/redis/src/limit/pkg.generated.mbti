@@ -1,0 +1,62 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonredis/limit"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonredis",
+  "moonbitstack/moonward",
+}
+
+// Values
+pub let period_script : String
+
+pub let token_script : String
+
+// Errors
+
+// Types and methods
+pub struct PeriodLimit {
+  client : @moonredis.Client
+  script : @moonredis.Script
+  period_secs : Int32
+  quota : Int32
+  prefix : String
+}
+pub fn PeriodLimit::new(@moonredis.Client, period_secs~ : Int32, quota~ : Int32, prefix? : String) -> Self
+pub async fn PeriodLimit::take(Self, String) -> PeriodResult raise @moonredis.RedisError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PeriodResult {
+  PeriodAllowed
+  PeriodHitQuota
+  PeriodOverQuota
+}
+pub fn PeriodResult::equal(Self, Self) -> Bool
+pub fn PeriodResult::not_equal(Self, Self) -> Bool
+pub fn PeriodResult::to_repr(Self) -> @debug.Repr
+
+pub struct TokenLimit {
+  client : @moonredis.Client
+  script : @moonredis.Script
+  rate : Int32
+  burst : Int32
+  token_key : String
+  ts_key : String
+  rescue : @moonward.Bucket
+  mut alive : Bool
+  mut probing : Bool
+}
+pub async fn TokenLimit::allow(Self, Int64) -> Bool
+pub async fn TokenLimit::allow_n(Self, Int32, Int64) -> Bool
+pub fn TokenLimit::is_alive(Self) -> Bool
+pub fn TokenLimit::mark_alive(Self) -> Unit
+pub fn TokenLimit::mark_down(Self) -> Unit
+pub fn TokenLimit::new(@moonredis.Client, rate~ : Int32, burst~ : Int32, key~ : String) -> Self
+pub async fn TokenLimit::probe(Self) -> Bool
+pub async fn TokenLimit::probe_forever(Self, interval_ms? : Int32, report? : (Bool) -> Unit) -> Unit
+pub fn TokenLimit::probing(Self) -> Bool
+pub fn TokenLimit::rescue(Self) -> @moonward.Bucket
+
+// Type aliases
+
+// Traits
