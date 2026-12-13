@@ -37,3 +37,13 @@ pub fn Pool::put(self : Pool, conn : Connection) -> Unit {
 pub fn Pool::idle_count(self : Pool) -> Int32 {
   self.idle.length()
 }
+
+///|
+/// Convert `PoolOptions` into `@moonpool.Limits`.
+pub fn Pool::limits(self : Pool) -> @moonpool.Limits {
+  @moonpool.Limits::new(
+    size=self.options.pool.max_idle,
+    idle=self.options.pool.max_idle,
+    keep=@moonpool.forever,
+  )
+}

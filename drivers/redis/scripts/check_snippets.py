@@ -44,6 +44,7 @@ def packages(module, src, deps):
         found.setdefault(path.rsplit("/", 1)[-1], path)
     for dep in deps:
         found.setdefault(dep.rsplit("/", 1)[-1], dep)
+    for dep in deps:
         root = CAKES / dep
         if root.is_dir():
             mod = (root / "moon.mod").read_text(encoding="utf-8") if (root / "moon.mod").exists() else ""

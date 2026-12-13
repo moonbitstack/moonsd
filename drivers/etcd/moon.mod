@@ -1,6 +1,6 @@
 name = "moonbitstack/moonetcd"
 
-version = "0.2.3"
+version = "0.2.4"
 
 readme = "README.md"
 
@@ -46,12 +46,12 @@ keywords = [
 description = "An etcd v3 client for MoonBit."
 
 import {
-  "moonbitstack/moonjson@0.5.2",
+  "moonbitstack/moonjson@0.5.3",
   "moonbitstack/moonsd@0.2.3",
   "moonbitstack/moonrpc@0.22.5",
-  "moonbitstack/moonhttp@0.16.2",
-  "moonbitstack/moonnet@0.3.0",
-  "moonbitstack/moonbase@0.5.2",
+  "moonbitstack/moonhttp@0.16.3",
+  "moonbitstack/moonnet@0.4.0",
+  "moonbitstack/moonbase@0.5.3",
   "moonbitstack/mooncred@0.9.0",
   "moonbitstack/moontls@0.10.5",
   "moonbitlang/async@0.22.11",

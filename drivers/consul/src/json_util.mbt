@@ -337,45 +337,5 @@ pub fn parse_i64(s : StringView) -> Int64 {
 /// 3986 unreserved set. The input is encoded as UTF-8 first, so a name outside
 /// ASCII arrives at the agent as the bytes the agent expects.
 pub fn url_encode(s : String) -> String {
-  let mut out = ""
-  for byte in @utf8.encode(s) {
-    let code = byte.to_int()
-    let ok = (code >= 65 && code <= 90) ||
-      (code >= 97 && code <= 122) ||
-      (code >= 48 && code <= 57) ||
-      code == 45 ||
-      code == 46 ||
-      code == 95 ||
-      code == 126
-    if ok {
-      out = out + byte.to_char().to_string()
-    } else {
-      out = out + "%" + hex_digit(code / 16) + hex_digit(code % 16)
-    }
-  }
-  out
-}
-
-///|
-/// A single uppercase hex digit for `n` in `0..=15`.
-fn hex_digit(n : Int32) -> String {
-  match n {
-    0 => "0"
-    1 => "1"
-    2 => "2"
-    3 => "3"
-    4 => "4"
-    5 => "5"
-    6 => "6"
-    7 => "7"
-    8 => "8"
-    9 => "9"
-    10 => "A"
-    11 => "B"
-    12 => "C"
-    13 => "D"
-    14 => "E"
-    15 => "F"
-    _ => "0"
-  }
+  @moonurl.escape_text(s[:], kind=@moonurl.Kind::Bare)
 }

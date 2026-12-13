@@ -3,6 +3,7 @@ package "moonbitstack/moonredis/socket"
 
 import {
   "moonbitstack/moonnet/tcp",
+  "moonbitstack/moonpool",
   "moonbitstack/moonredis",
   "moonbitstack/moonredis/resp",
 }
@@ -29,6 +30,7 @@ pub struct Pool {
 }
 pub async fn Pool::get(Self) -> Connection raise @moonredis.RedisError
 pub fn Pool::idle_count(Self) -> Int32
+pub fn Pool::limits(Self) -> @moonpool.Limits
 pub fn Pool::new(@moonredis.ClientOptions) -> Self
 pub fn Pool::put(Self, Connection) -> Unit
 

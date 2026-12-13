@@ -5,6 +5,7 @@ import {
   "moonbitstack/moonredis",
   "moonbitstack/moonredis/resp",
   "moonbitstack/moonnet/tcp",
+  "moonbitstack/moonpool",
   "moonbitlang/async",
   "moonbitlang/core/buffer",
   "moonbitlang/core/encoding/utf8",
