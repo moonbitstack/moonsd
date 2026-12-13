@@ -40,7 +40,7 @@
       <p class="folio">Reference</p>
       <h1 style="font-size:clamp(32px,4.2vw,52px);margin:var(--s4) 0">The API, module by module</h1>
       <p class="lede" style="max-width:62ch">
-        Every public declaration of the four modules — 1847 of them across 15 packages —
+        Every public declaration of the four modules — 1848 of them across 15 packages —
         listed from the interfaces the compiler prints, with the prose from the doc comments. A
         method appears under the type it belongs to, and the interfaces are the ones the package
         exports, not a summary of them.
@@ -61,7 +61,7 @@
 <a href="#moonsd-conformance">conformance<span class="n">2</span></a>
 <div class="grp">moonredis</div><a href="#moonredis">moonredis<span class="n">518</span></a>
 <a href="#moonredis-resp">resp<span class="n">17</span></a>
-<a href="#moonredis-socket">socket<span class="n">16</span></a>
+<a href="#moonredis-socket">socket<span class="n">17</span></a>
 <a href="#moonredis-sd">sd<span class="n">11</span></a>
 <div class="grp">moonetcd</div><a href="#moonetcd">moonetcd<span class="n">671</span></a>
 <a href="#moonetcd-client">client<span class="n">211</span></a>
@@ -179,7 +179,7 @@
 <div class="pkg__group">Functions &amp; methods <span class="n">1</span></div>
 <div class="entry" data-name="check fn"><pre class="sig">pub async fn check(&amp;@moonsd.Registrar, &amp;@moonsd.Discovery, service? : String, settle? : Int32, expiry? : Bool) -&gt; Unit</pre><div class="doc"><p>Run every behaviour the contract promises against one backend, under <code class="inline">service</code>, which must be unused; everything it registers it removes. A backend's own test suite calls this against a real server, so all backends are held to the same behaviour.</p><p><code class="inline">expiry</code> covers a lease that is not renewed, which needs a backend that lets leases end. Raises at the first behaviour that does not hold, naming it.</p></div></div>
 </section></section>
-<section class="mod" id="moonredis"><div class="mod__head"><h2>moonredis</h2><span class="folio">562 public items</span></div><p style="color:var(--ink-soft);max-width:70ch">a Redis client, and the contract carried by expiring keys</p><section class="pkg" id="moonredis">
+<section class="mod" id="moonredis"><div class="mod__head"><h2>moonredis</h2><span class="folio">563 public items</span></div><p style="color:var(--ink-soft);max-width:70ch">a Redis client, and the contract carried by expiring keys</p><section class="pkg" id="moonredis">
 <div class="pkg__head"><h3>moonredis</h3><span class="n">518 items · moonbitstack/moonredis</span></div>
 <div class="pkg__group">Types <span class="n">54</span></div>
 <div class="entry" data-name="aggregateoptions struct"><pre class="sig">pub(all) struct AggregateOptions {
@@ -1081,7 +1081,7 @@
 </div></details>
 </section>
 <section class="pkg" id="moonredis-socket">
-<div class="pkg__head"><h3>socket</h3><span class="n">16 items · moonbitstack/moonredis/socket</span></div>
+<div class="pkg__head"><h3>socket</h3><span class="n">17 items · moonbitstack/moonredis/socket</span></div>
 <div class="pkg__group">Types <span class="n">3</span></div>
 <div class="entry" data-name="connection struct"><pre class="sig">pub struct Connection {
   conn : @tcp.Conn
@@ -1094,7 +1094,7 @@
 <div class="entry" data-name="subscription struct"><pre class="sig">pub struct Subscription {
   conn : Connection
 }</pre><div class="doc"><p>A live subscription: the subscribed connection and the channels/patterns on it.</p></div></div>
-<div class="pkg__group">Functions &amp; methods <span class="n">12</span></div>
+<div class="pkg__group">Functions &amp; methods <span class="n">13</span></div>
 <div class="entry" data-name="connect_retrying fn"><pre class="sig">pub async fn connect_retrying(@moonredis.ClientOptions) -&gt; @moonredis.RetryConn raise @moonredis.RedisError</pre><div class="doc"><p>A connection that opens a new socket when the old one drops, up to <code class="inline">options.retry</code>, and waits the policy's backoff between tries. Only for commands that are safe to send twice: a socket that dies after writing cannot say whether redis ran the command.</p></div></div>
 <div class="entry" data-name="connection::connect fn"><pre class="sig">pub async fn Connection::connect(@moonredis.ClientOptions) -&gt; Self raise @moonredis.RedisError</pre><div class="doc"><p>Open a connection described by <code class="inline">options</code>: dial, then negotiate the protocol, authenticate, select the database, and enable tracking when asked.</p></div></div>
 <div class="entry" data-name="connection::execute fn"><pre class="sig">pub async fn Connection::execute(Self, Array[Bytes]) -&gt; @resp.RespValue raise @moonredis.RedisError</pre></div>
@@ -1102,6 +1102,7 @@
 <div class="entry" data-name="connection::take_pushes fn"><pre class="sig">pub fn Connection::take_pushes(Self) -&gt; Array[@resp.RespValue]</pre><div class="doc"><p>The push frames read since the last call, taken (and cleared) for a subscription reader.</p></div></div>
 <div class="entry" data-name="pool::get fn"><pre class="sig">pub async fn Pool::get(Self) -&gt; Connection raise @moonredis.RedisError</pre><div class="doc"><p>Borrow a connection: reuse an idle one or open a new one.</p></div></div>
 <div class="entry" data-name="pool::idle_count fn"><pre class="sig">pub fn Pool::idle_count(Self) -&gt; Int32</pre><div class="doc"><p>How many idle connections the pool holds.</p></div></div>
+<div class="entry" data-name="pool::limits fn"><pre class="sig">pub fn Pool::limits(Self) -&gt; @moonpool.Limits</pre><div class="doc"><p>Convert <code class="inline">PoolOptions</code> into <code class="inline">@moonpool.Limits</code>.</p></div></div>
 <div class="entry" data-name="pool::new fn"><pre class="sig">pub fn Pool::new(@moonredis.ClientOptions) -&gt; Self</pre><div class="doc"><p>An empty pool for <code class="inline">options</code>.</p></div></div>
 <div class="entry" data-name="pool::put fn"><pre class="sig">pub fn Pool::put(Self, Connection) -&gt; Unit</pre><div class="doc"><p>Return a connection to the pool. It is kept only while the pool is under <code class="inline">max_idle</code>; past that it is dropped (the connection closes when its socket is collected).</p></div></div>
 <div class="entry" data-name="subscription::next fn"><pre class="sig">pub async fn Subscription::next(Self) -&gt; @moonredis.Message? raise @moonredis.RedisError</pre><div class="doc"><p>The next message frame, or <code class="inline">None</code> if the next frame is not a pub/sub message (a confirmation, for example).</p></div></div>
