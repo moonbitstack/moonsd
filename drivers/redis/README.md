@@ -258,7 +258,7 @@ async fn serve_and_find(client : @moonredis.Client) -> Unit raise {
 
 ## Pool and retries
 
-`@socket.Pool` reuses idle connections up to `PoolOptions.max_idle`. `RetryConn` retries a
+`@socket.Pool` reuses idle connections up to `PoolOptions.max_idle` and exposes its runtime bounds via `Pool::limits(self) -> @moonpool.Limits`. `RetryConn` retries a
 transport failure up to `RetryOptions.attempts`, while a redis error reply surfaces
 immediately; `backoff_delay`/`should_retry` expose the policy.
 
