@@ -118,3 +118,8 @@ async test "my backend keeps the contract" {
 - `conformance.check` waits up to `settle` for a change to show, so an
   eventually consistent backend passes; pass `expiry=false` for a backend whose
   leases never end.
+
+
+## Formal invariants & testing
+
+`moonbitstack/moonsd/laws` verifies lease TTL clamping (`clamp_ttl`), renewal interval (`renew_interval`), and revision monotonicity (`next_revision`) with `moon prove src/laws`. Use `@moondi` to inject `&@moonsd.Registrar` / `&@moonsd.Discovery` and `@moontest` for conformance assertions.

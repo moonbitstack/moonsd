@@ -1,0 +1,3 @@
+predicate valid_ttl(ttl : Int) {
+  ttl >= 1 && ttl <= 3600000
+}
