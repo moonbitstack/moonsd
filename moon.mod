@@ -1,6 +1,6 @@
 name = "moonbitstack/moonsd"
 
-version = "0.2.4"
+version = "0.2.5"
 
 readme = "README.md"
 
@@ -36,7 +36,7 @@ description = "Service discovery for MoonBit: the contract a registry implements
 
 import {
   "moonbitlang/async@0.22.11",
-  "moonbitstack/moonjson@0.5.2",
+  "moonbitstack/moonjson@0.5.3",
 }
 
 source = "src"
