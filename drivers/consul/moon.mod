@@ -1,6 +1,6 @@
 name = "moonbitstack/moonconsul"
 
-version = "0.2.4"
+version = "0.2.5"
 
 readme = "README.md"
 
@@ -47,7 +47,7 @@ import {
   "moonbitstack/moonjson@0.5.3",
   "moonbitlang/async@0.22.11",
   "moonbitstack/moonfetch@0.3.0",
-  "moonbitstack/moonsd@0.2.3",
+  "moonbitstack/moonsd@0.2.5",
   "moonbitstack/mooncrypt@0.5.3",
   "moonbitstack/moonurl@0.3.2",
 }
