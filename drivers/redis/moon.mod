@@ -1,6 +1,6 @@
 name = "moonbitstack/moonredis"
 
-version = "0.3.2"
+version = "0.3.3"
 
 readme = "README.md"
 
@@ -46,10 +46,10 @@ source = "src"
 
 import {
   "moonbitstack/moonjson@0.5.3",
-  "moonbitstack/moonsd@0.2.5",
-  "moonbitstack/moonnet@0.4.0",
-  "moonbitstack/moontls@0.10.6",
-  "moonbitstack/moonward@0.3.3",
+  "moonbitstack/moonsd@0.2.6",
+  "moonbitstack/moonnet@0.4.2",
+  "moonbitstack/moontls@0.10.8",
+  "moonbitstack/moonward@0.3.5",
   "moonbitlang/async@0.22.11",
-  "moonbitstack/moonpool@0.5.0",
+  "moonbitstack/moonpool@0.5.2",
 }
