@@ -114,7 +114,7 @@ pub fn ResponseHeader::encode(self : ResponseHeader) -> Bytes {
 ///|
 pub fn ResponseHeader::decode(
   data : Bytes,
-) -> ResponseHeader raise @proto.PbError {
+) -> ResponseHeader raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut cluster_id = 0UL
   let mut member_id = 0UL
@@ -220,7 +220,7 @@ pub fn RangeRequest::encode(self : RangeRequest) -> Bytes {
 }
 
 ///|
-pub fn RangeRequest::decode(data : Bytes) -> RangeRequest raise @proto.PbError {
+pub fn RangeRequest::decode(data : Bytes) -> RangeRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = RangeRequest::empty()
   while !r.eof() {
@@ -286,7 +286,7 @@ pub fn RangeResponse::encode(self : RangeResponse) -> Bytes {
 ///|
 pub fn RangeResponse::decode(
   data : Bytes,
-) -> RangeResponse raise @proto.PbError {
+) -> RangeResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   let kvs : Array[KeyValue] = []
@@ -356,7 +356,7 @@ pub fn PutRequest::encode(self : PutRequest) -> Bytes {
 }
 
 ///|
-pub fn PutRequest::decode(data : Bytes) -> PutRequest raise @proto.PbError {
+pub fn PutRequest::decode(data : Bytes) -> PutRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = PutRequest::empty()
   while !r.eof() {
@@ -403,7 +403,7 @@ pub fn PutResponse::encode(self : PutResponse) -> Bytes {
 }
 
 ///|
-pub fn PutResponse::decode(data : Bytes) -> PutResponse raise @proto.PbError {
+pub fn PutResponse::decode(data : Bytes) -> PutResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   let mut prev_kv = KeyValue::empty()
@@ -452,7 +452,7 @@ pub fn DeleteRangeRequest::encode(self : DeleteRangeRequest) -> Bytes {
 ///|
 pub fn DeleteRangeRequest::decode(
   data : Bytes,
-) -> DeleteRangeRequest raise @proto.PbError {
+) -> DeleteRangeRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = DeleteRangeRequest::empty()
   while !r.eof() {
@@ -502,7 +502,7 @@ pub fn DeleteRangeResponse::encode(self : DeleteRangeResponse) -> Bytes {
 ///|
 pub fn DeleteRangeResponse::decode(
   data : Bytes,
-) -> DeleteRangeResponse raise @proto.PbError {
+) -> DeleteRangeResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   let mut deleted = 0L
@@ -656,7 +656,7 @@ pub fn Compare::encode(self : Compare) -> Bytes {
 }
 
 ///|
-pub fn Compare::decode(data : Bytes) -> Compare raise @proto.PbError {
+pub fn Compare::decode(data : Bytes) -> Compare raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut cmp = Compare::empty()
   while !r.eof() {
@@ -705,7 +705,7 @@ pub fn RequestOp::encode(self : RequestOp) -> Bytes {
 }
 
 ///|
-pub fn RequestOp::decode(data : Bytes) -> RequestOp raise @proto.PbError {
+pub fn RequestOp::decode(data : Bytes) -> RequestOp raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut result : RequestOp = RequestRange(RangeRequest::empty())
   while !r.eof() {
@@ -751,7 +751,7 @@ pub fn ResponseOp::encode(self : ResponseOp) -> Bytes {
 }
 
 ///|
-pub fn ResponseOp::decode(data : Bytes) -> ResponseOp raise @proto.PbError {
+pub fn ResponseOp::decode(data : Bytes) -> ResponseOp raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut result : ResponseOp = ResponseRange(RangeResponse::empty())
   while !r.eof() {
@@ -806,7 +806,7 @@ pub fn TxnRequest::encode(self : TxnRequest) -> Bytes {
 }
 
 ///|
-pub fn TxnRequest::decode(data : Bytes) -> TxnRequest raise @proto.PbError {
+pub fn TxnRequest::decode(data : Bytes) -> TxnRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let compare : Array[Compare] = []
   let success : Array[RequestOp] = []
@@ -855,7 +855,7 @@ pub fn TxnResponse::encode(self : TxnResponse) -> Bytes {
 }
 
 ///|
-pub fn TxnResponse::decode(data : Bytes) -> TxnResponse raise @proto.PbError {
+pub fn TxnResponse::decode(data : Bytes) -> TxnResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   let mut succeeded = false
@@ -902,7 +902,7 @@ pub fn CompactionRequest::encode(self : CompactionRequest) -> Bytes {
 ///|
 pub fn CompactionRequest::decode(
   data : Bytes,
-) -> CompactionRequest raise @proto.PbError {
+) -> CompactionRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = CompactionRequest::empty()
   while !r.eof() {
@@ -942,7 +942,7 @@ pub fn CompactionResponse::encode(self : CompactionResponse) -> Bytes {
 ///|
 pub fn CompactionResponse::decode(
   data : Bytes,
-) -> CompactionResponse raise @proto.PbError {
+) -> CompactionResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {

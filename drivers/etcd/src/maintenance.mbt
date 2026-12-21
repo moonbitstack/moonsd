@@ -95,7 +95,7 @@ pub fn Alarm::encode(self : Alarm) -> Bytes {
 }
 
 ///|
-pub fn Alarm::decode(data : Bytes) -> Alarm raise @proto.PbError {
+pub fn Alarm::decode(data : Bytes) -> Alarm raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut a = Alarm::empty()
   while !r.eof() {
@@ -141,7 +141,7 @@ pub fn AlarmRequest::encode(self : AlarmRequest) -> Bytes {
 }
 
 ///|
-pub fn AlarmRequest::decode(data : Bytes) -> AlarmRequest raise @proto.PbError {
+pub fn AlarmRequest::decode(data : Bytes) -> AlarmRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = AlarmRequest::empty()
   while !r.eof() {
@@ -189,7 +189,7 @@ pub fn AlarmResponse::encode(self : AlarmResponse) -> Bytes {
 ///|
 pub fn AlarmResponse::decode(
   data : Bytes,
-) -> AlarmResponse raise @proto.PbError {
+) -> AlarmResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   let alarms : Array[Alarm] = []
@@ -259,7 +259,7 @@ pub fn SnapshotResponse::encode(self : SnapshotResponse) -> Bytes {
 ///|
 pub fn SnapshotResponse::decode(
   data : Bytes,
-) -> SnapshotResponse raise @proto.PbError {
+) -> SnapshotResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = SnapshotResponse::empty()
   while !r.eof() {
@@ -303,7 +303,7 @@ pub fn HashResponse::encode(self : HashResponse) -> Bytes {
 }
 
 ///|
-pub fn HashResponse::decode(data : Bytes) -> HashResponse raise @proto.PbError {
+pub fn HashResponse::decode(data : Bytes) -> HashResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = HashResponse::empty()
   while !r.eof() {
@@ -361,7 +361,7 @@ pub fn HashKVResponse::encode(self : HashKVResponse) -> Bytes {
 ///|
 pub fn HashKVResponse::decode(
   data : Bytes,
-) -> HashKVResponse raise @proto.PbError {
+) -> HashKVResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = HashKVResponse::empty()
   while !r.eof() {
@@ -404,7 +404,7 @@ pub fn DefragmentResponse::encode(self : DefragmentResponse) -> Bytes {
 ///|
 pub fn DefragmentResponse::decode(
   data : Bytes,
-) -> DefragmentResponse raise @proto.PbError {
+) -> DefragmentResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
@@ -485,7 +485,7 @@ pub fn StatusResponse::encode(self : StatusResponse) -> Bytes {
 ///|
 pub fn StatusResponse::decode(
   data : Bytes,
-) -> StatusResponse raise @proto.PbError {
+) -> StatusResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = StatusResponse::empty()
   while !r.eof() {
@@ -533,7 +533,7 @@ pub fn MoveLeaderRequest::encode(self : MoveLeaderRequest) -> Bytes {
 ///|
 pub fn MoveLeaderRequest::decode(
   data : Bytes,
-) -> MoveLeaderRequest raise @proto.PbError {
+) -> MoveLeaderRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = MoveLeaderRequest::empty()
   while !r.eof() {
@@ -572,7 +572,7 @@ pub fn MoveLeaderResponse::encode(self : MoveLeaderResponse) -> Bytes {
 ///|
 pub fn MoveLeaderResponse::decode(
   data : Bytes,
-) -> MoveLeaderResponse raise @proto.PbError {
+) -> MoveLeaderResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
@@ -647,7 +647,7 @@ pub fn DowngradeRequest::encode(self : DowngradeRequest) -> Bytes {
 ///|
 pub fn DowngradeRequest::decode(
   data : Bytes,
-) -> DowngradeRequest raise @proto.PbError {
+) -> DowngradeRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = DowngradeRequest::empty()
   while !r.eof() {
@@ -692,7 +692,7 @@ pub fn DowngradeResponse::encode(self : DowngradeResponse) -> Bytes {
 ///|
 pub fn DowngradeResponse::decode(
   data : Bytes,
-) -> DowngradeResponse raise @proto.PbError {
+) -> DowngradeResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = DowngradeResponse::empty()
   while !r.eof() {

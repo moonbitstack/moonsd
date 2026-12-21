@@ -39,7 +39,7 @@ pub fn LeaderKey::encode(self : LeaderKey) -> Bytes {
 }
 
 ///|
-pub fn LeaderKey::decode(data : Bytes) -> LeaderKey raise @proto.PbError {
+pub fn LeaderKey::decode(data : Bytes) -> LeaderKey raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut k = LeaderKey::empty()
   while !r.eof() {
@@ -90,7 +90,7 @@ pub fn CampaignRequest::encode(self : CampaignRequest) -> Bytes {
 ///|
 pub fn CampaignRequest::decode(
   data : Bytes,
-) -> CampaignRequest raise @proto.PbError {
+) -> CampaignRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = CampaignRequest::empty()
   while !r.eof() {
@@ -135,7 +135,7 @@ pub fn CampaignResponse::encode(self : CampaignResponse) -> Bytes {
 ///|
 pub fn CampaignResponse::decode(
   data : Bytes,
-) -> CampaignResponse raise @proto.PbError {
+) -> CampaignResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = CampaignResponse::empty()
   while !r.eof() {
@@ -177,7 +177,7 @@ pub fn LeaderRequest::encode(self : LeaderRequest) -> Bytes {
 ///|
 pub fn LeaderRequest::decode(
   data : Bytes,
-) -> LeaderRequest raise @proto.PbError {
+) -> LeaderRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = LeaderRequest::empty()
   while !r.eof() {
@@ -220,7 +220,7 @@ pub fn LeaderResponse::encode(self : LeaderResponse) -> Bytes {
 ///|
 pub fn LeaderResponse::decode(
   data : Bytes,
-) -> LeaderResponse raise @proto.PbError {
+) -> LeaderResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = LeaderResponse::empty()
   while !r.eof() {
@@ -266,7 +266,7 @@ pub fn ProclaimRequest::encode(self : ProclaimRequest) -> Bytes {
 ///|
 pub fn ProclaimRequest::decode(
   data : Bytes,
-) -> ProclaimRequest raise @proto.PbError {
+) -> ProclaimRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = ProclaimRequest::empty()
   while !r.eof() {
@@ -307,7 +307,7 @@ pub fn ProclaimResponse::encode(self : ProclaimResponse) -> Bytes {
 ///|
 pub fn ProclaimResponse::decode(
   data : Bytes,
-) -> ProclaimResponse raise @proto.PbError {
+) -> ProclaimResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
@@ -346,7 +346,7 @@ pub fn ResignRequest::encode(self : ResignRequest) -> Bytes {
 ///|
 pub fn ResignRequest::decode(
   data : Bytes,
-) -> ResignRequest raise @proto.PbError {
+) -> ResignRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = ResignRequest::empty()
   while !r.eof() {
@@ -385,7 +385,7 @@ pub fn ResignResponse::encode(self : ResignResponse) -> Bytes {
 ///|
 pub fn ResignResponse::decode(
   data : Bytes,
-) -> ResignResponse raise @proto.PbError {
+) -> ResignResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {

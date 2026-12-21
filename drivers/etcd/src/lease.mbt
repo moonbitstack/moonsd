@@ -33,7 +33,7 @@ pub fn LeaseGrantRequest::encode(self : LeaseGrantRequest) -> Bytes {
 ///|
 pub fn LeaseGrantRequest::decode(
   data : Bytes,
-) -> LeaseGrantRequest raise @proto.PbError {
+) -> LeaseGrantRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = LeaseGrantRequest::empty()
   while !r.eof() {
@@ -86,7 +86,7 @@ pub fn LeaseGrantResponse::encode(self : LeaseGrantResponse) -> Bytes {
 ///|
 pub fn LeaseGrantResponse::decode(
   data : Bytes,
-) -> LeaseGrantResponse raise @proto.PbError {
+) -> LeaseGrantResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = LeaseGrantResponse::empty()
   while !r.eof() {
@@ -129,7 +129,7 @@ pub fn LeaseRevokeRequest::encode(self : LeaseRevokeRequest) -> Bytes {
 ///|
 pub fn LeaseRevokeRequest::decode(
   data : Bytes,
-) -> LeaseRevokeRequest raise @proto.PbError {
+) -> LeaseRevokeRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = LeaseRevokeRequest::empty()
   while !r.eof() {
@@ -168,7 +168,7 @@ pub fn LeaseRevokeResponse::encode(self : LeaseRevokeResponse) -> Bytes {
 ///|
 pub fn LeaseRevokeResponse::decode(
   data : Bytes,
-) -> LeaseRevokeResponse raise @proto.PbError {
+) -> LeaseRevokeResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
@@ -207,7 +207,7 @@ pub fn LeaseKeepAliveRequest::encode(self : LeaseKeepAliveRequest) -> Bytes {
 ///|
 pub fn LeaseKeepAliveRequest::decode(
   data : Bytes,
-) -> LeaseKeepAliveRequest raise @proto.PbError {
+) -> LeaseKeepAliveRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = LeaseKeepAliveRequest::empty()
   while !r.eof() {
@@ -255,7 +255,7 @@ pub fn LeaseKeepAliveResponse::encode(self : LeaseKeepAliveResponse) -> Bytes {
 ///|
 pub fn LeaseKeepAliveResponse::decode(
   data : Bytes,
-) -> LeaseKeepAliveResponse raise @proto.PbError {
+) -> LeaseKeepAliveResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = LeaseKeepAliveResponse::empty()
   while !r.eof() {
@@ -302,7 +302,7 @@ pub fn LeaseTimeToLiveRequest::encode(self : LeaseTimeToLiveRequest) -> Bytes {
 ///|
 pub fn LeaseTimeToLiveRequest::decode(
   data : Bytes,
-) -> LeaseTimeToLiveRequest raise @proto.PbError {
+) -> LeaseTimeToLiveRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = LeaseTimeToLiveRequest::empty()
   while !r.eof() {
@@ -358,7 +358,7 @@ pub fn LeaseTimeToLiveResponse::encode(self : LeaseTimeToLiveResponse) -> Bytes 
 ///|
 pub fn LeaseTimeToLiveResponse::decode(
   data : Bytes,
-) -> LeaseTimeToLiveResponse raise @proto.PbError {
+) -> LeaseTimeToLiveResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = LeaseTimeToLiveResponse::empty()
   while !r.eof() {
@@ -400,7 +400,7 @@ pub fn LeaseStatus::encode(self : LeaseStatus) -> Bytes {
 }
 
 ///|
-pub fn LeaseStatus::decode(data : Bytes) -> LeaseStatus raise @proto.PbError {
+pub fn LeaseStatus::decode(data : Bytes) -> LeaseStatus raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut s = LeaseStatus::empty()
   while !r.eof() {
@@ -443,7 +443,7 @@ pub fn LeaseLeasesResponse::encode(self : LeaseLeasesResponse) -> Bytes {
 ///|
 pub fn LeaseLeasesResponse::decode(
   data : Bytes,
-) -> LeaseLeasesResponse raise @proto.PbError {
+) -> LeaseLeasesResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = LeaseLeasesResponse::empty()
   while !r.eof() {

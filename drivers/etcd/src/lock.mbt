@@ -30,7 +30,7 @@ pub fn LockRequest::encode(self : LockRequest) -> Bytes {
 }
 
 ///|
-pub fn LockRequest::decode(data : Bytes) -> LockRequest raise @proto.PbError {
+pub fn LockRequest::decode(data : Bytes) -> LockRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = LockRequest::empty()
   while !r.eof() {
@@ -72,7 +72,7 @@ pub fn LockResponse::encode(self : LockResponse) -> Bytes {
 }
 
 ///|
-pub fn LockResponse::decode(data : Bytes) -> LockResponse raise @proto.PbError {
+pub fn LockResponse::decode(data : Bytes) -> LockResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = LockResponse::empty()
   while !r.eof() {
@@ -113,7 +113,7 @@ pub fn UnlockRequest::encode(self : UnlockRequest) -> Bytes {
 ///|
 pub fn UnlockRequest::decode(
   data : Bytes,
-) -> UnlockRequest raise @proto.PbError {
+) -> UnlockRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = UnlockRequest::empty()
   while !r.eof() {
@@ -152,7 +152,7 @@ pub fn UnlockResponse::encode(self : UnlockResponse) -> Bytes {
 ///|
 pub fn UnlockResponse::decode(
   data : Bytes,
-) -> UnlockResponse raise @proto.PbError {
+) -> UnlockResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = UnlockResponse::empty()
   while !r.eof() {

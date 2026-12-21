@@ -71,7 +71,7 @@ pub fn KeyValue::encode(self : KeyValue) -> Bytes {
 
 ///|
 /// Decode a `KeyValue`; unknown fields are skipped.
-pub fn KeyValue::decode(data : Bytes) -> KeyValue raise @proto.PbError {
+pub fn KeyValue::decode(data : Bytes) -> KeyValue raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut key = b""
   let mut create_revision = 0L
@@ -158,7 +158,7 @@ pub fn Event::encode(self : Event) -> Bytes {
 
 ///|
 /// Decode an `Event`; an absent `prev_kv` decodes to the empty key/value.
-pub fn Event::decode(data : Bytes) -> Event raise @proto.PbError {
+pub fn Event::decode(data : Bytes) -> Event raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut event_type = EventType::Put
   let mut kv = KeyValue::empty()

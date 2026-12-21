@@ -38,7 +38,7 @@ pub fn Member::encode(self : Member) -> Bytes {
 }
 
 ///|
-pub fn Member::decode(data : Bytes) -> Member raise @proto.PbError {
+pub fn Member::decode(data : Bytes) -> Member raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut m = Member::empty()
   while !r.eof() {
@@ -84,7 +84,7 @@ pub fn MemberAddRequest::encode(self : MemberAddRequest) -> Bytes {
 ///|
 pub fn MemberAddRequest::decode(
   data : Bytes,
-) -> MemberAddRequest raise @proto.PbError {
+) -> MemberAddRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = MemberAddRequest::empty()
   while !r.eof() {
@@ -132,7 +132,7 @@ pub fn MemberAddResponse::encode(self : MemberAddResponse) -> Bytes {
 ///|
 pub fn MemberAddResponse::decode(
   data : Bytes,
-) -> MemberAddResponse raise @proto.PbError {
+) -> MemberAddResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = MemberAddResponse::empty()
   while !r.eof() {
@@ -175,7 +175,7 @@ pub fn MemberRemoveRequest::encode(self : MemberRemoveRequest) -> Bytes {
 ///|
 pub fn MemberRemoveRequest::decode(
   data : Bytes,
-) -> MemberRemoveRequest raise @proto.PbError {
+) -> MemberRemoveRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = MemberRemoveRequest::empty()
   while !r.eof() {
@@ -218,7 +218,7 @@ pub fn MemberRemoveResponse::encode(self : MemberRemoveResponse) -> Bytes {
 ///|
 pub fn MemberRemoveResponse::decode(
   data : Bytes,
-) -> MemberRemoveResponse raise @proto.PbError {
+) -> MemberRemoveResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = MemberRemoveResponse::empty()
   while !r.eof() {
@@ -263,7 +263,7 @@ pub fn MemberUpdateRequest::encode(self : MemberUpdateRequest) -> Bytes {
 ///|
 pub fn MemberUpdateRequest::decode(
   data : Bytes,
-) -> MemberUpdateRequest raise @proto.PbError {
+) -> MemberUpdateRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = MemberUpdateRequest::empty()
   while !r.eof() {
@@ -307,7 +307,7 @@ pub fn MemberUpdateResponse::encode(self : MemberUpdateResponse) -> Bytes {
 ///|
 pub fn MemberUpdateResponse::decode(
   data : Bytes,
-) -> MemberUpdateResponse raise @proto.PbError {
+) -> MemberUpdateResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = MemberUpdateResponse::empty()
   while !r.eof() {
@@ -348,7 +348,7 @@ pub fn MemberListRequest::encode(self : MemberListRequest) -> Bytes {
 ///|
 pub fn MemberListRequest::decode(
   data : Bytes,
-) -> MemberListRequest raise @proto.PbError {
+) -> MemberListRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = MemberListRequest::empty()
   while !r.eof() {
@@ -391,7 +391,7 @@ pub fn MemberListResponse::encode(self : MemberListResponse) -> Bytes {
 ///|
 pub fn MemberListResponse::decode(
   data : Bytes,
-) -> MemberListResponse raise @proto.PbError {
+) -> MemberListResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = MemberListResponse::empty()
   while !r.eof() {
@@ -433,7 +433,7 @@ pub fn MemberPromoteRequest::encode(self : MemberPromoteRequest) -> Bytes {
 ///|
 pub fn MemberPromoteRequest::decode(
   data : Bytes,
-) -> MemberPromoteRequest raise @proto.PbError {
+) -> MemberPromoteRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = MemberPromoteRequest::empty()
   while !r.eof() {
@@ -476,7 +476,7 @@ pub fn MemberPromoteResponse::encode(self : MemberPromoteResponse) -> Bytes {
 ///|
 pub fn MemberPromoteResponse::decode(
   data : Bytes,
-) -> MemberPromoteResponse raise @proto.PbError {
+) -> MemberPromoteResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = MemberPromoteResponse::empty()
   while !r.eof() {

@@ -66,7 +66,7 @@ pub fn Permission::encode(self : Permission) -> Bytes {
 }
 
 ///|
-pub fn Permission::decode(data : Bytes) -> Permission raise @proto.PbError {
+pub fn Permission::decode(data : Bytes) -> Permission raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut p = Permission::empty()
   while !r.eof() {
@@ -108,7 +108,7 @@ pub fn AuthEnableResponse::encode(self : AuthEnableResponse) -> Bytes {
 ///|
 pub fn AuthEnableResponse::decode(
   data : Bytes,
-) -> AuthEnableResponse raise @proto.PbError {
+) -> AuthEnableResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
@@ -147,7 +147,7 @@ pub fn AuthDisableResponse::encode(self : AuthDisableResponse) -> Bytes {
 ///|
 pub fn AuthDisableResponse::decode(
   data : Bytes,
-) -> AuthDisableResponse raise @proto.PbError {
+) -> AuthDisableResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
@@ -195,7 +195,7 @@ pub fn AuthStatusResponse::encode(self : AuthStatusResponse) -> Bytes {
 ///|
 pub fn AuthStatusResponse::decode(
   data : Bytes,
-) -> AuthStatusResponse raise @proto.PbError {
+) -> AuthStatusResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = AuthStatusResponse::empty()
   while !r.eof() {
@@ -241,7 +241,7 @@ pub fn AuthenticateRequest::encode(self : AuthenticateRequest) -> Bytes {
 ///|
 pub fn AuthenticateRequest::decode(
   data : Bytes,
-) -> AuthenticateRequest raise @proto.PbError {
+) -> AuthenticateRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = AuthenticateRequest::empty()
   while !r.eof() {
@@ -285,7 +285,7 @@ pub fn AuthenticateResponse::encode(self : AuthenticateResponse) -> Bytes {
 ///|
 pub fn AuthenticateResponse::decode(
   data : Bytes,
-) -> AuthenticateResponse raise @proto.PbError {
+) -> AuthenticateResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = AuthenticateResponse::empty()
   while !r.eof() {
@@ -326,7 +326,7 @@ pub fn UserAddOptions::encode(self : UserAddOptions) -> Bytes {
 ///|
 pub fn UserAddOptions::decode(
   data : Bytes,
-) -> UserAddOptions raise @proto.PbError {
+) -> UserAddOptions raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut o = UserAddOptions::empty()
   while !r.eof() {
@@ -373,7 +373,7 @@ pub fn AuthUserAddRequest::encode(self : AuthUserAddRequest) -> Bytes {
 ///|
 pub fn AuthUserAddRequest::decode(
   data : Bytes,
-) -> AuthUserAddRequest raise @proto.PbError {
+) -> AuthUserAddRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = AuthUserAddRequest::empty()
   while !r.eof() {
@@ -415,7 +415,7 @@ pub fn AuthUserAddResponse::encode(self : AuthUserAddResponse) -> Bytes {
 ///|
 pub fn AuthUserAddResponse::decode(
   data : Bytes,
-) -> AuthUserAddResponse raise @proto.PbError {
+) -> AuthUserAddResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
@@ -454,7 +454,7 @@ pub fn AuthUserGetRequest::encode(self : AuthUserGetRequest) -> Bytes {
 ///|
 pub fn AuthUserGetRequest::decode(
   data : Bytes,
-) -> AuthUserGetRequest raise @proto.PbError {
+) -> AuthUserGetRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = AuthUserGetRequest::empty()
   while !r.eof() {
@@ -497,7 +497,7 @@ pub fn AuthUserGetResponse::encode(self : AuthUserGetResponse) -> Bytes {
 ///|
 pub fn AuthUserGetResponse::decode(
   data : Bytes,
-) -> AuthUserGetResponse raise @proto.PbError {
+) -> AuthUserGetResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = AuthUserGetResponse::empty()
   while !r.eof() {
@@ -542,7 +542,7 @@ pub fn AuthUserListResponse::encode(self : AuthUserListResponse) -> Bytes {
 ///|
 pub fn AuthUserListResponse::decode(
   data : Bytes,
-) -> AuthUserListResponse raise @proto.PbError {
+) -> AuthUserListResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = AuthUserListResponse::empty()
   while !r.eof() {
@@ -583,7 +583,7 @@ pub fn AuthUserDeleteRequest::encode(self : AuthUserDeleteRequest) -> Bytes {
 ///|
 pub fn AuthUserDeleteRequest::decode(
   data : Bytes,
-) -> AuthUserDeleteRequest raise @proto.PbError {
+) -> AuthUserDeleteRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = AuthUserDeleteRequest::empty()
   while !r.eof() {
@@ -622,7 +622,7 @@ pub fn AuthUserDeleteResponse::encode(self : AuthUserDeleteResponse) -> Bytes {
 ///|
 pub fn AuthUserDeleteResponse::decode(
   data : Bytes,
-) -> AuthUserDeleteResponse raise @proto.PbError {
+) -> AuthUserDeleteResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
@@ -667,7 +667,7 @@ pub fn AuthUserChangePasswordRequest::encode(
 ///|
 pub fn AuthUserChangePasswordRequest::decode(
   data : Bytes,
-) -> AuthUserChangePasswordRequest raise @proto.PbError {
+) -> AuthUserChangePasswordRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = AuthUserChangePasswordRequest::empty()
   while !r.eof() {
@@ -709,7 +709,7 @@ pub fn AuthUserChangePasswordResponse::encode(
 ///|
 pub fn AuthUserChangePasswordResponse::decode(
   data : Bytes,
-) -> AuthUserChangePasswordResponse raise @proto.PbError {
+) -> AuthUserChangePasswordResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
@@ -754,7 +754,7 @@ pub fn AuthUserGrantRoleRequest::encode(
 ///|
 pub fn AuthUserGrantRoleRequest::decode(
   data : Bytes,
-) -> AuthUserGrantRoleRequest raise @proto.PbError {
+) -> AuthUserGrantRoleRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = AuthUserGrantRoleRequest::empty()
   while !r.eof() {
@@ -796,7 +796,7 @@ pub fn AuthUserGrantRoleResponse::encode(
 ///|
 pub fn AuthUserGrantRoleResponse::decode(
   data : Bytes,
-) -> AuthUserGrantRoleResponse raise @proto.PbError {
+) -> AuthUserGrantRoleResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
@@ -841,7 +841,7 @@ pub fn AuthUserRevokeRoleRequest::encode(
 ///|
 pub fn AuthUserRevokeRoleRequest::decode(
   data : Bytes,
-) -> AuthUserRevokeRoleRequest raise @proto.PbError {
+) -> AuthUserRevokeRoleRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = AuthUserRevokeRoleRequest::empty()
   while !r.eof() {
@@ -883,7 +883,7 @@ pub fn AuthUserRevokeRoleResponse::encode(
 ///|
 pub fn AuthUserRevokeRoleResponse::decode(
   data : Bytes,
-) -> AuthUserRevokeRoleResponse raise @proto.PbError {
+) -> AuthUserRevokeRoleResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
@@ -922,7 +922,7 @@ pub fn AuthRoleAddRequest::encode(self : AuthRoleAddRequest) -> Bytes {
 ///|
 pub fn AuthRoleAddRequest::decode(
   data : Bytes,
-) -> AuthRoleAddRequest raise @proto.PbError {
+) -> AuthRoleAddRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = AuthRoleAddRequest::empty()
   while !r.eof() {
@@ -961,7 +961,7 @@ pub fn AuthRoleAddResponse::encode(self : AuthRoleAddResponse) -> Bytes {
 ///|
 pub fn AuthRoleAddResponse::decode(
   data : Bytes,
-) -> AuthRoleAddResponse raise @proto.PbError {
+) -> AuthRoleAddResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
@@ -1000,7 +1000,7 @@ pub fn AuthRoleGetRequest::encode(self : AuthRoleGetRequest) -> Bytes {
 ///|
 pub fn AuthRoleGetRequest::decode(
   data : Bytes,
-) -> AuthRoleGetRequest raise @proto.PbError {
+) -> AuthRoleGetRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = AuthRoleGetRequest::empty()
   while !r.eof() {
@@ -1043,7 +1043,7 @@ pub fn AuthRoleGetResponse::encode(self : AuthRoleGetResponse) -> Bytes {
 ///|
 pub fn AuthRoleGetResponse::decode(
   data : Bytes,
-) -> AuthRoleGetResponse raise @proto.PbError {
+) -> AuthRoleGetResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = AuthRoleGetResponse::empty()
   while !r.eof() {
@@ -1088,7 +1088,7 @@ pub fn AuthRoleListResponse::encode(self : AuthRoleListResponse) -> Bytes {
 ///|
 pub fn AuthRoleListResponse::decode(
   data : Bytes,
-) -> AuthRoleListResponse raise @proto.PbError {
+) -> AuthRoleListResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = AuthRoleListResponse::empty()
   while !r.eof() {
@@ -1129,7 +1129,7 @@ pub fn AuthRoleDeleteRequest::encode(self : AuthRoleDeleteRequest) -> Bytes {
 ///|
 pub fn AuthRoleDeleteRequest::decode(
   data : Bytes,
-) -> AuthRoleDeleteRequest raise @proto.PbError {
+) -> AuthRoleDeleteRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = AuthRoleDeleteRequest::empty()
   while !r.eof() {
@@ -1168,7 +1168,7 @@ pub fn AuthRoleDeleteResponse::encode(self : AuthRoleDeleteResponse) -> Bytes {
 ///|
 pub fn AuthRoleDeleteResponse::decode(
   data : Bytes,
-) -> AuthRoleDeleteResponse raise @proto.PbError {
+) -> AuthRoleDeleteResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
@@ -1213,7 +1213,7 @@ pub fn AuthRoleGrantPermissionRequest::encode(
 ///|
 pub fn AuthRoleGrantPermissionRequest::decode(
   data : Bytes,
-) -> AuthRoleGrantPermissionRequest raise @proto.PbError {
+) -> AuthRoleGrantPermissionRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = AuthRoleGrantPermissionRequest::empty()
   while !r.eof() {
@@ -1256,7 +1256,7 @@ pub fn AuthRoleGrantPermissionResponse::encode(
 ///|
 pub fn AuthRoleGrantPermissionResponse::decode(
   data : Bytes,
-) -> AuthRoleGrantPermissionResponse raise @proto.PbError {
+) -> AuthRoleGrantPermissionResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
@@ -1305,7 +1305,7 @@ pub fn AuthRoleRevokePermissionRequest::encode(
 ///|
 pub fn AuthRoleRevokePermissionRequest::decode(
   data : Bytes,
-) -> AuthRoleRevokePermissionRequest raise @proto.PbError {
+) -> AuthRoleRevokePermissionRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = AuthRoleRevokePermissionRequest::empty()
   while !r.eof() {
@@ -1348,7 +1348,7 @@ pub fn AuthRoleRevokePermissionResponse::encode(
 ///|
 pub fn AuthRoleRevokePermissionResponse::decode(
   data : Bytes,
-) -> AuthRoleRevokePermissionResponse raise @proto.PbError {
+) -> AuthRoleRevokePermissionResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {

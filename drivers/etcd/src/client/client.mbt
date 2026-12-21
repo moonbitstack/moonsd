@@ -172,7 +172,7 @@ async fn[R] Client::rpc(
   self : Client,
   grpc_method : String,
   body : Bytes,
-  decode : (Bytes) -> R raise @proto.PbError,
+  decode : (Bytes) -> R raise @proto.Refused,
   timeout? : Int32,
 ) -> R raise EtcdError {
   let metadata = self.metadata()

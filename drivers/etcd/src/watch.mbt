@@ -94,7 +94,7 @@ pub fn WatchCreateRequest::encode(self : WatchCreateRequest) -> Bytes {
 ///|
 pub fn WatchCreateRequest::decode(
   data : Bytes,
-) -> WatchCreateRequest raise @proto.PbError {
+) -> WatchCreateRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = WatchCreateRequest::empty()
   while !r.eof() {
@@ -140,7 +140,7 @@ pub fn WatchCancelRequest::encode(self : WatchCancelRequest) -> Bytes {
 ///|
 pub fn WatchCancelRequest::decode(
   data : Bytes,
-) -> WatchCancelRequest raise @proto.PbError {
+) -> WatchCancelRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut req = WatchCancelRequest::empty()
   while !r.eof() {
@@ -198,7 +198,7 @@ pub fn WatchRequest::encode(self : WatchRequest) -> Bytes {
 }
 
 ///|
-pub fn WatchRequest::decode(data : Bytes) -> WatchRequest raise @proto.PbError {
+pub fn WatchRequest::decode(data : Bytes) -> WatchRequest raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut result : WatchRequest = CreateRequest(WatchCreateRequest::empty())
   while !r.eof() {
@@ -280,7 +280,7 @@ pub fn WatchResponse::encode(self : WatchResponse) -> Bytes {
 ///|
 pub fn WatchResponse::decode(
   data : Bytes,
-) -> WatchResponse raise @proto.PbError {
+) -> WatchResponse raise @proto.Refused {
   let r = @proto.PbReader::new(data)
   let mut resp = WatchResponse::empty()
   while !r.eof() {

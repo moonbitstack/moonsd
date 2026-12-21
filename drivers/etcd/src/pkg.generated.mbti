@@ -40,7 +40,7 @@ pub(all) struct Alarm {
   member_id : UInt64
   alarm : AlarmType
 }
-pub fn Alarm::decode(Bytes) -> Self raise @proto.PbError
+pub fn Alarm::decode(Bytes) -> Self raise @proto.Refused
 pub fn Alarm::empty() -> Self
 pub fn Alarm::encode(Self) -> Bytes
 pub fn Alarm::equal(Self, Self) -> Bool
@@ -63,7 +63,7 @@ pub(all) struct AlarmRequest {
   member_id : UInt64
   alarm : AlarmType
 }
-pub fn AlarmRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn AlarmRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn AlarmRequest::empty() -> Self
 pub fn AlarmRequest::encode(Self) -> Bytes
 pub fn AlarmRequest::equal(Self, Self) -> Bool
@@ -74,7 +74,7 @@ pub(all) struct AlarmResponse {
   header : ResponseHeader
   alarms : Array[Alarm]
 }
-pub fn AlarmResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn AlarmResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn AlarmResponse::empty() -> Self
 pub fn AlarmResponse::encode(Self) -> Bytes
 pub fn AlarmResponse::equal(Self, Self) -> Bool
@@ -95,7 +95,7 @@ pub fn AlarmType::to_int(Self) -> Int32
 pub(all) struct AuthDisableResponse {
   header : ResponseHeader
 }
-pub fn AuthDisableResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthDisableResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthDisableResponse::empty() -> Self
 pub fn AuthDisableResponse::encode(Self) -> Bytes
 pub fn AuthDisableResponse::equal(Self, Self) -> Bool
@@ -105,7 +105,7 @@ pub fn AuthDisableResponse::not_equal(Self, Self) -> Bool
 pub(all) struct AuthEnableResponse {
   header : ResponseHeader
 }
-pub fn AuthEnableResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthEnableResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthEnableResponse::empty() -> Self
 pub fn AuthEnableResponse::encode(Self) -> Bytes
 pub fn AuthEnableResponse::equal(Self, Self) -> Bool
@@ -115,7 +115,7 @@ pub fn AuthEnableResponse::not_equal(Self, Self) -> Bool
 pub(all) struct AuthRoleAddRequest {
   name : String
 }
-pub fn AuthRoleAddRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthRoleAddRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthRoleAddRequest::empty() -> Self
 pub fn AuthRoleAddRequest::encode(Self) -> Bytes
 pub fn AuthRoleAddRequest::equal(Self, Self) -> Bool
@@ -125,7 +125,7 @@ pub fn AuthRoleAddRequest::not_equal(Self, Self) -> Bool
 pub(all) struct AuthRoleAddResponse {
   header : ResponseHeader
 }
-pub fn AuthRoleAddResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthRoleAddResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthRoleAddResponse::empty() -> Self
 pub fn AuthRoleAddResponse::encode(Self) -> Bytes
 pub fn AuthRoleAddResponse::equal(Self, Self) -> Bool
@@ -135,7 +135,7 @@ pub fn AuthRoleAddResponse::not_equal(Self, Self) -> Bool
 pub(all) struct AuthRoleDeleteRequest {
   role : String
 }
-pub fn AuthRoleDeleteRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthRoleDeleteRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthRoleDeleteRequest::empty() -> Self
 pub fn AuthRoleDeleteRequest::encode(Self) -> Bytes
 pub fn AuthRoleDeleteRequest::equal(Self, Self) -> Bool
@@ -145,7 +145,7 @@ pub fn AuthRoleDeleteRequest::not_equal(Self, Self) -> Bool
 pub(all) struct AuthRoleDeleteResponse {
   header : ResponseHeader
 }
-pub fn AuthRoleDeleteResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthRoleDeleteResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthRoleDeleteResponse::empty() -> Self
 pub fn AuthRoleDeleteResponse::encode(Self) -> Bytes
 pub fn AuthRoleDeleteResponse::equal(Self, Self) -> Bool
@@ -155,7 +155,7 @@ pub fn AuthRoleDeleteResponse::not_equal(Self, Self) -> Bool
 pub(all) struct AuthRoleGetRequest {
   role : String
 }
-pub fn AuthRoleGetRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthRoleGetRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthRoleGetRequest::empty() -> Self
 pub fn AuthRoleGetRequest::encode(Self) -> Bytes
 pub fn AuthRoleGetRequest::equal(Self, Self) -> Bool
@@ -166,7 +166,7 @@ pub(all) struct AuthRoleGetResponse {
   header : ResponseHeader
   perm : Array[Permission]
 }
-pub fn AuthRoleGetResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthRoleGetResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthRoleGetResponse::empty() -> Self
 pub fn AuthRoleGetResponse::encode(Self) -> Bytes
 pub fn AuthRoleGetResponse::equal(Self, Self) -> Bool
@@ -177,7 +177,7 @@ pub(all) struct AuthRoleGrantPermissionRequest {
   name : String
   perm : Permission
 }
-pub fn AuthRoleGrantPermissionRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthRoleGrantPermissionRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthRoleGrantPermissionRequest::empty() -> Self
 pub fn AuthRoleGrantPermissionRequest::encode(Self) -> Bytes
 pub fn AuthRoleGrantPermissionRequest::equal(Self, Self) -> Bool
@@ -187,7 +187,7 @@ pub fn AuthRoleGrantPermissionRequest::not_equal(Self, Self) -> Bool
 pub(all) struct AuthRoleGrantPermissionResponse {
   header : ResponseHeader
 }
-pub fn AuthRoleGrantPermissionResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthRoleGrantPermissionResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthRoleGrantPermissionResponse::empty() -> Self
 pub fn AuthRoleGrantPermissionResponse::encode(Self) -> Bytes
 pub fn AuthRoleGrantPermissionResponse::equal(Self, Self) -> Bool
@@ -198,7 +198,7 @@ pub(all) struct AuthRoleListResponse {
   header : ResponseHeader
   roles : Array[String]
 }
-pub fn AuthRoleListResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthRoleListResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthRoleListResponse::empty() -> Self
 pub fn AuthRoleListResponse::encode(Self) -> Bytes
 pub fn AuthRoleListResponse::equal(Self, Self) -> Bool
@@ -210,7 +210,7 @@ pub(all) struct AuthRoleRevokePermissionRequest {
   key : Bytes
   range_end : Bytes
 }
-pub fn AuthRoleRevokePermissionRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthRoleRevokePermissionRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthRoleRevokePermissionRequest::empty() -> Self
 pub fn AuthRoleRevokePermissionRequest::encode(Self) -> Bytes
 pub fn AuthRoleRevokePermissionRequest::equal(Self, Self) -> Bool
@@ -220,7 +220,7 @@ pub fn AuthRoleRevokePermissionRequest::not_equal(Self, Self) -> Bool
 pub(all) struct AuthRoleRevokePermissionResponse {
   header : ResponseHeader
 }
-pub fn AuthRoleRevokePermissionResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthRoleRevokePermissionResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthRoleRevokePermissionResponse::empty() -> Self
 pub fn AuthRoleRevokePermissionResponse::encode(Self) -> Bytes
 pub fn AuthRoleRevokePermissionResponse::equal(Self, Self) -> Bool
@@ -232,7 +232,7 @@ pub(all) struct AuthStatusResponse {
   enabled : Bool
   auth_revision : Int64
 }
-pub fn AuthStatusResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthStatusResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthStatusResponse::empty() -> Self
 pub fn AuthStatusResponse::encode(Self) -> Bytes
 pub fn AuthStatusResponse::equal(Self, Self) -> Bool
@@ -244,7 +244,7 @@ pub(all) struct AuthUserAddRequest {
   password : String
   options : UserAddOptions
 }
-pub fn AuthUserAddRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthUserAddRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthUserAddRequest::empty() -> Self
 pub fn AuthUserAddRequest::encode(Self) -> Bytes
 pub fn AuthUserAddRequest::equal(Self, Self) -> Bool
@@ -254,7 +254,7 @@ pub fn AuthUserAddRequest::not_equal(Self, Self) -> Bool
 pub(all) struct AuthUserAddResponse {
   header : ResponseHeader
 }
-pub fn AuthUserAddResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthUserAddResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthUserAddResponse::empty() -> Self
 pub fn AuthUserAddResponse::encode(Self) -> Bytes
 pub fn AuthUserAddResponse::equal(Self, Self) -> Bool
@@ -265,7 +265,7 @@ pub(all) struct AuthUserChangePasswordRequest {
   name : String
   password : String
 }
-pub fn AuthUserChangePasswordRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthUserChangePasswordRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthUserChangePasswordRequest::empty() -> Self
 pub fn AuthUserChangePasswordRequest::encode(Self) -> Bytes
 pub fn AuthUserChangePasswordRequest::equal(Self, Self) -> Bool
@@ -275,7 +275,7 @@ pub fn AuthUserChangePasswordRequest::not_equal(Self, Self) -> Bool
 pub(all) struct AuthUserChangePasswordResponse {
   header : ResponseHeader
 }
-pub fn AuthUserChangePasswordResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthUserChangePasswordResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthUserChangePasswordResponse::empty() -> Self
 pub fn AuthUserChangePasswordResponse::encode(Self) -> Bytes
 pub fn AuthUserChangePasswordResponse::equal(Self, Self) -> Bool
@@ -285,7 +285,7 @@ pub fn AuthUserChangePasswordResponse::not_equal(Self, Self) -> Bool
 pub(all) struct AuthUserDeleteRequest {
   name : String
 }
-pub fn AuthUserDeleteRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthUserDeleteRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthUserDeleteRequest::empty() -> Self
 pub fn AuthUserDeleteRequest::encode(Self) -> Bytes
 pub fn AuthUserDeleteRequest::equal(Self, Self) -> Bool
@@ -295,7 +295,7 @@ pub fn AuthUserDeleteRequest::not_equal(Self, Self) -> Bool
 pub(all) struct AuthUserDeleteResponse {
   header : ResponseHeader
 }
-pub fn AuthUserDeleteResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthUserDeleteResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthUserDeleteResponse::empty() -> Self
 pub fn AuthUserDeleteResponse::encode(Self) -> Bytes
 pub fn AuthUserDeleteResponse::equal(Self, Self) -> Bool
@@ -305,7 +305,7 @@ pub fn AuthUserDeleteResponse::not_equal(Self, Self) -> Bool
 pub(all) struct AuthUserGetRequest {
   name : String
 }
-pub fn AuthUserGetRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthUserGetRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthUserGetRequest::empty() -> Self
 pub fn AuthUserGetRequest::encode(Self) -> Bytes
 pub fn AuthUserGetRequest::equal(Self, Self) -> Bool
@@ -316,7 +316,7 @@ pub(all) struct AuthUserGetResponse {
   header : ResponseHeader
   roles : Array[String]
 }
-pub fn AuthUserGetResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthUserGetResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthUserGetResponse::empty() -> Self
 pub fn AuthUserGetResponse::encode(Self) -> Bytes
 pub fn AuthUserGetResponse::equal(Self, Self) -> Bool
@@ -327,7 +327,7 @@ pub(all) struct AuthUserGrantRoleRequest {
   user : String
   role : String
 }
-pub fn AuthUserGrantRoleRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthUserGrantRoleRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthUserGrantRoleRequest::empty() -> Self
 pub fn AuthUserGrantRoleRequest::encode(Self) -> Bytes
 pub fn AuthUserGrantRoleRequest::equal(Self, Self) -> Bool
@@ -337,7 +337,7 @@ pub fn AuthUserGrantRoleRequest::not_equal(Self, Self) -> Bool
 pub(all) struct AuthUserGrantRoleResponse {
   header : ResponseHeader
 }
-pub fn AuthUserGrantRoleResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthUserGrantRoleResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthUserGrantRoleResponse::empty() -> Self
 pub fn AuthUserGrantRoleResponse::encode(Self) -> Bytes
 pub fn AuthUserGrantRoleResponse::equal(Self, Self) -> Bool
@@ -348,7 +348,7 @@ pub(all) struct AuthUserListResponse {
   header : ResponseHeader
   users : Array[String]
 }
-pub fn AuthUserListResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthUserListResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthUserListResponse::empty() -> Self
 pub fn AuthUserListResponse::encode(Self) -> Bytes
 pub fn AuthUserListResponse::equal(Self, Self) -> Bool
@@ -359,7 +359,7 @@ pub(all) struct AuthUserRevokeRoleRequest {
   name : String
   role : String
 }
-pub fn AuthUserRevokeRoleRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthUserRevokeRoleRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthUserRevokeRoleRequest::empty() -> Self
 pub fn AuthUserRevokeRoleRequest::encode(Self) -> Bytes
 pub fn AuthUserRevokeRoleRequest::equal(Self, Self) -> Bool
@@ -369,7 +369,7 @@ pub fn AuthUserRevokeRoleRequest::not_equal(Self, Self) -> Bool
 pub(all) struct AuthUserRevokeRoleResponse {
   header : ResponseHeader
 }
-pub fn AuthUserRevokeRoleResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthUserRevokeRoleResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthUserRevokeRoleResponse::empty() -> Self
 pub fn AuthUserRevokeRoleResponse::encode(Self) -> Bytes
 pub fn AuthUserRevokeRoleResponse::equal(Self, Self) -> Bool
@@ -380,7 +380,7 @@ pub(all) struct AuthenticateRequest {
   name : String
   password : String
 }
-pub fn AuthenticateRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthenticateRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthenticateRequest::empty() -> Self
 pub fn AuthenticateRequest::encode(Self) -> Bytes
 pub fn AuthenticateRequest::equal(Self, Self) -> Bool
@@ -391,7 +391,7 @@ pub(all) struct AuthenticateResponse {
   header : ResponseHeader
   token : String
 }
-pub fn AuthenticateResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn AuthenticateResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn AuthenticateResponse::empty() -> Self
 pub fn AuthenticateResponse::encode(Self) -> Bytes
 pub fn AuthenticateResponse::equal(Self, Self) -> Bool
@@ -403,7 +403,7 @@ pub(all) struct CampaignRequest {
   value : Bytes
   lease : Int64
 }
-pub fn CampaignRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn CampaignRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn CampaignRequest::empty() -> Self
 pub fn CampaignRequest::encode(Self) -> Bytes
 pub fn CampaignRequest::equal(Self, Self) -> Bool
@@ -414,7 +414,7 @@ pub(all) struct CampaignResponse {
   header : ResponseHeader
   leader : LeaderKey
 }
-pub fn CampaignResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn CampaignResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn CampaignResponse::empty() -> Self
 pub fn CampaignResponse::encode(Self) -> Bytes
 pub fn CampaignResponse::equal(Self, Self) -> Bool
@@ -449,7 +449,7 @@ pub(all) struct CompactionRequest {
   revision : Int64
   physical : Bool
 }
-pub fn CompactionRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn CompactionRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn CompactionRequest::empty() -> Self
 pub fn CompactionRequest::encode(Self) -> Bytes
 pub fn CompactionRequest::equal(Self, Self) -> Bool
@@ -459,7 +459,7 @@ pub fn CompactionRequest::not_equal(Self, Self) -> Bool
 pub(all) struct CompactionResponse {
   header : ResponseHeader
 }
-pub fn CompactionResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn CompactionResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn CompactionResponse::empty() -> Self
 pub fn CompactionResponse::encode(Self) -> Bytes
 pub fn CompactionResponse::equal(Self, Self) -> Bool
@@ -473,7 +473,7 @@ pub(all) struct Compare {
   range_end : Bytes
   target_union : CmpTarget
 }
-pub fn Compare::decode(Bytes) -> Self raise @proto.PbError
+pub fn Compare::decode(Bytes) -> Self raise @proto.Refused
 pub fn Compare::empty() -> Self
 pub fn Compare::encode(Self) -> Bytes
 pub fn Compare::equal(Self, Self) -> Bool
@@ -508,7 +508,7 @@ pub fn CompareTarget::to_int(Self) -> Int32
 pub(all) struct DefragmentResponse {
   header : ResponseHeader
 }
-pub fn DefragmentResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn DefragmentResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn DefragmentResponse::empty() -> Self
 pub fn DefragmentResponse::encode(Self) -> Bytes
 pub fn DefragmentResponse::equal(Self, Self) -> Bool
@@ -520,7 +520,7 @@ pub(all) struct DeleteRangeRequest {
   range_end : Bytes
   prev_kv : Bool
 }
-pub fn DeleteRangeRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn DeleteRangeRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn DeleteRangeRequest::empty() -> Self
 pub fn DeleteRangeRequest::encode(Self) -> Bytes
 pub fn DeleteRangeRequest::equal(Self, Self) -> Bool
@@ -532,7 +532,7 @@ pub(all) struct DeleteRangeResponse {
   deleted : Int64
   prev_kvs : Array[KeyValue]
 }
-pub fn DeleteRangeResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn DeleteRangeResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn DeleteRangeResponse::empty() -> Self
 pub fn DeleteRangeResponse::encode(Self) -> Bytes
 pub fn DeleteRangeResponse::equal(Self, Self) -> Bool
@@ -554,7 +554,7 @@ pub(all) struct DowngradeRequest {
   action : DowngradeAction
   version : String
 }
-pub fn DowngradeRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn DowngradeRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn DowngradeRequest::empty() -> Self
 pub fn DowngradeRequest::encode(Self) -> Bytes
 pub fn DowngradeRequest::equal(Self, Self) -> Bool
@@ -565,7 +565,7 @@ pub(all) struct DowngradeResponse {
   header : ResponseHeader
   version : String
 }
-pub fn DowngradeResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn DowngradeResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn DowngradeResponse::empty() -> Self
 pub fn DowngradeResponse::encode(Self) -> Bytes
 pub fn DowngradeResponse::equal(Self, Self) -> Bool
@@ -577,7 +577,7 @@ pub(all) struct Event {
   kv : KeyValue
   prev_kv : KeyValue
 }
-pub fn Event::decode(Bytes) -> Self raise @proto.PbError
+pub fn Event::decode(Bytes) -> Self raise @proto.Refused
 pub fn Event::empty() -> Self
 pub fn Event::encode(Self) -> Bytes
 pub fn Event::equal(Self, Self) -> Bool
@@ -619,7 +619,7 @@ pub(all) struct HashKVResponse {
   compact_revision : Int64
   hash_revision : Int64
 }
-pub fn HashKVResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn HashKVResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn HashKVResponse::empty() -> Self
 pub fn HashKVResponse::encode(Self) -> Bytes
 pub fn HashKVResponse::equal(Self, Self) -> Bool
@@ -630,7 +630,7 @@ pub(all) struct HashResponse {
   header : ResponseHeader
   hash : UInt32
 }
-pub fn HashResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn HashResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn HashResponse::empty() -> Self
 pub fn HashResponse::encode(Self) -> Bytes
 pub fn HashResponse::equal(Self, Self) -> Bool
@@ -645,7 +645,7 @@ pub(all) struct KeyValue {
   value : Bytes
   lease : Int64
 }
-pub fn KeyValue::decode(Bytes) -> Self raise @proto.PbError
+pub fn KeyValue::decode(Bytes) -> Self raise @proto.Refused
 pub fn KeyValue::empty() -> Self
 pub fn KeyValue::encode(Self) -> Bytes
 pub fn KeyValue::equal(Self, Self) -> Bool
@@ -659,7 +659,7 @@ pub(all) struct LeaderKey {
   rev : Int64
   lease : Int64
 }
-pub fn LeaderKey::decode(Bytes) -> Self raise @proto.PbError
+pub fn LeaderKey::decode(Bytes) -> Self raise @proto.Refused
 pub fn LeaderKey::empty() -> Self
 pub fn LeaderKey::encode(Self) -> Bytes
 pub fn LeaderKey::equal(Self, Self) -> Bool
@@ -669,7 +669,7 @@ pub fn LeaderKey::not_equal(Self, Self) -> Bool
 pub(all) struct LeaderRequest {
   name : Bytes
 }
-pub fn LeaderRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn LeaderRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn LeaderRequest::empty() -> Self
 pub fn LeaderRequest::encode(Self) -> Bytes
 pub fn LeaderRequest::equal(Self, Self) -> Bool
@@ -680,7 +680,7 @@ pub(all) struct LeaderResponse {
   header : ResponseHeader
   kv : KeyValue
 }
-pub fn LeaderResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn LeaderResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn LeaderResponse::empty() -> Self
 pub fn LeaderResponse::encode(Self) -> Bytes
 pub fn LeaderResponse::equal(Self, Self) -> Bool
@@ -691,7 +691,7 @@ pub(all) struct LeaseGrantRequest {
   ttl : Int64
   id : Int64
 }
-pub fn LeaseGrantRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn LeaseGrantRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn LeaseGrantRequest::empty() -> Self
 pub fn LeaseGrantRequest::encode(Self) -> Bytes
 pub fn LeaseGrantRequest::equal(Self, Self) -> Bool
@@ -704,7 +704,7 @@ pub(all) struct LeaseGrantResponse {
   ttl : Int64
   error : String
 }
-pub fn LeaseGrantResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn LeaseGrantResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn LeaseGrantResponse::empty() -> Self
 pub fn LeaseGrantResponse::encode(Self) -> Bytes
 pub fn LeaseGrantResponse::equal(Self, Self) -> Bool
@@ -714,7 +714,7 @@ pub fn LeaseGrantResponse::not_equal(Self, Self) -> Bool
 pub(all) struct LeaseKeepAliveRequest {
   id : Int64
 }
-pub fn LeaseKeepAliveRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn LeaseKeepAliveRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn LeaseKeepAliveRequest::empty() -> Self
 pub fn LeaseKeepAliveRequest::encode(Self) -> Bytes
 pub fn LeaseKeepAliveRequest::equal(Self, Self) -> Bool
@@ -726,7 +726,7 @@ pub(all) struct LeaseKeepAliveResponse {
   id : Int64
   ttl : Int64
 }
-pub fn LeaseKeepAliveResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn LeaseKeepAliveResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn LeaseKeepAliveResponse::empty() -> Self
 pub fn LeaseKeepAliveResponse::encode(Self) -> Bytes
 pub fn LeaseKeepAliveResponse::equal(Self, Self) -> Bool
@@ -737,7 +737,7 @@ pub(all) struct LeaseLeasesResponse {
   header : ResponseHeader
   leases : Array[LeaseStatus]
 }
-pub fn LeaseLeasesResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn LeaseLeasesResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn LeaseLeasesResponse::empty() -> Self
 pub fn LeaseLeasesResponse::encode(Self) -> Bytes
 pub fn LeaseLeasesResponse::equal(Self, Self) -> Bool
@@ -747,7 +747,7 @@ pub fn LeaseLeasesResponse::not_equal(Self, Self) -> Bool
 pub(all) struct LeaseRevokeRequest {
   id : Int64
 }
-pub fn LeaseRevokeRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn LeaseRevokeRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn LeaseRevokeRequest::empty() -> Self
 pub fn LeaseRevokeRequest::encode(Self) -> Bytes
 pub fn LeaseRevokeRequest::equal(Self, Self) -> Bool
@@ -757,7 +757,7 @@ pub fn LeaseRevokeRequest::not_equal(Self, Self) -> Bool
 pub(all) struct LeaseRevokeResponse {
   header : ResponseHeader
 }
-pub fn LeaseRevokeResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn LeaseRevokeResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn LeaseRevokeResponse::empty() -> Self
 pub fn LeaseRevokeResponse::encode(Self) -> Bytes
 pub fn LeaseRevokeResponse::equal(Self, Self) -> Bool
@@ -767,7 +767,7 @@ pub fn LeaseRevokeResponse::not_equal(Self, Self) -> Bool
 pub(all) struct LeaseStatus {
   id : Int64
 }
-pub fn LeaseStatus::decode(Bytes) -> Self raise @proto.PbError
+pub fn LeaseStatus::decode(Bytes) -> Self raise @proto.Refused
 pub fn LeaseStatus::empty() -> Self
 pub fn LeaseStatus::encode(Self) -> Bytes
 pub fn LeaseStatus::equal(Self, Self) -> Bool
@@ -778,7 +778,7 @@ pub(all) struct LeaseTimeToLiveRequest {
   id : Int64
   keys : Bool
 }
-pub fn LeaseTimeToLiveRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn LeaseTimeToLiveRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn LeaseTimeToLiveRequest::empty() -> Self
 pub fn LeaseTimeToLiveRequest::encode(Self) -> Bytes
 pub fn LeaseTimeToLiveRequest::equal(Self, Self) -> Bool
@@ -792,7 +792,7 @@ pub(all) struct LeaseTimeToLiveResponse {
   granted_ttl : Int64
   keys : Array[Bytes]
 }
-pub fn LeaseTimeToLiveResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn LeaseTimeToLiveResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn LeaseTimeToLiveResponse::empty() -> Self
 pub fn LeaseTimeToLiveResponse::encode(Self) -> Bytes
 pub fn LeaseTimeToLiveResponse::equal(Self, Self) -> Bool
@@ -803,7 +803,7 @@ pub(all) struct LockRequest {
   name : Bytes
   lease : Int64
 }
-pub fn LockRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn LockRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn LockRequest::empty() -> Self
 pub fn LockRequest::encode(Self) -> Bytes
 pub fn LockRequest::equal(Self, Self) -> Bool
@@ -814,7 +814,7 @@ pub(all) struct LockResponse {
   header : ResponseHeader
   key : Bytes
 }
-pub fn LockResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn LockResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn LockResponse::empty() -> Self
 pub fn LockResponse::encode(Self) -> Bytes
 pub fn LockResponse::equal(Self, Self) -> Bool
@@ -827,7 +827,7 @@ pub(all) struct Member {
   peer_urls : Array[String]
   client_urls : Array[String]
 }
-pub fn Member::decode(Bytes) -> Self raise @proto.PbError
+pub fn Member::decode(Bytes) -> Self raise @proto.Refused
 pub fn Member::empty() -> Self
 pub fn Member::encode(Self) -> Bytes
 pub fn Member::equal(Self, Self) -> Bool
@@ -838,7 +838,7 @@ pub(all) struct MemberAddRequest {
   peer_urls : Array[String]
   is_learner : Bool
 }
-pub fn MemberAddRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn MemberAddRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn MemberAddRequest::empty() -> Self
 pub fn MemberAddRequest::encode(Self) -> Bytes
 pub fn MemberAddRequest::equal(Self, Self) -> Bool
@@ -850,7 +850,7 @@ pub(all) struct MemberAddResponse {
   member_ : Member
   members : Array[Member]
 }
-pub fn MemberAddResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn MemberAddResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn MemberAddResponse::empty() -> Self
 pub fn MemberAddResponse::encode(Self) -> Bytes
 pub fn MemberAddResponse::equal(Self, Self) -> Bool
@@ -860,7 +860,7 @@ pub fn MemberAddResponse::not_equal(Self, Self) -> Bool
 pub(all) struct MemberListRequest {
   linearizable : Bool
 }
-pub fn MemberListRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn MemberListRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn MemberListRequest::empty() -> Self
 pub fn MemberListRequest::encode(Self) -> Bytes
 pub fn MemberListRequest::equal(Self, Self) -> Bool
@@ -871,7 +871,7 @@ pub(all) struct MemberListResponse {
   header : ResponseHeader
   members : Array[Member]
 }
-pub fn MemberListResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn MemberListResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn MemberListResponse::empty() -> Self
 pub fn MemberListResponse::encode(Self) -> Bytes
 pub fn MemberListResponse::equal(Self, Self) -> Bool
@@ -881,7 +881,7 @@ pub fn MemberListResponse::not_equal(Self, Self) -> Bool
 pub(all) struct MemberPromoteRequest {
   id : UInt64
 }
-pub fn MemberPromoteRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn MemberPromoteRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn MemberPromoteRequest::empty() -> Self
 pub fn MemberPromoteRequest::encode(Self) -> Bytes
 pub fn MemberPromoteRequest::equal(Self, Self) -> Bool
@@ -892,7 +892,7 @@ pub(all) struct MemberPromoteResponse {
   header : ResponseHeader
   members : Array[Member]
 }
-pub fn MemberPromoteResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn MemberPromoteResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn MemberPromoteResponse::empty() -> Self
 pub fn MemberPromoteResponse::encode(Self) -> Bytes
 pub fn MemberPromoteResponse::equal(Self, Self) -> Bool
@@ -902,7 +902,7 @@ pub fn MemberPromoteResponse::not_equal(Self, Self) -> Bool
 pub(all) struct MemberRemoveRequest {
   id : UInt64
 }
-pub fn MemberRemoveRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn MemberRemoveRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn MemberRemoveRequest::empty() -> Self
 pub fn MemberRemoveRequest::encode(Self) -> Bytes
 pub fn MemberRemoveRequest::equal(Self, Self) -> Bool
@@ -913,7 +913,7 @@ pub(all) struct MemberRemoveResponse {
   header : ResponseHeader
   members : Array[Member]
 }
-pub fn MemberRemoveResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn MemberRemoveResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn MemberRemoveResponse::empty() -> Self
 pub fn MemberRemoveResponse::encode(Self) -> Bytes
 pub fn MemberRemoveResponse::equal(Self, Self) -> Bool
@@ -924,7 +924,7 @@ pub(all) struct MemberUpdateRequest {
   id : UInt64
   peer_urls : Array[String]
 }
-pub fn MemberUpdateRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn MemberUpdateRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn MemberUpdateRequest::empty() -> Self
 pub fn MemberUpdateRequest::encode(Self) -> Bytes
 pub fn MemberUpdateRequest::equal(Self, Self) -> Bool
@@ -935,7 +935,7 @@ pub(all) struct MemberUpdateResponse {
   header : ResponseHeader
   members : Array[Member]
 }
-pub fn MemberUpdateResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn MemberUpdateResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn MemberUpdateResponse::empty() -> Self
 pub fn MemberUpdateResponse::encode(Self) -> Bytes
 pub fn MemberUpdateResponse::equal(Self, Self) -> Bool
@@ -945,7 +945,7 @@ pub fn MemberUpdateResponse::not_equal(Self, Self) -> Bool
 pub(all) struct MoveLeaderRequest {
   target_id : UInt64
 }
-pub fn MoveLeaderRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn MoveLeaderRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn MoveLeaderRequest::empty() -> Self
 pub fn MoveLeaderRequest::encode(Self) -> Bytes
 pub fn MoveLeaderRequest::equal(Self, Self) -> Bool
@@ -955,7 +955,7 @@ pub fn MoveLeaderRequest::not_equal(Self, Self) -> Bool
 pub(all) struct MoveLeaderResponse {
   header : ResponseHeader
 }
-pub fn MoveLeaderResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn MoveLeaderResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn MoveLeaderResponse::empty() -> Self
 pub fn MoveLeaderResponse::encode(Self) -> Bytes
 pub fn MoveLeaderResponse::equal(Self, Self) -> Bool
@@ -967,7 +967,7 @@ pub(all) struct Permission {
   range_end : Bytes
   perm_type : PermissionType
 }
-pub fn Permission::decode(Bytes) -> Self raise @proto.PbError
+pub fn Permission::decode(Bytes) -> Self raise @proto.Refused
 pub fn Permission::empty() -> Self
 pub fn Permission::encode(Self) -> Bytes
 pub fn Permission::equal(Self, Self) -> Bool
@@ -989,7 +989,7 @@ pub(all) struct ProclaimRequest {
   leader : LeaderKey
   value : Bytes
 }
-pub fn ProclaimRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn ProclaimRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn ProclaimRequest::empty() -> Self
 pub fn ProclaimRequest::encode(Self) -> Bytes
 pub fn ProclaimRequest::equal(Self, Self) -> Bool
@@ -999,7 +999,7 @@ pub fn ProclaimRequest::not_equal(Self, Self) -> Bool
 pub(all) struct ProclaimResponse {
   header : ResponseHeader
 }
-pub fn ProclaimResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn ProclaimResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn ProclaimResponse::empty() -> Self
 pub fn ProclaimResponse::encode(Self) -> Bytes
 pub fn ProclaimResponse::equal(Self, Self) -> Bool
@@ -1014,7 +1014,7 @@ pub(all) struct PutRequest {
   ignore_value : Bool
   ignore_lease : Bool
 }
-pub fn PutRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn PutRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn PutRequest::empty() -> Self
 pub fn PutRequest::encode(Self) -> Bytes
 pub fn PutRequest::equal(Self, Self) -> Bool
@@ -1025,7 +1025,7 @@ pub(all) struct PutResponse {
   header : ResponseHeader
   prev_kv : KeyValue
 }
-pub fn PutResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn PutResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn PutResponse::empty() -> Self
 pub fn PutResponse::encode(Self) -> Bytes
 pub fn PutResponse::equal(Self, Self) -> Bool
@@ -1047,7 +1047,7 @@ pub(all) struct RangeRequest {
   min_create_revision : Int64
   max_create_revision : Int64
 }
-pub fn RangeRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn RangeRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn RangeRequest::empty() -> Self
 pub fn RangeRequest::encode(Self) -> Bytes
 pub fn RangeRequest::equal(Self, Self) -> Bool
@@ -1060,7 +1060,7 @@ pub(all) struct RangeResponse {
   more : Bool
   count : Int64
 }
-pub fn RangeResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn RangeResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn RangeResponse::empty() -> Self
 pub fn RangeResponse::encode(Self) -> Bytes
 pub fn RangeResponse::equal(Self, Self) -> Bool
@@ -1073,7 +1073,7 @@ pub(all) enum RequestOp {
   RequestDeleteRange(DeleteRangeRequest)
   RequestTxn(TxnRequest)
 }
-pub fn RequestOp::decode(Bytes) -> Self raise @proto.PbError
+pub fn RequestOp::decode(Bytes) -> Self raise @proto.Refused
 pub fn RequestOp::encode(Self) -> Bytes
 pub fn RequestOp::equal(Self, Self) -> Bool
 pub fn RequestOp::not_equal(Self, Self) -> Bool
@@ -1082,7 +1082,7 @@ pub fn RequestOp::not_equal(Self, Self) -> Bool
 pub(all) struct ResignRequest {
   leader : LeaderKey
 }
-pub fn ResignRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn ResignRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn ResignRequest::empty() -> Self
 pub fn ResignRequest::encode(Self) -> Bytes
 pub fn ResignRequest::equal(Self, Self) -> Bool
@@ -1092,7 +1092,7 @@ pub fn ResignRequest::not_equal(Self, Self) -> Bool
 pub(all) struct ResignResponse {
   header : ResponseHeader
 }
-pub fn ResignResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn ResignResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn ResignResponse::empty() -> Self
 pub fn ResignResponse::encode(Self) -> Bytes
 pub fn ResignResponse::equal(Self, Self) -> Bool
@@ -1105,7 +1105,7 @@ pub(all) struct ResponseHeader {
   revision : Int64
   raft_term : UInt64
 }
-pub fn ResponseHeader::decode(Bytes) -> Self raise @proto.PbError
+pub fn ResponseHeader::decode(Bytes) -> Self raise @proto.Refused
 pub fn ResponseHeader::empty() -> Self
 pub fn ResponseHeader::encode(Self) -> Bytes
 pub fn ResponseHeader::equal(Self, Self) -> Bool
@@ -1118,7 +1118,7 @@ pub(all) enum ResponseOp {
   ResponseDeleteRange(DeleteRangeResponse)
   ResponseTxn(TxnResponse)
 }
-pub fn ResponseOp::decode(Bytes) -> Self raise @proto.PbError
+pub fn ResponseOp::decode(Bytes) -> Self raise @proto.Refused
 pub fn ResponseOp::encode(Self) -> Bytes
 pub fn ResponseOp::equal(Self, Self) -> Bool
 pub fn ResponseOp::not_equal(Self, Self) -> Bool
@@ -1137,7 +1137,7 @@ pub(all) struct SnapshotResponse {
   blob : Bytes
   remaining_bytes : Int64
 }
-pub fn SnapshotResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn SnapshotResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn SnapshotResponse::empty() -> Self
 pub fn SnapshotResponse::encode(Self) -> Bytes
 pub fn SnapshotResponse::equal(Self, Self) -> Bool
@@ -1188,7 +1188,7 @@ pub(all) struct StatusResponse {
   errors : Array[Alarm]
   db_size_in_use : Int64
 }
-pub fn StatusResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn StatusResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn StatusResponse::empty() -> Self
 pub fn StatusResponse::encode(Self) -> Bytes
 pub fn StatusResponse::equal(Self, Self) -> Bool
@@ -1211,7 +1211,7 @@ pub(all) struct TxnRequest {
   success : Array[RequestOp]
   failure : Array[RequestOp]
 }
-pub fn TxnRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn TxnRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn TxnRequest::empty() -> Self
 pub fn TxnRequest::encode(Self) -> Bytes
 pub fn TxnRequest::equal(Self, Self) -> Bool
@@ -1223,7 +1223,7 @@ pub(all) struct TxnResponse {
   succeeded : Bool
   responses : Array[ResponseOp]
 }
-pub fn TxnResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn TxnResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn TxnResponse::empty() -> Self
 pub fn TxnResponse::encode(Self) -> Bytes
 pub fn TxnResponse::equal(Self, Self) -> Bool
@@ -1233,7 +1233,7 @@ pub fn TxnResponse::not_equal(Self, Self) -> Bool
 pub(all) struct UnlockRequest {
   key : Bytes
 }
-pub fn UnlockRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn UnlockRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn UnlockRequest::empty() -> Self
 pub fn UnlockRequest::encode(Self) -> Bytes
 pub fn UnlockRequest::equal(Self, Self) -> Bool
@@ -1243,7 +1243,7 @@ pub fn UnlockRequest::not_equal(Self, Self) -> Bool
 pub(all) struct UnlockResponse {
   header : ResponseHeader
 }
-pub fn UnlockResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn UnlockResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn UnlockResponse::empty() -> Self
 pub fn UnlockResponse::encode(Self) -> Bytes
 pub fn UnlockResponse::equal(Self, Self) -> Bool
@@ -1253,7 +1253,7 @@ pub fn UnlockResponse::not_equal(Self, Self) -> Bool
 pub(all) struct UserAddOptions {
   no_password : Bool
 }
-pub fn UserAddOptions::decode(Bytes) -> Self raise @proto.PbError
+pub fn UserAddOptions::decode(Bytes) -> Self raise @proto.Refused
 pub fn UserAddOptions::empty() -> Self
 pub fn UserAddOptions::encode(Self) -> Bytes
 pub fn UserAddOptions::equal(Self, Self) -> Bool
@@ -1263,7 +1263,7 @@ pub fn UserAddOptions::not_equal(Self, Self) -> Bool
 pub(all) struct WatchCancelRequest {
   watch_id : Int64
 }
-pub fn WatchCancelRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn WatchCancelRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn WatchCancelRequest::empty() -> Self
 pub fn WatchCancelRequest::encode(Self) -> Bytes
 pub fn WatchCancelRequest::equal(Self, Self) -> Bool
@@ -1280,7 +1280,7 @@ pub(all) struct WatchCreateRequest {
   watch_id : Int64
   fragment : Bool
 }
-pub fn WatchCreateRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn WatchCreateRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn WatchCreateRequest::empty() -> Self
 pub fn WatchCreateRequest::encode(Self) -> Bytes
 pub fn WatchCreateRequest::equal(Self, Self) -> Bool
@@ -1300,7 +1300,7 @@ pub(all) enum WatchRequest {
   CancelRequest(WatchCancelRequest)
   ProgressRequest(WatchProgressRequest)
 }
-pub fn WatchRequest::decode(Bytes) -> Self raise @proto.PbError
+pub fn WatchRequest::decode(Bytes) -> Self raise @proto.Refused
 pub fn WatchRequest::encode(Self) -> Bytes
 pub fn WatchRequest::equal(Self, Self) -> Bool
 pub fn WatchRequest::not_equal(Self, Self) -> Bool
@@ -1316,7 +1316,7 @@ pub(all) struct WatchResponse {
   cancel_reason : String
   fragment : Bool
 }
-pub fn WatchResponse::decode(Bytes) -> Self raise @proto.PbError
+pub fn WatchResponse::decode(Bytes) -> Self raise @proto.Refused
 pub fn WatchResponse::empty() -> Self
 pub fn WatchResponse::encode(Self) -> Bytes
 pub fn WatchResponse::equal(Self, Self) -> Bool
