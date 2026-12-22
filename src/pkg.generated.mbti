@@ -75,6 +75,8 @@ pub struct View {
 }
 pub fn View::endpoints(Self) -> Array[Endpoint]
 pub async fn View::follow(Self, &Discovery, String, retry? : Int32, report? : (Error) -> Unit) -> Unit
+pub fn View::is_empty(Self) -> Bool
+pub fn View::len(Self) -> Int32
 pub fn View::new() -> Self
 pub fn View::revision(Self) -> Int64
 

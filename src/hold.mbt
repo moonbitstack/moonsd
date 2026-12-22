@@ -95,6 +95,18 @@ pub fn View::revision(self : View) -> Int64 {
 }
 
 ///|
+/// The number of endpoints in the latest snapshot.
+pub fn View::len(self : View) -> Int32 {
+  self.latest.endpoints.length()
+}
+
+///|
+/// Return true when the latest snapshot carries no endpoints.
+pub fn View::is_empty(self : View) -> Bool {
+  self.latest.endpoints.is_empty()
+}
+
+///|
 /// Keep this view on `service` until the task is cancelled. When a watcher fails the view keeps
 /// what it last heard, since a stale list beats none, tells `report`, and watches again after
 /// `retry` milliseconds.

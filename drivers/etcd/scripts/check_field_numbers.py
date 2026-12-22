@@ -4,9 +4,9 @@
 A round trip through our own encoder and decoder cannot catch a wrong number, and a field nobody
 reads against a real server looks fine for ever, so the numbers are compared with the source.
 
-The HTTP/JSON gateway names the same fields in text, so the tables in `src/gateway_fields_*.mbt`
-are checked the same way: the number, the name, the kind, and the enumeration names, against the
-same .proto files.
+The HTTP/JSON gateway names the same fields in text, so the tables in `src/admin.mbt` and
+`src/kvfields.mbt` are checked the same way: the number, the name, the kind, and the enumeration names,
+against the same .proto files.
 
     python3 scripts/check_field_numbers.py [tag]
 """
@@ -130,7 +130,7 @@ def gateway_rows():
         r"presence: (true|false),?\s*\}",
         re.S,
     )
-    for path in sorted((ROOT / "src").glob("gateway_fields_*.mbt")):
+    for path in [ROOT / "src" / "admin.mbt", ROOT / "src" / "kvfields.mbt"]:
         text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
         message = None
         for m in pattern.finditer(text):

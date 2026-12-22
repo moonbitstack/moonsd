@@ -1,6 +1,6 @@
 name = "moonbitstack/moonsd"
 
-version = "0.2.7"
+version = "0.3.0"
 
 readme = "README.md"
 
@@ -29,7 +29,9 @@ keywords = [
   "revision",
   "in-memory",
   "async",
-  "moonbit",
+  "kratos",
+  "go-zero",
+  "service-mesh",
 ]
 
 description = "Service discovery for MoonBit: the contract a registry implements, an in-process registry, a conformance suite, and clients for Redis, etcd and Consul."

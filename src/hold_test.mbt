@@ -156,5 +156,9 @@ async test "a view takes the word of a restarted watcher, even when it is older"
   })
   assert_eq(view.revision(), 2L)
   assert_eq(view.endpoints()[0].port, 2)
+  assert_eq(view.len(), 1)
+  assert_false(view.is_empty())
+  assert_true(@moonsd.View::new().is_empty())
+  assert_eq(@moonsd.View::new().len(), 0)
   assert_true(errors.length() >= 1)
 }

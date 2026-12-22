@@ -1,6 +1,6 @@
 name = "moonbitstack/moonconsul"
 
-version = "0.2.7"
+version = "0.3.0"
 
 readme = "README.md"
 
@@ -36,7 +36,8 @@ keywords = [
   "binding-rule",
   "jwt",
   "client",
-  "moonbit",
+  "hashicorp",
+  "consul-api",
 ]
 
 description = "A complete Consul client for MoonBit: agent, catalog, health, KV (with CAS, locks and semaphores), sessions, events, ACL (with auth-method logins), status, coordinate, prepared queries, config entries and Connect (CA certificates, authorization and intentions), with blocking queries and watch."
@@ -47,7 +48,7 @@ import {
   "moonbitstack/moonjson@0.5.5",
   "moonbitlang/async@0.22.11",
   "moonbitstack/moonfetch@0.3.2",
-  "moonbitstack/moonsd@0.2.7",
+  "moonbitstack/moonsd@0.3.0",
   "moonbitstack/mooncrypt@0.5.5",
   "moonbitstack/moonurl@0.3.5",
 }

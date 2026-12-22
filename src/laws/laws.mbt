@@ -32,3 +32,14 @@ pub fn next_revision(
 } {
   current + 1
 }
+
+///|
+pub fn renew_within_ttl(
+  ttl : Int32,
+) -> Bool where {
+  proof_require: valid_ttl(ttl),
+  proof_ensure: r => r,
+} {
+  let interval = if ttl <= 3 { 1 } else { ttl / 3 }
+  interval >= 1 && interval <= ttl
+}
