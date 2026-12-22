@@ -40,7 +40,7 @@
       <p class="folio">Reference</p>
       <h1 style="font-size:clamp(32px,4.2vw,52px);margin:var(--s4) 0">The API, module by module</h1>
       <p class="lede" style="max-width:62ch">
-        Every public declaration of the four modules — 1848 of them across 15 packages —
+        Every public declaration of the four modules — 1850 of them across 15 packages —
         listed from the interfaces the compiler prints, with the prose from the doc comments. A
         method appears under the type it belongs to, and the interfaces are the ones the package
         exports, not a summary of them.
@@ -56,7 +56,7 @@
       </div>
       <div class="docgrid">
         <aside class="side" aria-label="Modules">
-          <div class="grp">moonsd</div><a href="#moonsd">moonsd<span class="n">39</span></a>
+          <div class="grp">moonsd</div><a href="#moonsd">moonsd<span class="n">41</span></a>
 <a href="#moonsd-memory">memory<span class="n">14</span></a>
 <a href="#moonsd-conformance">conformance<span class="n">2</span></a>
 <div class="grp">moonredis</div><a href="#moonredis">moonredis<span class="n">518</span></a>
@@ -73,8 +73,8 @@
 <a href="#moonconsul-sd">sd<span class="n">11</span></a>
         </aside>
         <div id="ref">
-          <section class="mod" id="moonsd"><div class="mod__head"><h2>moonsd</h2><span class="folio">55 public items</span></div><p style="color:var(--ink-soft);max-width:70ch">the contract: three traits, two helpers, a registry in this process and the suite every backend runs</p><section class="pkg" id="moonsd">
-<div class="pkg__head"><h3>moonsd</h3><span class="n">39 items · moonbitstack/moonsd</span></div>
+          <section class="mod" id="moonsd"><div class="mod__head"><h2>moonsd</h2><span class="folio">57 public items</span></div><p style="color:var(--ink-soft);max-width:70ch">the contract: three traits, two helpers, a registry in this process and the suite every backend runs</p><section class="pkg" id="moonsd">
+<div class="pkg__head"><h3>moonsd</h3><span class="n">41 items · moonbitstack/moonsd</span></div>
 <div class="pkg__group">Types <span class="n">8</span></div>
 <div class="entry" data-name="discovery trait"><pre class="sig">pub(open) trait Discovery {
   async fn resolve(Self, String) -&gt; Array[Endpoint]
@@ -117,7 +117,7 @@
 <div class="entry" data-name="retry let"><pre class="sig">pub let retry : Int32</pre><div class="doc"><p>How long <code class="inline">View::follow</code> waits before watching again after a watcher fails, in milliseconds.</p></div></div>
 <div class="entry" data-name="ttl let"><pre class="sig">pub let ttl : Int32</pre><div class="doc"><p>How long a registration lasts without being renewed, in milliseconds. Ten seconds is the interval a registry conventionally uses: long enough that one lost renewal is not fatal, short enough that an instance which died is noticed quickly.</p></div></div>
 <div class="entry" data-name="weight let"><pre class="sig">pub let weight : Int32</pre><div class="doc"><p>The weight an endpoint carries unless it says otherwise.</p></div></div>
-<div class="pkg__group">Functions &amp; methods <span class="n">13</span></div>
+<div class="pkg__group">Functions &amp; methods <span class="n">15</span></div>
 <div class="entry" data-name="endpoint::address fn"><pre class="sig">pub fn Endpoint::address(Self) -&gt; String</pre><div class="doc"><p><code class="inline">host:port</code>, with an IPv6 host in brackets, as a socket address is written.</p></div></div>
 <div class="entry" data-name="endpoint::from_json fn"><pre class="sig">pub fn Endpoint::from_json(@json.Json, @json.DecodeContext) -&gt; Self raise @json.JsonDecodeError</pre></div>
 <div class="entry" data-name="endpoint::new fn"><pre class="sig">pub fn Endpoint::new(String, Int32, id? : String, weight? : Int32, metadata? : Map[String, String]) -&gt; Self</pre></div>
@@ -129,6 +129,8 @@
 <div class="entry" data-name="update::to_json fn"><pre class="sig">pub fn Update::to_json(Self) -&gt; @json.Json</pre></div>
 <div class="entry" data-name="view::endpoints fn"><pre class="sig">pub fn View::endpoints(Self) -&gt; Array[Endpoint]</pre><div class="doc"><p>The endpoints as last heard; empty until the first update.</p></div></div>
 <div class="entry" data-name="view::follow fn"><pre class="sig">pub async fn View::follow(Self, &amp;Discovery, String, retry? : Int32, report? : (Error) -&gt; Unit) -&gt; Unit</pre><div class="doc"><p>Keep this view on <code class="inline">service</code> until the task is cancelled. When a watcher fails the view keeps what it last heard, since a stale list beats none, tells <code class="inline">report</code>, and watches again after <code class="inline">retry</code> milliseconds.</p></div></div>
+<div class="entry" data-name="view::is_empty fn"><pre class="sig">pub fn View::is_empty(Self) -&gt; Bool</pre><div class="doc"><p>Return true when the latest snapshot carries no endpoints.</p></div></div>
+<div class="entry" data-name="view::len fn"><pre class="sig">pub fn View::len(Self) -&gt; Int32</pre><div class="doc"><p>The number of endpoints in the latest snapshot.</p></div></div>
 <div class="entry" data-name="view::new fn"><pre class="sig">pub fn View::new() -&gt; Self</pre></div>
 <div class="entry" data-name="view::revision fn"><pre class="sig">pub fn View::revision(Self) -&gt; Int64</pre><div class="doc"><p>The revision of the last update, <code class="inline">0</code> until the first.</p></div></div>
 <div class="pkg__group">Implementations <span class="n">1</span></div>
