@@ -40,7 +40,7 @@
       <p class="folio">Reference</p>
       <h1 style="font-size:clamp(32px,4.2vw,52px);margin:var(--s4) 0">The API, module by module</h1>
       <p class="lede" style="max-width:62ch">
-        Every public declaration of the four modules — 1850 of them across 15 packages —
+        Every public declaration of the four modules — 1851 of them across 15 packages —
         listed from the interfaces the compiler prints, with the prose from the doc comments. A
         method appears under the type it belongs to, and the interfaces are the ones the package
         exports, not a summary of them.
@@ -67,7 +67,7 @@
 <a href="#moonetcd-client">client<span class="n">211</span></a>
 <a href="#moonetcd-concurrency">concurrency<span class="n">16</span></a>
 <a href="#moonetcd-sd">sd<span class="n">10</span></a>
-<div class="grp">moonconsul</div><a href="#moonconsul">moonconsul<span class="n">284</span></a>
+<div class="grp">moonconsul</div><a href="#moonconsul">moonconsul<span class="n">285</span></a>
 <a href="#moonconsul-fetch">fetch<span class="n">5</span></a>
 <a href="#moonconsul-concurrency">concurrency<span class="n">22</span></a>
 <a href="#moonconsul-sd">sd<span class="n">11</span></a>
@@ -2578,8 +2578,8 @@
 <div class="entry" data-name=" impl"><pre class="sig">pub impl @moonsd.Discovery for Registry</pre></div>
 <div class="entry" data-name=" impl"><pre class="sig">pub impl @moonsd.Registrar for Registry</pre></div>
 </section></section>
-<section class="mod" id="moonconsul"><div class="mod__head"><h2>moonconsul</h2><span class="folio">322 public items</span></div><p style="color:var(--ink-soft);max-width:70ch">a Consul client, and the contract as services with ttl checks</p><section class="pkg" id="moonconsul">
-<div class="pkg__head"><h3>moonconsul</h3><span class="n">284 items · moonbitstack/moonconsul</span></div>
+<section class="mod" id="moonconsul"><div class="mod__head"><h2>moonconsul</h2><span class="folio">323 public items</span></div><p style="color:var(--ink-soft);max-width:70ch">a Consul client, and the contract as services with ttl checks</p><section class="pkg" id="moonconsul">
+<div class="pkg__head"><h3>moonconsul</h3><span class="n">285 items · moonbitstack/moonconsul</span></div>
 <div class="pkg__group">Types <span class="n">93</span></div>
 <div class="entry" data-name="acl struct"><pre class="sig">pub struct ACL {
   client : Client
@@ -3219,7 +3219,7 @@
 <div class="entry" data-name="default_session_entry let"><pre class="sig">pub let default_session_entry : SessionEntry</pre><div class="doc"><p>The default session: no id, the default checks, and Consul's default lock delay and TTL.</p></div></div>
 <div class="entry" data-name="default_tls let"><pre class="sig">pub let default_tls : TlsConfig</pre><div class="doc"><p>The default TLS settings: no client certificates and verification on.</p></div></div>
 <div class="entry" data-name="default_write_options let"><pre class="sig">pub let default_write_options : WriteOptions</pre><div class="doc"><p>The default write options: no overrides.</p></div></div>
-<div class="pkg__group">Functions &amp; methods <span class="n">180</span></div>
+<div class="pkg__group">Functions &amp; methods <span class="n">181</span></div>
 <div class="entry" data-name="acl::auth_method_create fn"><pre class="sig">pub async fn ACL::auth_method_create(Self, ACLAuthMethod, options? : WriteOptions) -&gt; (ACLAuthMethod, WriteMeta) raise Refused</pre><div class="doc"><p>Create an auth method.</p></div></div>
 <div class="entry" data-name="acl::auth_method_delete fn"><pre class="sig">pub async fn ACL::auth_method_delete(Self, String, options? : WriteOptions) -&gt; WriteMeta raise Refused</pre><div class="doc"><p>Delete an auth method by name.</p></div></div>
 <div class="entry" data-name="acl::auth_method_list fn"><pre class="sig">pub async fn ACL::auth_method_list(Self, options? : QueryOptions) -&gt; (Array[ACLAuthMethod], QueryMeta) raise Refused</pre><div class="doc"><p>List auth methods.</p></div></div>
@@ -3255,6 +3255,7 @@
 <div class="entry" data-name="agent::check_pass fn"><pre class="sig">pub async fn Agent::check_pass(Self, String, options? : WriteOptions) -&gt; WriteMeta raise Refused</pre><div class="doc"><p>Mark the TTL/http/tcp/grpc check <code class="inline">check_id</code> passing; the keep-alive that renews a service's lease.</p></div></div>
 <div class="entry" data-name="agent::check_register fn"><pre class="sig">pub async fn Agent::check_register(Self, AgentCheckRegistration, options? : WriteOptions) -&gt; WriteMeta raise Refused</pre><div class="doc"><p>Register <code class="inline">reg</code> (a check, optionally bound to a service by id) with this agent.</p></div></div>
 <div class="entry" data-name="agent::check_update fn"><pre class="sig">pub async fn Agent::check_update(Self, AgentCheckUpdate, options? : WriteOptions) -&gt; WriteMeta raise Refused</pre><div class="doc"><p>Set a TTL check's <code class="inline">status</code> and <code class="inline">output</code> without resetting its TTL clock.</p></div></div>
+<div class="entry" data-name="agent::check_warn fn"><pre class="sig">pub async fn Agent::check_warn(Self, String, note? : String, options? : WriteOptions) -&gt; WriteMeta raise Refused</pre><div class="doc"><p>Mark the check <code class="inline">check_id</code> warning, optionally recording a human-readable <code class="inline">note</code>.</p></div></div>
 <div class="entry" data-name="agent::checks fn"><pre class="sig">pub async fn Agent::checks(Self, options? : QueryOptions) -&gt; (Map[String, HealthCheck], QueryMeta) raise Refused</pre><div class="doc"><p>The checks registered with this agent, by id.</p></div></div>
 <div class="entry" data-name="agent::connect_authorize fn"><pre class="sig">pub async fn Agent::connect_authorize(Self, AgentAuthorizeParams, options? : WriteOptions) -&gt; (AgentAuthorize, WriteMeta) raise Refused</pre><div class="doc"><p>Ask the agent whether the client certificate described by <code class="inline">params</code> may open a connection to <code class="inline">params.target</code>, by the intentions in place.</p></div></div>
 <div class="entry" data-name="agent::connect_leaf fn"><pre class="sig">pub async fn Agent::connect_leaf(Self, String, options? : QueryOptions) -&gt; (LeafCert, QueryMeta) raise Refused</pre><div class="doc"><p>Issue a leaf certificate for the service instance <code class="inline">service_id</code>. The name is a path segment, so it is percent-encoded; the identity the agent puts in the certificate is <code class="inline">spiffe://&lt;trust domain&gt;/ns/&lt;namespace&gt;/dc/&lt;datacenter&gt;/svc/ &lt;service_id&gt;</code>.</p></div></div>
