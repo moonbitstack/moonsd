@@ -69,6 +69,23 @@ async test "check_fail escapes the check id" {
 }
 
 ///|
+async test "check_warn escapes the check id and carries optional note" {
+  let fake = FakeTransport::new([ok_response(), ok_response()])
+  let client = Client::with_address("127.0.0.1:8500", fake)
+  ignore(client.agent().check_warn("service:web 1/2"))
+  ignore(client.agent().check_warn("service:web 1/2", note="high latency"))
+  let seen = fake.seen()
+  assert_eq(
+    seen[0].url,
+    "http://127.0.0.1:8500/v1/agent/check/warn/service%3Aweb%201%2F2",
+  )
+  assert_eq(
+    seen[1].url,
+    "http://127.0.0.1:8500/v1/agent/check/warn/service%3Aweb%201%2F2?note=high%20latency",
+  )
+}
+
+///|
 async test "check_update escapes the check id and keeps the body" {
   let fake = FakeTransport::one(ok_response())
   let client = Client::with_address("127.0.0.1:8500", fake)

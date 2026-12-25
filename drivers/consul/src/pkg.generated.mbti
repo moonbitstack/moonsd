@@ -229,6 +229,7 @@ pub async fn Agent::check_fail(Self, String, options? : WriteOptions) -> WriteMe
 pub async fn Agent::check_pass(Self, String, options? : WriteOptions) -> WriteMeta raise Refused
 pub async fn Agent::check_register(Self, AgentCheckRegistration, options? : WriteOptions) -> WriteMeta raise Refused
 pub async fn Agent::check_update(Self, AgentCheckUpdate, options? : WriteOptions) -> WriteMeta raise Refused
+pub async fn Agent::check_warn(Self, String, note? : String, options? : WriteOptions) -> WriteMeta raise Refused
 pub async fn Agent::checks(Self, options? : QueryOptions) -> (Map[String, HealthCheck], QueryMeta) raise Refused
 pub async fn Agent::connect_authorize(Self, AgentAuthorizeParams, options? : WriteOptions) -> (AgentAuthorize, WriteMeta) raise Refused
 pub async fn Agent::connect_leaf(Self, String, options? : QueryOptions) -> (LeafCert, QueryMeta) raise Refused

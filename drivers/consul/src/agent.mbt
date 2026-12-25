@@ -446,6 +446,27 @@ pub async fn Agent::check_fail(
 }
 
 ///|
+/// Mark the check `check_id` warning, optionally recording a human-readable `note`.
+pub async fn Agent::check_warn(
+  self : Agent,
+  check_id : String,
+  note~ : String = "",
+  options~ : WriteOptions = default_write_options,
+) -> WriteMeta raise Refused {
+  let extra : Array[(String, String)] = []
+  if note != "" {
+    extra.push(("note", note))
+  }
+  let (_, meta) = self.client.do_put(
+    "/v1/agent/check/warn/" + url_encode(check_id),
+    b"",
+    options,
+    extra,
+  )
+  meta
+}
+
+///|
 /// Set a TTL check's `status` and `output` without resetting its TTL clock.
 pub async fn Agent::check_update(
   self : Agent,
