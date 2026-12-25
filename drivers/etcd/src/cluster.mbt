@@ -21,7 +21,7 @@ pub fn Member::empty() -> Member {
 
 ///|
 pub fn Member::encode(self : Member) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.id != 0 {
     w.uint64(1, self.id)
   }
@@ -39,14 +39,14 @@ pub fn Member::encode(self : Member) -> Bytes {
 
 ///|
 pub fn Member::decode(data : Bytes) -> Member raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut m = Member::empty()
   while !r.eof() {
     match r.read_tag() {
       (1, Varint) => m = { ..m, id: r.read_uint64(), }
-      (2, LengthDelim) => m = { ..m, name: r.read_string(), }
-      (3, LengthDelim) => m.peer_urls.push(r.read_string())
-      (4, LengthDelim) => m.client_urls.push(r.read_string())
+      (2, LengthDelimited) => m = { ..m, name: r.read_string(), }
+      (3, LengthDelimited) => m.peer_urls.push(r.read_string())
+      (4, LengthDelimited) => m.client_urls.push(r.read_string())
       (_, wire) => r.skip(wire)
     }
   }
@@ -71,7 +71,7 @@ pub fn MemberAddRequest::empty() -> MemberAddRequest {
 
 ///|
 pub fn MemberAddRequest::encode(self : MemberAddRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   for u in self.peer_urls {
     w.string_(1, u)
   }
@@ -85,11 +85,11 @@ pub fn MemberAddRequest::encode(self : MemberAddRequest) -> Bytes {
 pub fn MemberAddRequest::decode(
   data : Bytes,
 ) -> MemberAddRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = MemberAddRequest::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => req.peer_urls.push(r.read_string())
+      (1, LengthDelimited) => req.peer_urls.push(r.read_string())
       (2, Varint) => req = { ..req, is_learner: r.read_bool(), }
       (_, wire) => r.skip(wire)
     }
@@ -116,7 +116,7 @@ pub extend MemberAddResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn MemberAddResponse::encode(self : MemberAddResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -133,15 +133,15 @@ pub fn MemberAddResponse::encode(self : MemberAddResponse) -> Bytes {
 pub fn MemberAddResponse::decode(
   data : Bytes,
 ) -> MemberAddResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = MemberAddResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
-      (2, LengthDelim) =>
+      (2, LengthDelimited) =>
         resp = { ..resp, member_: Member::decode(r.read_bytes()), }
-      (3, LengthDelim) => resp.members.push(Member::decode(r.read_bytes()))
+      (3, LengthDelimited) => resp.members.push(Member::decode(r.read_bytes()))
       (_, wire) => r.skip(wire)
     }
   }
@@ -165,7 +165,7 @@ pub fn MemberRemoveRequest::empty() -> MemberRemoveRequest {
 
 ///|
 pub fn MemberRemoveRequest::encode(self : MemberRemoveRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.id != 0 {
     w.uint64(1, self.id)
   }
@@ -176,7 +176,7 @@ pub fn MemberRemoveRequest::encode(self : MemberRemoveRequest) -> Bytes {
 pub fn MemberRemoveRequest::decode(
   data : Bytes,
 ) -> MemberRemoveRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = MemberRemoveRequest::empty()
   while !r.eof() {
     match r.read_tag() {
@@ -205,7 +205,7 @@ pub extend MemberRemoveResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn MemberRemoveResponse::encode(self : MemberRemoveResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -219,13 +219,13 @@ pub fn MemberRemoveResponse::encode(self : MemberRemoveResponse) -> Bytes {
 pub fn MemberRemoveResponse::decode(
   data : Bytes,
 ) -> MemberRemoveResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = MemberRemoveResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
-      (2, LengthDelim) => resp.members.push(Member::decode(r.read_bytes()))
+      (2, LengthDelimited) => resp.members.push(Member::decode(r.read_bytes()))
       (_, wire) => r.skip(wire)
     }
   }
@@ -250,7 +250,7 @@ pub fn MemberUpdateRequest::empty() -> MemberUpdateRequest {
 
 ///|
 pub fn MemberUpdateRequest::encode(self : MemberUpdateRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.id != 0 {
     w.uint64(1, self.id)
   }
@@ -264,12 +264,12 @@ pub fn MemberUpdateRequest::encode(self : MemberUpdateRequest) -> Bytes {
 pub fn MemberUpdateRequest::decode(
   data : Bytes,
 ) -> MemberUpdateRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = MemberUpdateRequest::empty()
   while !r.eof() {
     match r.read_tag() {
       (1, Varint) => req = { ..req, id: r.read_uint64(), }
-      (2, LengthDelim) => req.peer_urls.push(r.read_string())
+      (2, LengthDelimited) => req.peer_urls.push(r.read_string())
       (_, wire) => r.skip(wire)
     }
   }
@@ -294,7 +294,7 @@ pub extend MemberUpdateResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn MemberUpdateResponse::encode(self : MemberUpdateResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -308,13 +308,13 @@ pub fn MemberUpdateResponse::encode(self : MemberUpdateResponse) -> Bytes {
 pub fn MemberUpdateResponse::decode(
   data : Bytes,
 ) -> MemberUpdateResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = MemberUpdateResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
-      (2, LengthDelim) => resp.members.push(Member::decode(r.read_bytes()))
+      (2, LengthDelimited) => resp.members.push(Member::decode(r.read_bytes()))
       (_, wire) => r.skip(wire)
     }
   }
@@ -338,7 +338,7 @@ pub fn MemberListRequest::empty() -> MemberListRequest {
 
 ///|
 pub fn MemberListRequest::encode(self : MemberListRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.linearizable {
     w.bool_(1, self.linearizable)
   }
@@ -349,7 +349,7 @@ pub fn MemberListRequest::encode(self : MemberListRequest) -> Bytes {
 pub fn MemberListRequest::decode(
   data : Bytes,
 ) -> MemberListRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = MemberListRequest::empty()
   while !r.eof() {
     match r.read_tag() {
@@ -378,7 +378,7 @@ pub extend MemberListResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn MemberListResponse::encode(self : MemberListResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -392,13 +392,13 @@ pub fn MemberListResponse::encode(self : MemberListResponse) -> Bytes {
 pub fn MemberListResponse::decode(
   data : Bytes,
 ) -> MemberListResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = MemberListResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
-      (2, LengthDelim) => resp.members.push(Member::decode(r.read_bytes()))
+      (2, LengthDelimited) => resp.members.push(Member::decode(r.read_bytes()))
       (_, wire) => r.skip(wire)
     }
   }
@@ -423,7 +423,7 @@ pub fn MemberPromoteRequest::empty() -> MemberPromoteRequest {
 
 ///|
 pub fn MemberPromoteRequest::encode(self : MemberPromoteRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.id != 0 {
     w.uint64(1, self.id)
   }
@@ -434,7 +434,7 @@ pub fn MemberPromoteRequest::encode(self : MemberPromoteRequest) -> Bytes {
 pub fn MemberPromoteRequest::decode(
   data : Bytes,
 ) -> MemberPromoteRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = MemberPromoteRequest::empty()
   while !r.eof() {
     match r.read_tag() {
@@ -463,7 +463,7 @@ pub extend MemberPromoteResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn MemberPromoteResponse::encode(self : MemberPromoteResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -477,13 +477,13 @@ pub fn MemberPromoteResponse::encode(self : MemberPromoteResponse) -> Bytes {
 pub fn MemberPromoteResponse::decode(
   data : Bytes,
 ) -> MemberPromoteResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = MemberPromoteResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
-      (2, LengthDelim) => resp.members.push(Member::decode(r.read_bytes()))
+      (2, LengthDelimited) => resp.members.push(Member::decode(r.read_bytes()))
       (_, wire) => r.skip(wire)
     }
   }

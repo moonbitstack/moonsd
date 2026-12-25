@@ -1662,145 +1662,145 @@
 <div class="entry" data-name="default_client_config let"><pre class="sig">pub let default_client_config : ClientConfig</pre><div class="doc"><p>The preset every <code class="inline">connect</code> falls back to: a five-second dial timeout, no auth, no TLS.</p></div></div>
 <div class="entry" data-name="default_tls let"><pre class="sig">pub let default_tls : TlsConfig</pre><div class="doc"><p>The preset: no TLS.</p></div></div>
 <div class="pkg__group">Functions &amp; methods <span class="n">325</span></div>
-<div class="entry" data-name="alarm::decode fn"><pre class="sig">pub fn Alarm::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="alarm::decode fn"><pre class="sig">pub fn Alarm::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="alarm::empty fn"><pre class="sig">pub fn Alarm::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="alarm::encode fn"><pre class="sig">pub fn Alarm::encode(Self) -&gt; Bytes</pre></div>
 <div class="entry" data-name="alarmaction::from_int fn"><pre class="sig">pub fn AlarmAction::from_int(Int32) -&gt; Self</pre></div>
 <div class="entry" data-name="alarmaction::to_int fn"><pre class="sig">pub fn AlarmAction::to_int(Self) -&gt; Int32</pre></div>
-<div class="entry" data-name="alarmrequest::decode fn"><pre class="sig">pub fn AlarmRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="alarmrequest::decode fn"><pre class="sig">pub fn AlarmRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="alarmrequest::empty fn"><pre class="sig">pub fn AlarmRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="alarmrequest::encode fn"><pre class="sig">pub fn AlarmRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="alarmresponse::decode fn"><pre class="sig">pub fn AlarmResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="alarmresponse::decode fn"><pre class="sig">pub fn AlarmResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="alarmresponse::empty fn"><pre class="sig">pub fn AlarmResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="alarmresponse::encode fn"><pre class="sig">pub fn AlarmResponse::encode(Self) -&gt; Bytes</pre></div>
 <div class="entry" data-name="alarmtype::from_int fn"><pre class="sig">pub fn AlarmType::from_int(Int32) -&gt; Self</pre></div>
 <div class="entry" data-name="alarmtype::to_int fn"><pre class="sig">pub fn AlarmType::to_int(Self) -&gt; Int32</pre></div>
-<div class="entry" data-name="authdisableresponse::decode fn"><pre class="sig">pub fn AuthDisableResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authdisableresponse::decode fn"><pre class="sig">pub fn AuthDisableResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authdisableresponse::empty fn"><pre class="sig">pub fn AuthDisableResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authdisableresponse::encode fn"><pre class="sig">pub fn AuthDisableResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authenableresponse::decode fn"><pre class="sig">pub fn AuthEnableResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authenableresponse::decode fn"><pre class="sig">pub fn AuthEnableResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authenableresponse::empty fn"><pre class="sig">pub fn AuthEnableResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authenableresponse::encode fn"><pre class="sig">pub fn AuthEnableResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authenticaterequest::decode fn"><pre class="sig">pub fn AuthenticateRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authenticaterequest::decode fn"><pre class="sig">pub fn AuthenticateRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authenticaterequest::empty fn"><pre class="sig">pub fn AuthenticateRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authenticaterequest::encode fn"><pre class="sig">pub fn AuthenticateRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authenticateresponse::decode fn"><pre class="sig">pub fn AuthenticateResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authenticateresponse::decode fn"><pre class="sig">pub fn AuthenticateResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authenticateresponse::empty fn"><pre class="sig">pub fn AuthenticateResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authenticateresponse::encode fn"><pre class="sig">pub fn AuthenticateResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authroleaddrequest::decode fn"><pre class="sig">pub fn AuthRoleAddRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authroleaddrequest::decode fn"><pre class="sig">pub fn AuthRoleAddRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authroleaddrequest::empty fn"><pre class="sig">pub fn AuthRoleAddRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authroleaddrequest::encode fn"><pre class="sig">pub fn AuthRoleAddRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authroleaddresponse::decode fn"><pre class="sig">pub fn AuthRoleAddResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authroleaddresponse::decode fn"><pre class="sig">pub fn AuthRoleAddResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authroleaddresponse::empty fn"><pre class="sig">pub fn AuthRoleAddResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authroleaddresponse::encode fn"><pre class="sig">pub fn AuthRoleAddResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authroledeleterequest::decode fn"><pre class="sig">pub fn AuthRoleDeleteRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authroledeleterequest::decode fn"><pre class="sig">pub fn AuthRoleDeleteRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authroledeleterequest::empty fn"><pre class="sig">pub fn AuthRoleDeleteRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authroledeleterequest::encode fn"><pre class="sig">pub fn AuthRoleDeleteRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authroledeleteresponse::decode fn"><pre class="sig">pub fn AuthRoleDeleteResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authroledeleteresponse::decode fn"><pre class="sig">pub fn AuthRoleDeleteResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authroledeleteresponse::empty fn"><pre class="sig">pub fn AuthRoleDeleteResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authroledeleteresponse::encode fn"><pre class="sig">pub fn AuthRoleDeleteResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authrolegetrequest::decode fn"><pre class="sig">pub fn AuthRoleGetRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authrolegetrequest::decode fn"><pre class="sig">pub fn AuthRoleGetRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authrolegetrequest::empty fn"><pre class="sig">pub fn AuthRoleGetRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authrolegetrequest::encode fn"><pre class="sig">pub fn AuthRoleGetRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authrolegetresponse::decode fn"><pre class="sig">pub fn AuthRoleGetResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authrolegetresponse::decode fn"><pre class="sig">pub fn AuthRoleGetResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authrolegetresponse::empty fn"><pre class="sig">pub fn AuthRoleGetResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authrolegetresponse::encode fn"><pre class="sig">pub fn AuthRoleGetResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authrolegrantpermissionrequest::decode fn"><pre class="sig">pub fn AuthRoleGrantPermissionRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authrolegrantpermissionrequest::decode fn"><pre class="sig">pub fn AuthRoleGrantPermissionRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authrolegrantpermissionrequest::empty fn"><pre class="sig">pub fn AuthRoleGrantPermissionRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authrolegrantpermissionrequest::encode fn"><pre class="sig">pub fn AuthRoleGrantPermissionRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authrolegrantpermissionresponse::decode fn"><pre class="sig">pub fn AuthRoleGrantPermissionResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authrolegrantpermissionresponse::decode fn"><pre class="sig">pub fn AuthRoleGrantPermissionResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authrolegrantpermissionresponse::empty fn"><pre class="sig">pub fn AuthRoleGrantPermissionResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authrolegrantpermissionresponse::encode fn"><pre class="sig">pub fn AuthRoleGrantPermissionResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authrolelistresponse::decode fn"><pre class="sig">pub fn AuthRoleListResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authrolelistresponse::decode fn"><pre class="sig">pub fn AuthRoleListResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authrolelistresponse::empty fn"><pre class="sig">pub fn AuthRoleListResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authrolelistresponse::encode fn"><pre class="sig">pub fn AuthRoleListResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authrolerevokepermissionrequest::decode fn"><pre class="sig">pub fn AuthRoleRevokePermissionRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authrolerevokepermissionrequest::decode fn"><pre class="sig">pub fn AuthRoleRevokePermissionRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authrolerevokepermissionrequest::empty fn"><pre class="sig">pub fn AuthRoleRevokePermissionRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authrolerevokepermissionrequest::encode fn"><pre class="sig">pub fn AuthRoleRevokePermissionRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authrolerevokepermissionresponse::decode fn"><pre class="sig">pub fn AuthRoleRevokePermissionResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authrolerevokepermissionresponse::decode fn"><pre class="sig">pub fn AuthRoleRevokePermissionResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authrolerevokepermissionresponse::empty fn"><pre class="sig">pub fn AuthRoleRevokePermissionResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authrolerevokepermissionresponse::encode fn"><pre class="sig">pub fn AuthRoleRevokePermissionResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authstatusresponse::decode fn"><pre class="sig">pub fn AuthStatusResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authstatusresponse::decode fn"><pre class="sig">pub fn AuthStatusResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authstatusresponse::empty fn"><pre class="sig">pub fn AuthStatusResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authstatusresponse::encode fn"><pre class="sig">pub fn AuthStatusResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authuseraddrequest::decode fn"><pre class="sig">pub fn AuthUserAddRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authuseraddrequest::decode fn"><pre class="sig">pub fn AuthUserAddRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authuseraddrequest::empty fn"><pre class="sig">pub fn AuthUserAddRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authuseraddrequest::encode fn"><pre class="sig">pub fn AuthUserAddRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authuseraddresponse::decode fn"><pre class="sig">pub fn AuthUserAddResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authuseraddresponse::decode fn"><pre class="sig">pub fn AuthUserAddResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authuseraddresponse::empty fn"><pre class="sig">pub fn AuthUserAddResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authuseraddresponse::encode fn"><pre class="sig">pub fn AuthUserAddResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authuserchangepasswordrequest::decode fn"><pre class="sig">pub fn AuthUserChangePasswordRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authuserchangepasswordrequest::decode fn"><pre class="sig">pub fn AuthUserChangePasswordRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authuserchangepasswordrequest::empty fn"><pre class="sig">pub fn AuthUserChangePasswordRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authuserchangepasswordrequest::encode fn"><pre class="sig">pub fn AuthUserChangePasswordRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authuserchangepasswordresponse::decode fn"><pre class="sig">pub fn AuthUserChangePasswordResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authuserchangepasswordresponse::decode fn"><pre class="sig">pub fn AuthUserChangePasswordResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authuserchangepasswordresponse::empty fn"><pre class="sig">pub fn AuthUserChangePasswordResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authuserchangepasswordresponse::encode fn"><pre class="sig">pub fn AuthUserChangePasswordResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authuserdeleterequest::decode fn"><pre class="sig">pub fn AuthUserDeleteRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authuserdeleterequest::decode fn"><pre class="sig">pub fn AuthUserDeleteRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authuserdeleterequest::empty fn"><pre class="sig">pub fn AuthUserDeleteRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authuserdeleterequest::encode fn"><pre class="sig">pub fn AuthUserDeleteRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authuserdeleteresponse::decode fn"><pre class="sig">pub fn AuthUserDeleteResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authuserdeleteresponse::decode fn"><pre class="sig">pub fn AuthUserDeleteResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authuserdeleteresponse::empty fn"><pre class="sig">pub fn AuthUserDeleteResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authuserdeleteresponse::encode fn"><pre class="sig">pub fn AuthUserDeleteResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authusergetrequest::decode fn"><pre class="sig">pub fn AuthUserGetRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authusergetrequest::decode fn"><pre class="sig">pub fn AuthUserGetRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authusergetrequest::empty fn"><pre class="sig">pub fn AuthUserGetRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authusergetrequest::encode fn"><pre class="sig">pub fn AuthUserGetRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authusergetresponse::decode fn"><pre class="sig">pub fn AuthUserGetResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authusergetresponse::decode fn"><pre class="sig">pub fn AuthUserGetResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authusergetresponse::empty fn"><pre class="sig">pub fn AuthUserGetResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authusergetresponse::encode fn"><pre class="sig">pub fn AuthUserGetResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authusergrantrolerequest::decode fn"><pre class="sig">pub fn AuthUserGrantRoleRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authusergrantrolerequest::decode fn"><pre class="sig">pub fn AuthUserGrantRoleRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authusergrantrolerequest::empty fn"><pre class="sig">pub fn AuthUserGrantRoleRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authusergrantrolerequest::encode fn"><pre class="sig">pub fn AuthUserGrantRoleRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authusergrantroleresponse::decode fn"><pre class="sig">pub fn AuthUserGrantRoleResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authusergrantroleresponse::decode fn"><pre class="sig">pub fn AuthUserGrantRoleResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authusergrantroleresponse::empty fn"><pre class="sig">pub fn AuthUserGrantRoleResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authusergrantroleresponse::encode fn"><pre class="sig">pub fn AuthUserGrantRoleResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authuserlistresponse::decode fn"><pre class="sig">pub fn AuthUserListResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authuserlistresponse::decode fn"><pre class="sig">pub fn AuthUserListResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authuserlistresponse::empty fn"><pre class="sig">pub fn AuthUserListResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authuserlistresponse::encode fn"><pre class="sig">pub fn AuthUserListResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authuserrevokerolerequest::decode fn"><pre class="sig">pub fn AuthUserRevokeRoleRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authuserrevokerolerequest::decode fn"><pre class="sig">pub fn AuthUserRevokeRoleRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authuserrevokerolerequest::empty fn"><pre class="sig">pub fn AuthUserRevokeRoleRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authuserrevokerolerequest::encode fn"><pre class="sig">pub fn AuthUserRevokeRoleRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="authuserrevokeroleresponse::decode fn"><pre class="sig">pub fn AuthUserRevokeRoleResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="authuserrevokeroleresponse::decode fn"><pre class="sig">pub fn AuthUserRevokeRoleResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="authuserrevokeroleresponse::empty fn"><pre class="sig">pub fn AuthUserRevokeRoleResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="authuserrevokeroleresponse::encode fn"><pre class="sig">pub fn AuthUserRevokeRoleResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="campaignrequest::decode fn"><pre class="sig">pub fn CampaignRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="campaignrequest::decode fn"><pre class="sig">pub fn CampaignRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="campaignrequest::empty fn"><pre class="sig">pub fn CampaignRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="campaignrequest::encode fn"><pre class="sig">pub fn CampaignRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="campaignresponse::decode fn"><pre class="sig">pub fn CampaignResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="campaignresponse::decode fn"><pre class="sig">pub fn CampaignResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="campaignresponse::empty fn"><pre class="sig">pub fn CampaignResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="campaignresponse::encode fn"><pre class="sig">pub fn CampaignResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="compactionrequest::decode fn"><pre class="sig">pub fn CompactionRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="compactionrequest::decode fn"><pre class="sig">pub fn CompactionRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="compactionrequest::empty fn"><pre class="sig">pub fn CompactionRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="compactionrequest::encode fn"><pre class="sig">pub fn CompactionRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="compactionresponse::decode fn"><pre class="sig">pub fn CompactionResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="compactionresponse::decode fn"><pre class="sig">pub fn CompactionResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="compactionresponse::empty fn"><pre class="sig">pub fn CompactionResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="compactionresponse::encode fn"><pre class="sig">pub fn CompactionResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="compare::decode fn"><pre class="sig">pub fn Compare::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="compare::decode fn"><pre class="sig">pub fn Compare::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="compare::empty fn"><pre class="sig">pub fn Compare::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="compare::encode fn"><pre class="sig">pub fn Compare::encode(Self) -&gt; Bytes</pre></div>
 <div class="entry" data-name="compareresult::from_int fn"><pre class="sig">pub fn CompareResult::from_int(Int32) -&gt; Self</pre></div>
 <div class="entry" data-name="compareresult::to_int fn"><pre class="sig">pub fn CompareResult::to_int(Self) -&gt; Int32</pre></div>
 <div class="entry" data-name="comparetarget::from_int fn"><pre class="sig">pub fn CompareTarget::from_int(Int32) -&gt; Self</pre></div>
 <div class="entry" data-name="comparetarget::to_int fn"><pre class="sig">pub fn CompareTarget::to_int(Self) -&gt; Int32</pre></div>
-<div class="entry" data-name="defragmentresponse::decode fn"><pre class="sig">pub fn DefragmentResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="defragmentresponse::decode fn"><pre class="sig">pub fn DefragmentResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="defragmentresponse::empty fn"><pre class="sig">pub fn DefragmentResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="defragmentresponse::encode fn"><pre class="sig">pub fn DefragmentResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="deleterangerequest::decode fn"><pre class="sig">pub fn DeleteRangeRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="deleterangerequest::decode fn"><pre class="sig">pub fn DeleteRangeRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="deleterangerequest::empty fn"><pre class="sig">pub fn DeleteRangeRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="deleterangerequest::encode fn"><pre class="sig">pub fn DeleteRangeRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="deleterangeresponse::decode fn"><pre class="sig">pub fn DeleteRangeResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="deleterangeresponse::decode fn"><pre class="sig">pub fn DeleteRangeResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="deleterangeresponse::empty fn"><pre class="sig">pub fn DeleteRangeResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="deleterangeresponse::encode fn"><pre class="sig">pub fn DeleteRangeResponse::encode(Self) -&gt; Bytes</pre></div>
 <div class="entry" data-name="downgradeaction::from_int fn"><pre class="sig">pub fn DowngradeAction::from_int(Int32) -&gt; Self</pre></div>
 <div class="entry" data-name="downgradeaction::to_int fn"><pre class="sig">pub fn DowngradeAction::to_int(Self) -&gt; Int32</pre></div>
-<div class="entry" data-name="downgraderequest::decode fn"><pre class="sig">pub fn DowngradeRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="downgraderequest::decode fn"><pre class="sig">pub fn DowngradeRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="downgraderequest::empty fn"><pre class="sig">pub fn DowngradeRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="downgraderequest::encode fn"><pre class="sig">pub fn DowngradeRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="downgraderesponse::decode fn"><pre class="sig">pub fn DowngradeResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="downgraderesponse::decode fn"><pre class="sig">pub fn DowngradeResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="downgraderesponse::empty fn"><pre class="sig">pub fn DowngradeResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="downgraderesponse::encode fn"><pre class="sig">pub fn DowngradeResponse::encode(Self) -&gt; Bytes</pre></div>
 <div class="entry" data-name="etcderror::message fn"><pre class="sig">pub fn EtcdError::message(Self) -&gt; String</pre></div>
 <div class="entry" data-name="etcderror::of fn"><pre class="sig">pub fn EtcdError::of(Int32, String) -&gt; Self</pre><div class="doc"><p>The error a failed call ended with, from the status its transport reported. Both revision conditions are sent as <code class="inline">OUT_OF_RANGE</code> over gRPC and as <code class="inline">UNKNOWN</code> by the lock and election services, so they are told apart by the message text — the way etcd's own client does — rather than by the code.</p></div></div>
-<div class="entry" data-name="event::decode fn"><pre class="sig">pub fn Event::decode(Bytes) -&gt; Self raise @proto.Refused</pre><div class="doc"><p>Decode an <code class="inline">Event</code>; an absent <code class="inline">prev_kv</code> decodes to the empty key/value.</p></div></div>
+<div class="entry" data-name="event::decode fn"><pre class="sig">pub fn Event::decode(Bytes) -&gt; Self raise @wire.Refused</pre><div class="doc"><p>Decode an <code class="inline">Event</code>; an absent <code class="inline">prev_kv</code> decodes to the empty key/value.</p></div></div>
 <div class="entry" data-name="event::empty fn"><pre class="sig">pub fn Event::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="event::encode fn"><pre class="sig">pub fn Event::encode(Self) -&gt; Bytes</pre><div class="doc"><p>Encode an <code class="inline">Event</code> (type=1, kv=2, prev_kv=3). <code class="inline">PUT</code> (0) is omitted.</p></div></div>
 <div class="entry" data-name="eventtype::from_int fn"><pre class="sig">pub fn EventType::from_int(Int32) -&gt; Self</pre><div class="doc"><p>The event type for a protobuf enum number; an unknown number reads as <code class="inline">Put</code>, the first variant, which is what a protobuf decoder does with an unrecognised value.</p></div></div>
@@ -1813,141 +1813,141 @@
 <div class="entry" data-name="gatewaycall::decode_reply fn"><pre class="sig">pub fn GatewayCall::decode_reply(Self, StringView) -&gt; Bytes raise EtcdError</pre><div class="doc"><p>The reply message in its wire form, from one JSON body or one JSON frame of a streamed reply. A streamed reply wraps each message as <code class="inline">{"result": ...}</code>; an error that ends a stream arrives in the same place, so it is read here rather than surfacing as a missing field.</p></div></div>
 <div class="entry" data-name="gatewaycall::encode_request fn"><pre class="sig">pub fn GatewayCall::encode_request(Self, Bytes) -&gt; String raise EtcdError</pre><div class="doc"><p>The JSON body that carries <code class="inline">body</code> — one request message in its wire form — to the gateway.</p></div></div>
 <div class="entry" data-name="has_prefix fn"><pre class="sig">pub fn has_prefix(Bytes, Bytes) -&gt; Bool</pre><div class="doc"><p>True when <code class="inline">key</code> begins with <code class="inline">prefix</code> as a byte sequence.</p></div></div>
-<div class="entry" data-name="hashkvresponse::decode fn"><pre class="sig">pub fn HashKVResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="hashkvresponse::decode fn"><pre class="sig">pub fn HashKVResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="hashkvresponse::empty fn"><pre class="sig">pub fn HashKVResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="hashkvresponse::encode fn"><pre class="sig">pub fn HashKVResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="hashresponse::decode fn"><pre class="sig">pub fn HashResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="hashresponse::decode fn"><pre class="sig">pub fn HashResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="hashresponse::empty fn"><pre class="sig">pub fn HashResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="hashresponse::encode fn"><pre class="sig">pub fn HashResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="keyvalue::decode fn"><pre class="sig">pub fn KeyValue::decode(Bytes) -&gt; Self raise @proto.Refused</pre><div class="doc"><p>Decode a <code class="inline">KeyValue</code>; unknown fields are skipped.</p></div></div>
+<div class="entry" data-name="keyvalue::decode fn"><pre class="sig">pub fn KeyValue::decode(Bytes) -&gt; Self raise @wire.Refused</pre><div class="doc"><p>Decode a <code class="inline">KeyValue</code>; unknown fields are skipped.</p></div></div>
 <div class="entry" data-name="keyvalue::empty fn"><pre class="sig">pub fn KeyValue::empty() -&gt; Self</pre><div class="doc"><p>The empty key/value: all-zero metadata and no key or value.</p></div></div>
 <div class="entry" data-name="keyvalue::encode fn"><pre class="sig">pub fn KeyValue::encode(Self) -&gt; Bytes</pre><div class="doc"><p>Encode a <code class="inline">KeyValue</code> (key=1, create_revision=2, mod_revision=3, version=4, value=5, lease=6). Proto3 omits zero/default fields.</p></div></div>
 <div class="entry" data-name="keyvalue::is_empty fn"><pre class="sig">pub fn KeyValue::is_empty(Self) -&gt; Bool</pre><div class="doc"><p>True when the key/value carries no data: the wire omits such a message.</p></div></div>
-<div class="entry" data-name="leaderkey::decode fn"><pre class="sig">pub fn LeaderKey::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="leaderkey::decode fn"><pre class="sig">pub fn LeaderKey::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="leaderkey::empty fn"><pre class="sig">pub fn LeaderKey::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="leaderkey::encode fn"><pre class="sig">pub fn LeaderKey::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="leaderrequest::decode fn"><pre class="sig">pub fn LeaderRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="leaderrequest::decode fn"><pre class="sig">pub fn LeaderRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="leaderrequest::empty fn"><pre class="sig">pub fn LeaderRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="leaderrequest::encode fn"><pre class="sig">pub fn LeaderRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="leaderresponse::decode fn"><pre class="sig">pub fn LeaderResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="leaderresponse::decode fn"><pre class="sig">pub fn LeaderResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="leaderresponse::empty fn"><pre class="sig">pub fn LeaderResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="leaderresponse::encode fn"><pre class="sig">pub fn LeaderResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="leasegrantrequest::decode fn"><pre class="sig">pub fn LeaseGrantRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="leasegrantrequest::decode fn"><pre class="sig">pub fn LeaseGrantRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="leasegrantrequest::empty fn"><pre class="sig">pub fn LeaseGrantRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="leasegrantrequest::encode fn"><pre class="sig">pub fn LeaseGrantRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="leasegrantresponse::decode fn"><pre class="sig">pub fn LeaseGrantResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="leasegrantresponse::decode fn"><pre class="sig">pub fn LeaseGrantResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="leasegrantresponse::empty fn"><pre class="sig">pub fn LeaseGrantResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="leasegrantresponse::encode fn"><pre class="sig">pub fn LeaseGrantResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="leasekeepaliverequest::decode fn"><pre class="sig">pub fn LeaseKeepAliveRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="leasekeepaliverequest::decode fn"><pre class="sig">pub fn LeaseKeepAliveRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="leasekeepaliverequest::empty fn"><pre class="sig">pub fn LeaseKeepAliveRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="leasekeepaliverequest::encode fn"><pre class="sig">pub fn LeaseKeepAliveRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="leasekeepaliveresponse::decode fn"><pre class="sig">pub fn LeaseKeepAliveResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="leasekeepaliveresponse::decode fn"><pre class="sig">pub fn LeaseKeepAliveResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="leasekeepaliveresponse::empty fn"><pre class="sig">pub fn LeaseKeepAliveResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="leasekeepaliveresponse::encode fn"><pre class="sig">pub fn LeaseKeepAliveResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="leaseleasesresponse::decode fn"><pre class="sig">pub fn LeaseLeasesResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="leaseleasesresponse::decode fn"><pre class="sig">pub fn LeaseLeasesResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="leaseleasesresponse::empty fn"><pre class="sig">pub fn LeaseLeasesResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="leaseleasesresponse::encode fn"><pre class="sig">pub fn LeaseLeasesResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="leaserevokerequest::decode fn"><pre class="sig">pub fn LeaseRevokeRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="leaserevokerequest::decode fn"><pre class="sig">pub fn LeaseRevokeRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="leaserevokerequest::empty fn"><pre class="sig">pub fn LeaseRevokeRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="leaserevokerequest::encode fn"><pre class="sig">pub fn LeaseRevokeRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="leaserevokeresponse::decode fn"><pre class="sig">pub fn LeaseRevokeResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="leaserevokeresponse::decode fn"><pre class="sig">pub fn LeaseRevokeResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="leaserevokeresponse::empty fn"><pre class="sig">pub fn LeaseRevokeResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="leaserevokeresponse::encode fn"><pre class="sig">pub fn LeaseRevokeResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="leasestatus::decode fn"><pre class="sig">pub fn LeaseStatus::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="leasestatus::decode fn"><pre class="sig">pub fn LeaseStatus::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="leasestatus::empty fn"><pre class="sig">pub fn LeaseStatus::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="leasestatus::encode fn"><pre class="sig">pub fn LeaseStatus::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="leasetimetoliverequest::decode fn"><pre class="sig">pub fn LeaseTimeToLiveRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="leasetimetoliverequest::decode fn"><pre class="sig">pub fn LeaseTimeToLiveRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="leasetimetoliverequest::empty fn"><pre class="sig">pub fn LeaseTimeToLiveRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="leasetimetoliverequest::encode fn"><pre class="sig">pub fn LeaseTimeToLiveRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="leasetimetoliveresponse::decode fn"><pre class="sig">pub fn LeaseTimeToLiveResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="leasetimetoliveresponse::decode fn"><pre class="sig">pub fn LeaseTimeToLiveResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="leasetimetoliveresponse::empty fn"><pre class="sig">pub fn LeaseTimeToLiveResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="leasetimetoliveresponse::encode fn"><pre class="sig">pub fn LeaseTimeToLiveResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="lockrequest::decode fn"><pre class="sig">pub fn LockRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="lockrequest::decode fn"><pre class="sig">pub fn LockRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="lockrequest::empty fn"><pre class="sig">pub fn LockRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="lockrequest::encode fn"><pre class="sig">pub fn LockRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="lockresponse::decode fn"><pre class="sig">pub fn LockResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="lockresponse::decode fn"><pre class="sig">pub fn LockResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="lockresponse::empty fn"><pre class="sig">pub fn LockResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="lockresponse::encode fn"><pre class="sig">pub fn LockResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="member::decode fn"><pre class="sig">pub fn Member::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="member::decode fn"><pre class="sig">pub fn Member::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="member::empty fn"><pre class="sig">pub fn Member::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="member::encode fn"><pre class="sig">pub fn Member::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="memberaddrequest::decode fn"><pre class="sig">pub fn MemberAddRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="memberaddrequest::decode fn"><pre class="sig">pub fn MemberAddRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="memberaddrequest::empty fn"><pre class="sig">pub fn MemberAddRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="memberaddrequest::encode fn"><pre class="sig">pub fn MemberAddRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="memberaddresponse::decode fn"><pre class="sig">pub fn MemberAddResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="memberaddresponse::decode fn"><pre class="sig">pub fn MemberAddResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="memberaddresponse::empty fn"><pre class="sig">pub fn MemberAddResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="memberaddresponse::encode fn"><pre class="sig">pub fn MemberAddResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="memberlistrequest::decode fn"><pre class="sig">pub fn MemberListRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="memberlistrequest::decode fn"><pre class="sig">pub fn MemberListRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="memberlistrequest::empty fn"><pre class="sig">pub fn MemberListRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="memberlistrequest::encode fn"><pre class="sig">pub fn MemberListRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="memberlistresponse::decode fn"><pre class="sig">pub fn MemberListResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="memberlistresponse::decode fn"><pre class="sig">pub fn MemberListResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="memberlistresponse::empty fn"><pre class="sig">pub fn MemberListResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="memberlistresponse::encode fn"><pre class="sig">pub fn MemberListResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="memberpromoterequest::decode fn"><pre class="sig">pub fn MemberPromoteRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="memberpromoterequest::decode fn"><pre class="sig">pub fn MemberPromoteRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="memberpromoterequest::empty fn"><pre class="sig">pub fn MemberPromoteRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="memberpromoterequest::encode fn"><pre class="sig">pub fn MemberPromoteRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="memberpromoteresponse::decode fn"><pre class="sig">pub fn MemberPromoteResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="memberpromoteresponse::decode fn"><pre class="sig">pub fn MemberPromoteResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="memberpromoteresponse::empty fn"><pre class="sig">pub fn MemberPromoteResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="memberpromoteresponse::encode fn"><pre class="sig">pub fn MemberPromoteResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="memberremoverequest::decode fn"><pre class="sig">pub fn MemberRemoveRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="memberremoverequest::decode fn"><pre class="sig">pub fn MemberRemoveRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="memberremoverequest::empty fn"><pre class="sig">pub fn MemberRemoveRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="memberremoverequest::encode fn"><pre class="sig">pub fn MemberRemoveRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="memberremoveresponse::decode fn"><pre class="sig">pub fn MemberRemoveResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="memberremoveresponse::decode fn"><pre class="sig">pub fn MemberRemoveResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="memberremoveresponse::empty fn"><pre class="sig">pub fn MemberRemoveResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="memberremoveresponse::encode fn"><pre class="sig">pub fn MemberRemoveResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="memberupdaterequest::decode fn"><pre class="sig">pub fn MemberUpdateRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="memberupdaterequest::decode fn"><pre class="sig">pub fn MemberUpdateRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="memberupdaterequest::empty fn"><pre class="sig">pub fn MemberUpdateRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="memberupdaterequest::encode fn"><pre class="sig">pub fn MemberUpdateRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="memberupdateresponse::decode fn"><pre class="sig">pub fn MemberUpdateResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="memberupdateresponse::decode fn"><pre class="sig">pub fn MemberUpdateResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="memberupdateresponse::empty fn"><pre class="sig">pub fn MemberUpdateResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="memberupdateresponse::encode fn"><pre class="sig">pub fn MemberUpdateResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="moveleaderrequest::decode fn"><pre class="sig">pub fn MoveLeaderRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="moveleaderrequest::decode fn"><pre class="sig">pub fn MoveLeaderRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="moveleaderrequest::empty fn"><pre class="sig">pub fn MoveLeaderRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="moveleaderrequest::encode fn"><pre class="sig">pub fn MoveLeaderRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="moveleaderresponse::decode fn"><pre class="sig">pub fn MoveLeaderResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="moveleaderresponse::decode fn"><pre class="sig">pub fn MoveLeaderResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="moveleaderresponse::empty fn"><pre class="sig">pub fn MoveLeaderResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="moveleaderresponse::encode fn"><pre class="sig">pub fn MoveLeaderResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="permission::decode fn"><pre class="sig">pub fn Permission::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="permission::decode fn"><pre class="sig">pub fn Permission::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="permission::empty fn"><pre class="sig">pub fn Permission::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="permission::encode fn"><pre class="sig">pub fn Permission::encode(Self) -&gt; Bytes</pre></div>
 <div class="entry" data-name="permissiontype::from_int fn"><pre class="sig">pub fn PermissionType::from_int(Int32) -&gt; Self</pre></div>
 <div class="entry" data-name="permissiontype::to_int fn"><pre class="sig">pub fn PermissionType::to_int(Self) -&gt; Int32</pre></div>
 <div class="entry" data-name="prefix fn"><pre class="sig">pub fn prefix(Bytes) -&gt; Bytes</pre><div class="doc"><p>The end key of <code class="inline">prefix_range</code>: one past every key with <code class="inline">key</code> as its prefix.</p></div></div>
 <div class="entry" data-name="prefix_range fn"><pre class="sig">pub fn prefix_range(Bytes) -&gt; (Bytes, Bytes)</pre><div class="doc"><p>The half-open <code class="inline">[key, end)</code> range that covers every key sharing <code class="inline">key</code> as a byte prefix. The end is <code class="inline">key</code> with its final byte incremented, dropping that byte when it would overflow <code class="inline">0xff</code> — the rule etcd's own <code class="inline">prefix</code> follows.</p></div></div>
-<div class="entry" data-name="proclaimrequest::decode fn"><pre class="sig">pub fn ProclaimRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="proclaimrequest::decode fn"><pre class="sig">pub fn ProclaimRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="proclaimrequest::empty fn"><pre class="sig">pub fn ProclaimRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="proclaimrequest::encode fn"><pre class="sig">pub fn ProclaimRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="proclaimresponse::decode fn"><pre class="sig">pub fn ProclaimResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="proclaimresponse::decode fn"><pre class="sig">pub fn ProclaimResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="proclaimresponse::empty fn"><pre class="sig">pub fn ProclaimResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="proclaimresponse::encode fn"><pre class="sig">pub fn ProclaimResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="putrequest::decode fn"><pre class="sig">pub fn PutRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="putrequest::decode fn"><pre class="sig">pub fn PutRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="putrequest::empty fn"><pre class="sig">pub fn PutRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="putrequest::encode fn"><pre class="sig">pub fn PutRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="putresponse::decode fn"><pre class="sig">pub fn PutResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="putresponse::decode fn"><pre class="sig">pub fn PutResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="putresponse::empty fn"><pre class="sig">pub fn PutResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="putresponse::encode fn"><pre class="sig">pub fn PutResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="rangerequest::decode fn"><pre class="sig">pub fn RangeRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="rangerequest::decode fn"><pre class="sig">pub fn RangeRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="rangerequest::empty fn"><pre class="sig">pub fn RangeRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="rangerequest::encode fn"><pre class="sig">pub fn RangeRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="rangeresponse::decode fn"><pre class="sig">pub fn RangeResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="rangeresponse::decode fn"><pre class="sig">pub fn RangeResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="rangeresponse::empty fn"><pre class="sig">pub fn RangeResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="rangeresponse::encode fn"><pre class="sig">pub fn RangeResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="requestop::decode fn"><pre class="sig">pub fn RequestOp::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="requestop::decode fn"><pre class="sig">pub fn RequestOp::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="requestop::encode fn"><pre class="sig">pub fn RequestOp::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="resignrequest::decode fn"><pre class="sig">pub fn ResignRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="resignrequest::decode fn"><pre class="sig">pub fn ResignRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="resignrequest::empty fn"><pre class="sig">pub fn ResignRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="resignrequest::encode fn"><pre class="sig">pub fn ResignRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="resignresponse::decode fn"><pre class="sig">pub fn ResignResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="resignresponse::decode fn"><pre class="sig">pub fn ResignResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="resignresponse::empty fn"><pre class="sig">pub fn ResignResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="resignresponse::encode fn"><pre class="sig">pub fn ResignResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="responseheader::decode fn"><pre class="sig">pub fn ResponseHeader::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="responseheader::decode fn"><pre class="sig">pub fn ResponseHeader::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="responseheader::empty fn"><pre class="sig">pub fn ResponseHeader::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="responseheader::encode fn"><pre class="sig">pub fn ResponseHeader::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="responseop::decode fn"><pre class="sig">pub fn ResponseOp::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="responseop::decode fn"><pre class="sig">pub fn ResponseOp::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="responseop::encode fn"><pre class="sig">pub fn ResponseOp::encode(Self) -&gt; Bytes</pre></div>
 <div class="entry" data-name="snapshotrequest::decode fn"><pre class="sig">pub fn SnapshotRequest::decode(Bytes) -&gt; Self</pre></div>
 <div class="entry" data-name="snapshotrequest::encode fn"><pre class="sig">pub fn SnapshotRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="snapshotresponse::decode fn"><pre class="sig">pub fn SnapshotResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="snapshotresponse::decode fn"><pre class="sig">pub fn SnapshotResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="snapshotresponse::empty fn"><pre class="sig">pub fn SnapshotResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="snapshotresponse::encode fn"><pre class="sig">pub fn SnapshotResponse::encode(Self) -&gt; Bytes</pre></div>
 <div class="entry" data-name="sortorder::from_int fn"><pre class="sig">pub fn SortOrder::from_int(Int32) -&gt; Self</pre></div>
@@ -1955,35 +1955,35 @@
 <div class="entry" data-name="sorttarget::from_int fn"><pre class="sig">pub fn SortTarget::from_int(Int32) -&gt; Self</pre></div>
 <div class="entry" data-name="sorttarget::to_int fn"><pre class="sig">pub fn SortTarget::to_int(Self) -&gt; Int32</pre></div>
 <div class="entry" data-name="status::to_string fn"><pre class="sig">pub fn Status::to_string(Self) -&gt; String</pre><div class="doc"><p>The message that comes with a <code class="inline">Compacted</code> or <code class="inline">FutureRev</code> error: the revision the server rejected.</p></div></div>
-<div class="entry" data-name="statusresponse::decode fn"><pre class="sig">pub fn StatusResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="statusresponse::decode fn"><pre class="sig">pub fn StatusResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="statusresponse::empty fn"><pre class="sig">pub fn StatusResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="statusresponse::encode fn"><pre class="sig">pub fn StatusResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="txnrequest::decode fn"><pre class="sig">pub fn TxnRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="txnrequest::decode fn"><pre class="sig">pub fn TxnRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="txnrequest::empty fn"><pre class="sig">pub fn TxnRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="txnrequest::encode fn"><pre class="sig">pub fn TxnRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="txnresponse::decode fn"><pre class="sig">pub fn TxnResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="txnresponse::decode fn"><pre class="sig">pub fn TxnResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="txnresponse::empty fn"><pre class="sig">pub fn TxnResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="txnresponse::encode fn"><pre class="sig">pub fn TxnResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="unlockrequest::decode fn"><pre class="sig">pub fn UnlockRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="unlockrequest::decode fn"><pre class="sig">pub fn UnlockRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="unlockrequest::empty fn"><pre class="sig">pub fn UnlockRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="unlockrequest::encode fn"><pre class="sig">pub fn UnlockRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="unlockresponse::decode fn"><pre class="sig">pub fn UnlockResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="unlockresponse::decode fn"><pre class="sig">pub fn UnlockResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="unlockresponse::empty fn"><pre class="sig">pub fn UnlockResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="unlockresponse::encode fn"><pre class="sig">pub fn UnlockResponse::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="useraddoptions::decode fn"><pre class="sig">pub fn UserAddOptions::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="useraddoptions::decode fn"><pre class="sig">pub fn UserAddOptions::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="useraddoptions::empty fn"><pre class="sig">pub fn UserAddOptions::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="useraddoptions::encode fn"><pre class="sig">pub fn UserAddOptions::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="watchcancelrequest::decode fn"><pre class="sig">pub fn WatchCancelRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="watchcancelrequest::decode fn"><pre class="sig">pub fn WatchCancelRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="watchcancelrequest::empty fn"><pre class="sig">pub fn WatchCancelRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="watchcancelrequest::encode fn"><pre class="sig">pub fn WatchCancelRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="watchcreaterequest::decode fn"><pre class="sig">pub fn WatchCreateRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="watchcreaterequest::decode fn"><pre class="sig">pub fn WatchCreateRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="watchcreaterequest::empty fn"><pre class="sig">pub fn WatchCreateRequest::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="watchcreaterequest::encode fn"><pre class="sig">pub fn WatchCreateRequest::encode(Self) -&gt; Bytes</pre></div>
 <div class="entry" data-name="watchprogressrequest::decode fn"><pre class="sig">pub fn WatchProgressRequest::decode(Bytes) -&gt; Self</pre></div>
 <div class="entry" data-name="watchprogressrequest::encode fn"><pre class="sig">pub fn WatchProgressRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="watchrequest::decode fn"><pre class="sig">pub fn WatchRequest::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="watchrequest::decode fn"><pre class="sig">pub fn WatchRequest::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="watchrequest::encode fn"><pre class="sig">pub fn WatchRequest::encode(Self) -&gt; Bytes</pre></div>
-<div class="entry" data-name="watchresponse::decode fn"><pre class="sig">pub fn WatchResponse::decode(Bytes) -&gt; Self raise @proto.Refused</pre></div>
+<div class="entry" data-name="watchresponse::decode fn"><pre class="sig">pub fn WatchResponse::decode(Bytes) -&gt; Self raise @wire.Refused</pre></div>
 <div class="entry" data-name="watchresponse::empty fn"><pre class="sig">pub fn WatchResponse::empty() -&gt; Self</pre></div>
 <div class="entry" data-name="watchresponse::encode fn"><pre class="sig">pub fn WatchResponse::encode(Self) -&gt; Bytes</pre></div>
 <div class="entry" data-name="watchresponse::is_progress_notify fn"><pre class="sig">pub fn WatchResponse::is_progress_notify(Self) -&gt; Bool</pre><div class="doc"><p>Whether this answer is a progress notification: a revision with nothing else in it, which is how the wire says so.</p></div></div>

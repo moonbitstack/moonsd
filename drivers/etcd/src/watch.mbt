@@ -63,7 +63,7 @@ pub fn WatchCreateRequest::empty() -> WatchCreateRequest {
 
 ///|
 pub fn WatchCreateRequest::encode(self : WatchCreateRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.key.length() > 0 {
     w.bytes_(1, self.key)
   }
@@ -95,12 +95,12 @@ pub fn WatchCreateRequest::encode(self : WatchCreateRequest) -> Bytes {
 pub fn WatchCreateRequest::decode(
   data : Bytes,
 ) -> WatchCreateRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = WatchCreateRequest::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => req = { ..req, key: r.read_bytes(), }
-      (2, LengthDelim) => req = { ..req, range_end: r.read_bytes(), }
+      (1, LengthDelimited) => req = { ..req, key: r.read_bytes(), }
+      (2, LengthDelimited) => req = { ..req, range_end: r.read_bytes(), }
       (3, Varint) => req = { ..req, start_revision: r.read_int64(), }
       (4, Varint) => req = { ..req, progress_notify: r.read_bool(), }
       (5, Varint) => req.filters.push(FilterType::from_int(r.read_int32()))
@@ -130,7 +130,7 @@ pub fn WatchCancelRequest::empty() -> WatchCancelRequest {
 
 ///|
 pub fn WatchCancelRequest::encode(self : WatchCancelRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.watch_id != 0 {
     w.int64(1, self.watch_id)
   }
@@ -141,7 +141,7 @@ pub fn WatchCancelRequest::encode(self : WatchCancelRequest) -> Bytes {
 pub fn WatchCancelRequest::decode(
   data : Bytes,
 ) -> WatchCancelRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = WatchCancelRequest::empty()
   while !r.eof() {
     match r.read_tag() {
@@ -164,7 +164,7 @@ pub extend WatchProgressRequest with Eq::{not_equal, equal}
 ///|
 pub fn WatchProgressRequest::encode(self : WatchProgressRequest) -> Bytes {
   let _ = self
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   w.to_bytes()
 }
 
@@ -188,7 +188,7 @@ pub extend WatchRequest with Eq::{not_equal, equal}
 
 ///|
 pub fn WatchRequest::encode(self : WatchRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   match self {
     CreateRequest(c) => w.message_(1, c.encode())
     CancelRequest(c) => w.message_(2, c.encode())
@@ -199,15 +199,15 @@ pub fn WatchRequest::encode(self : WatchRequest) -> Bytes {
 
 ///|
 pub fn WatchRequest::decode(data : Bytes) -> WatchRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut result : WatchRequest = CreateRequest(WatchCreateRequest::empty())
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         result = CreateRequest(WatchCreateRequest::decode(r.read_bytes()))
-      (2, LengthDelim) =>
+      (2, LengthDelimited) =>
         result = CancelRequest(WatchCancelRequest::decode(r.read_bytes()))
-      (3, LengthDelim) =>
+      (3, LengthDelimited) =>
         result = ProgressRequest(WatchProgressRequest::decode(r.read_bytes()))
       (_, wire) => r.skip(wire)
     }
@@ -249,7 +249,7 @@ pub fn WatchResponse::empty() -> WatchResponse {
 
 ///|
 pub fn WatchResponse::encode(self : WatchResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -281,18 +281,18 @@ pub fn WatchResponse::encode(self : WatchResponse) -> Bytes {
 pub fn WatchResponse::decode(
   data : Bytes,
 ) -> WatchResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = WatchResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
       (2, Varint) => resp = { ..resp, watch_id: r.read_int64(), }
       (3, Varint) => resp = { ..resp, created: r.read_bool(), }
       (4, Varint) => resp = { ..resp, canceled: r.read_bool(), }
-      (11, LengthDelim) => resp.events.push(Event::decode(r.read_bytes()))
+      (11, LengthDelimited) => resp.events.push(Event::decode(r.read_bytes()))
       (5, Varint) => resp = { ..resp, compact_revision: r.read_int64(), }
-      (6, LengthDelim) => resp = { ..resp, cancel_reason: r.read_string(), }
+      (6, LengthDelimited) => resp = { ..resp, cancel_reason: r.read_string(), }
       (7, Varint) => resp = { ..resp, fragment: r.read_bool(), }
       (_, wire) => r.skip(wire)
     }

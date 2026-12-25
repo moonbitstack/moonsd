@@ -47,7 +47,7 @@ pub fn KeyValue::is_empty(self : KeyValue) -> Bool {
 /// Encode a `KeyValue` (key=1, create_revision=2, mod_revision=3, version=4,
 /// value=5, lease=6). Proto3 omits zero/default fields.
 pub fn KeyValue::encode(self : KeyValue) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.key.length() > 0 {
     w.bytes_(1, self.key)
   }
@@ -72,7 +72,7 @@ pub fn KeyValue::encode(self : KeyValue) -> Bytes {
 ///|
 /// Decode a `KeyValue`; unknown fields are skipped.
 pub fn KeyValue::decode(data : Bytes) -> KeyValue raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut key = b""
   let mut create_revision = 0L
   let mut mod_revision = 0L
@@ -81,11 +81,11 @@ pub fn KeyValue::decode(data : Bytes) -> KeyValue raise @proto.Refused {
   let mut lease = 0L
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => key = r.read_bytes()
+      (1, LengthDelimited) => key = r.read_bytes()
       (2, Varint) => create_revision = r.read_int64()
       (3, Varint) => mod_revision = r.read_int64()
       (4, Varint) => version = r.read_int64()
-      (5, LengthDelim) => value = r.read_bytes()
+      (5, LengthDelimited) => value = r.read_bytes()
       (6, Varint) => lease = r.read_int64()
       (_, wire) => r.skip(wire)
     }
@@ -145,7 +145,7 @@ pub fn Event::empty() -> Event {
 ///|
 /// Encode an `Event` (type=1, kv=2, prev_kv=3). `PUT` (0) is omitted.
 pub fn Event::encode(self : Event) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.event_type.to_int() != 0 {
     w.enum_(1, self.event_type.to_int())
   }
@@ -159,15 +159,15 @@ pub fn Event::encode(self : Event) -> Bytes {
 ///|
 /// Decode an `Event`; an absent `prev_kv` decodes to the empty key/value.
 pub fn Event::decode(data : Bytes) -> Event raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut event_type = EventType::Put
   let mut kv = KeyValue::empty()
   let mut prev_kv = KeyValue::empty()
   while !r.eof() {
     match r.read_tag() {
       (1, Varint) => event_type = EventType::from_int(r.read_int32())
-      (2, LengthDelim) => kv = KeyValue::decode(r.read_bytes())
-      (3, LengthDelim) => prev_kv = KeyValue::decode(r.read_bytes())
+      (2, LengthDelimited) => kv = KeyValue::decode(r.read_bytes())
+      (3, LengthDelimited) => prev_kv = KeyValue::decode(r.read_bytes())
       (_, wire) => r.skip(wire)
     }
   }

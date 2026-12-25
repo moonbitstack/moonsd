@@ -52,7 +52,7 @@ pub fn Permission::empty() -> Permission {
 
 ///|
 pub fn Permission::encode(self : Permission) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.perm_type.to_int() != 0 {
     w.enum_(1, self.perm_type.to_int())
   }
@@ -67,14 +67,14 @@ pub fn Permission::encode(self : Permission) -> Bytes {
 
 ///|
 pub fn Permission::decode(data : Bytes) -> Permission raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut p = Permission::empty()
   while !r.eof() {
     match r.read_tag() {
       (1, Varint) =>
         p = { ..p, perm_type: PermissionType::from_int(r.read_int32()), }
-      (2, LengthDelim) => p = { ..p, key: r.read_bytes(), }
-      (3, LengthDelim) => p = { ..p, range_end: r.read_bytes(), }
+      (2, LengthDelimited) => p = { ..p, key: r.read_bytes(), }
+      (3, LengthDelimited) => p = { ..p, range_end: r.read_bytes(), }
       (_, wire) => r.skip(wire)
     }
   }
@@ -98,7 +98,7 @@ pub extend AuthEnableResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn AuthEnableResponse::encode(self : AuthEnableResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -109,11 +109,11 @@ pub fn AuthEnableResponse::encode(self : AuthEnableResponse) -> Bytes {
 pub fn AuthEnableResponse::decode(
   data : Bytes,
 ) -> AuthEnableResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => header = ResponseHeader::decode(r.read_bytes())
+      (1, LengthDelimited) => header = ResponseHeader::decode(r.read_bytes())
       (_, wire) => r.skip(wire)
     }
   }
@@ -137,7 +137,7 @@ pub extend AuthDisableResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn AuthDisableResponse::encode(self : AuthDisableResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -148,11 +148,11 @@ pub fn AuthDisableResponse::encode(self : AuthDisableResponse) -> Bytes {
 pub fn AuthDisableResponse::decode(
   data : Bytes,
 ) -> AuthDisableResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => header = ResponseHeader::decode(r.read_bytes())
+      (1, LengthDelimited) => header = ResponseHeader::decode(r.read_bytes())
       (_, wire) => r.skip(wire)
     }
   }
@@ -179,7 +179,7 @@ pub extend AuthStatusResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn AuthStatusResponse::encode(self : AuthStatusResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -196,11 +196,11 @@ pub fn AuthStatusResponse::encode(self : AuthStatusResponse) -> Bytes {
 pub fn AuthStatusResponse::decode(
   data : Bytes,
 ) -> AuthStatusResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = AuthStatusResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
       (2, Varint) => resp = { ..resp, enabled: r.read_bool(), }
       (3, Varint) => resp = { ..resp, auth_revision: r.read_int64(), }
@@ -228,7 +228,7 @@ pub fn AuthenticateRequest::empty() -> AuthenticateRequest {
 
 ///|
 pub fn AuthenticateRequest::encode(self : AuthenticateRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.name.length() > 0 {
     w.string_(1, self.name)
   }
@@ -242,12 +242,12 @@ pub fn AuthenticateRequest::encode(self : AuthenticateRequest) -> Bytes {
 pub fn AuthenticateRequest::decode(
   data : Bytes,
 ) -> AuthenticateRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = AuthenticateRequest::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => req = { ..req, name: r.read_string(), }
-      (2, LengthDelim) => req = { ..req, password: r.read_string(), }
+      (1, LengthDelimited) => req = { ..req, name: r.read_string(), }
+      (2, LengthDelimited) => req = { ..req, password: r.read_string(), }
       (_, wire) => r.skip(wire)
     }
   }
@@ -272,7 +272,7 @@ pub extend AuthenticateResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn AuthenticateResponse::encode(self : AuthenticateResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -286,13 +286,13 @@ pub fn AuthenticateResponse::encode(self : AuthenticateResponse) -> Bytes {
 pub fn AuthenticateResponse::decode(
   data : Bytes,
 ) -> AuthenticateResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = AuthenticateResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
-      (2, LengthDelim) => resp = { ..resp, token: r.read_string(), }
+      (2, LengthDelimited) => resp = { ..resp, token: r.read_string(), }
       (_, wire) => r.skip(wire)
     }
   }
@@ -316,7 +316,7 @@ pub extend UserAddOptions with Eq::{not_equal, equal}
 
 ///|
 pub fn UserAddOptions::encode(self : UserAddOptions) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.no_password {
     w.bool_(1, self.no_password)
   }
@@ -327,7 +327,7 @@ pub fn UserAddOptions::encode(self : UserAddOptions) -> Bytes {
 pub fn UserAddOptions::decode(
   data : Bytes,
 ) -> UserAddOptions raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut o = UserAddOptions::empty()
   while !r.eof() {
     match r.read_tag() {
@@ -357,7 +357,7 @@ pub fn AuthUserAddRequest::empty() -> AuthUserAddRequest {
 
 ///|
 pub fn AuthUserAddRequest::encode(self : AuthUserAddRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.name.length() > 0 {
     w.string_(1, self.name)
   }
@@ -374,13 +374,13 @@ pub fn AuthUserAddRequest::encode(self : AuthUserAddRequest) -> Bytes {
 pub fn AuthUserAddRequest::decode(
   data : Bytes,
 ) -> AuthUserAddRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = AuthUserAddRequest::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => req = { ..req, name: r.read_string(), }
-      (2, LengthDelim) => req = { ..req, password: r.read_string(), }
-      (3, LengthDelim) =>
+      (1, LengthDelimited) => req = { ..req, name: r.read_string(), }
+      (2, LengthDelimited) => req = { ..req, password: r.read_string(), }
+      (3, LengthDelimited) =>
         req = { ..req, options: UserAddOptions::decode(r.read_bytes()), }
       (_, wire) => r.skip(wire)
     }
@@ -405,7 +405,7 @@ pub extend AuthUserAddResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn AuthUserAddResponse::encode(self : AuthUserAddResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -416,11 +416,11 @@ pub fn AuthUserAddResponse::encode(self : AuthUserAddResponse) -> Bytes {
 pub fn AuthUserAddResponse::decode(
   data : Bytes,
 ) -> AuthUserAddResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => header = ResponseHeader::decode(r.read_bytes())
+      (1, LengthDelimited) => header = ResponseHeader::decode(r.read_bytes())
       (_, wire) => r.skip(wire)
     }
   }
@@ -444,7 +444,7 @@ pub fn AuthUserGetRequest::empty() -> AuthUserGetRequest {
 
 ///|
 pub fn AuthUserGetRequest::encode(self : AuthUserGetRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.name.length() > 0 {
     w.string_(1, self.name)
   }
@@ -455,11 +455,11 @@ pub fn AuthUserGetRequest::encode(self : AuthUserGetRequest) -> Bytes {
 pub fn AuthUserGetRequest::decode(
   data : Bytes,
 ) -> AuthUserGetRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = AuthUserGetRequest::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => req = { name: r.read_string(), }
+      (1, LengthDelimited) => req = { name: r.read_string(), }
       (_, wire) => r.skip(wire)
     }
   }
@@ -484,7 +484,7 @@ pub extend AuthUserGetResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn AuthUserGetResponse::encode(self : AuthUserGetResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -498,13 +498,13 @@ pub fn AuthUserGetResponse::encode(self : AuthUserGetResponse) -> Bytes {
 pub fn AuthUserGetResponse::decode(
   data : Bytes,
 ) -> AuthUserGetResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = AuthUserGetResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
-      (2, LengthDelim) => resp.roles.push(r.read_string())
+      (2, LengthDelimited) => resp.roles.push(r.read_string())
       (_, wire) => r.skip(wire)
     }
   }
@@ -529,7 +529,7 @@ pub extend AuthUserListResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn AuthUserListResponse::encode(self : AuthUserListResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -543,13 +543,13 @@ pub fn AuthUserListResponse::encode(self : AuthUserListResponse) -> Bytes {
 pub fn AuthUserListResponse::decode(
   data : Bytes,
 ) -> AuthUserListResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = AuthUserListResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
-      (2, LengthDelim) => resp.users.push(r.read_string())
+      (2, LengthDelimited) => resp.users.push(r.read_string())
       (_, wire) => r.skip(wire)
     }
   }
@@ -573,7 +573,7 @@ pub fn AuthUserDeleteRequest::empty() -> AuthUserDeleteRequest {
 
 ///|
 pub fn AuthUserDeleteRequest::encode(self : AuthUserDeleteRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.name.length() > 0 {
     w.string_(1, self.name)
   }
@@ -584,11 +584,11 @@ pub fn AuthUserDeleteRequest::encode(self : AuthUserDeleteRequest) -> Bytes {
 pub fn AuthUserDeleteRequest::decode(
   data : Bytes,
 ) -> AuthUserDeleteRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = AuthUserDeleteRequest::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => req = { name: r.read_string(), }
+      (1, LengthDelimited) => req = { name: r.read_string(), }
       (_, wire) => r.skip(wire)
     }
   }
@@ -612,7 +612,7 @@ pub extend AuthUserDeleteResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn AuthUserDeleteResponse::encode(self : AuthUserDeleteResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -623,11 +623,11 @@ pub fn AuthUserDeleteResponse::encode(self : AuthUserDeleteResponse) -> Bytes {
 pub fn AuthUserDeleteResponse::decode(
   data : Bytes,
 ) -> AuthUserDeleteResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => header = ResponseHeader::decode(r.read_bytes())
+      (1, LengthDelimited) => header = ResponseHeader::decode(r.read_bytes())
       (_, wire) => r.skip(wire)
     }
   }
@@ -654,7 +654,7 @@ pub fn AuthUserChangePasswordRequest::empty() -> AuthUserChangePasswordRequest {
 pub fn AuthUserChangePasswordRequest::encode(
   self : AuthUserChangePasswordRequest,
 ) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.name.length() > 0 {
     w.string_(1, self.name)
   }
@@ -668,12 +668,12 @@ pub fn AuthUserChangePasswordRequest::encode(
 pub fn AuthUserChangePasswordRequest::decode(
   data : Bytes,
 ) -> AuthUserChangePasswordRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = AuthUserChangePasswordRequest::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => req = { ..req, name: r.read_string(), }
-      (2, LengthDelim) => req = { ..req, password: r.read_string(), }
+      (1, LengthDelimited) => req = { ..req, name: r.read_string(), }
+      (2, LengthDelimited) => req = { ..req, password: r.read_string(), }
       (_, wire) => r.skip(wire)
     }
   }
@@ -699,7 +699,7 @@ pub extend AuthUserChangePasswordResponse with Eq::{not_equal, equal}
 pub fn AuthUserChangePasswordResponse::encode(
   self : AuthUserChangePasswordResponse,
 ) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -710,11 +710,11 @@ pub fn AuthUserChangePasswordResponse::encode(
 pub fn AuthUserChangePasswordResponse::decode(
   data : Bytes,
 ) -> AuthUserChangePasswordResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => header = ResponseHeader::decode(r.read_bytes())
+      (1, LengthDelimited) => header = ResponseHeader::decode(r.read_bytes())
       (_, wire) => r.skip(wire)
     }
   }
@@ -741,7 +741,7 @@ pub fn AuthUserGrantRoleRequest::empty() -> AuthUserGrantRoleRequest {
 pub fn AuthUserGrantRoleRequest::encode(
   self : AuthUserGrantRoleRequest,
 ) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.user.length() > 0 {
     w.string_(1, self.user)
   }
@@ -755,12 +755,12 @@ pub fn AuthUserGrantRoleRequest::encode(
 pub fn AuthUserGrantRoleRequest::decode(
   data : Bytes,
 ) -> AuthUserGrantRoleRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = AuthUserGrantRoleRequest::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => req = { ..req, user: r.read_string(), }
-      (2, LengthDelim) => req = { ..req, role: r.read_string(), }
+      (1, LengthDelimited) => req = { ..req, user: r.read_string(), }
+      (2, LengthDelimited) => req = { ..req, role: r.read_string(), }
       (_, wire) => r.skip(wire)
     }
   }
@@ -786,7 +786,7 @@ pub extend AuthUserGrantRoleResponse with Eq::{not_equal, equal}
 pub fn AuthUserGrantRoleResponse::encode(
   self : AuthUserGrantRoleResponse,
 ) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -797,11 +797,11 @@ pub fn AuthUserGrantRoleResponse::encode(
 pub fn AuthUserGrantRoleResponse::decode(
   data : Bytes,
 ) -> AuthUserGrantRoleResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => header = ResponseHeader::decode(r.read_bytes())
+      (1, LengthDelimited) => header = ResponseHeader::decode(r.read_bytes())
       (_, wire) => r.skip(wire)
     }
   }
@@ -828,7 +828,7 @@ pub fn AuthUserRevokeRoleRequest::empty() -> AuthUserRevokeRoleRequest {
 pub fn AuthUserRevokeRoleRequest::encode(
   self : AuthUserRevokeRoleRequest,
 ) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.name.length() > 0 {
     w.string_(1, self.name)
   }
@@ -842,12 +842,12 @@ pub fn AuthUserRevokeRoleRequest::encode(
 pub fn AuthUserRevokeRoleRequest::decode(
   data : Bytes,
 ) -> AuthUserRevokeRoleRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = AuthUserRevokeRoleRequest::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => req = { ..req, name: r.read_string(), }
-      (2, LengthDelim) => req = { ..req, role: r.read_string(), }
+      (1, LengthDelimited) => req = { ..req, name: r.read_string(), }
+      (2, LengthDelimited) => req = { ..req, role: r.read_string(), }
       (_, wire) => r.skip(wire)
     }
   }
@@ -873,7 +873,7 @@ pub extend AuthUserRevokeRoleResponse with Eq::{not_equal, equal}
 pub fn AuthUserRevokeRoleResponse::encode(
   self : AuthUserRevokeRoleResponse,
 ) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -884,11 +884,11 @@ pub fn AuthUserRevokeRoleResponse::encode(
 pub fn AuthUserRevokeRoleResponse::decode(
   data : Bytes,
 ) -> AuthUserRevokeRoleResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => header = ResponseHeader::decode(r.read_bytes())
+      (1, LengthDelimited) => header = ResponseHeader::decode(r.read_bytes())
       (_, wire) => r.skip(wire)
     }
   }
@@ -912,7 +912,7 @@ pub fn AuthRoleAddRequest::empty() -> AuthRoleAddRequest {
 
 ///|
 pub fn AuthRoleAddRequest::encode(self : AuthRoleAddRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.name.length() > 0 {
     w.string_(1, self.name)
   }
@@ -923,11 +923,11 @@ pub fn AuthRoleAddRequest::encode(self : AuthRoleAddRequest) -> Bytes {
 pub fn AuthRoleAddRequest::decode(
   data : Bytes,
 ) -> AuthRoleAddRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = AuthRoleAddRequest::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => req = { name: r.read_string(), }
+      (1, LengthDelimited) => req = { name: r.read_string(), }
       (_, wire) => r.skip(wire)
     }
   }
@@ -951,7 +951,7 @@ pub extend AuthRoleAddResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn AuthRoleAddResponse::encode(self : AuthRoleAddResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -962,11 +962,11 @@ pub fn AuthRoleAddResponse::encode(self : AuthRoleAddResponse) -> Bytes {
 pub fn AuthRoleAddResponse::decode(
   data : Bytes,
 ) -> AuthRoleAddResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => header = ResponseHeader::decode(r.read_bytes())
+      (1, LengthDelimited) => header = ResponseHeader::decode(r.read_bytes())
       (_, wire) => r.skip(wire)
     }
   }
@@ -990,7 +990,7 @@ pub fn AuthRoleGetRequest::empty() -> AuthRoleGetRequest {
 
 ///|
 pub fn AuthRoleGetRequest::encode(self : AuthRoleGetRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.role.length() > 0 {
     w.string_(1, self.role)
   }
@@ -1001,11 +1001,11 @@ pub fn AuthRoleGetRequest::encode(self : AuthRoleGetRequest) -> Bytes {
 pub fn AuthRoleGetRequest::decode(
   data : Bytes,
 ) -> AuthRoleGetRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = AuthRoleGetRequest::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => req = { role: r.read_string(), }
+      (1, LengthDelimited) => req = { role: r.read_string(), }
       (_, wire) => r.skip(wire)
     }
   }
@@ -1030,7 +1030,7 @@ pub extend AuthRoleGetResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn AuthRoleGetResponse::encode(self : AuthRoleGetResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -1044,13 +1044,13 @@ pub fn AuthRoleGetResponse::encode(self : AuthRoleGetResponse) -> Bytes {
 pub fn AuthRoleGetResponse::decode(
   data : Bytes,
 ) -> AuthRoleGetResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = AuthRoleGetResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
-      (2, LengthDelim) => resp.perm.push(Permission::decode(r.read_bytes()))
+      (2, LengthDelimited) => resp.perm.push(Permission::decode(r.read_bytes()))
       (_, wire) => r.skip(wire)
     }
   }
@@ -1075,7 +1075,7 @@ pub extend AuthRoleListResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn AuthRoleListResponse::encode(self : AuthRoleListResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -1089,13 +1089,13 @@ pub fn AuthRoleListResponse::encode(self : AuthRoleListResponse) -> Bytes {
 pub fn AuthRoleListResponse::decode(
   data : Bytes,
 ) -> AuthRoleListResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = AuthRoleListResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
-      (2, LengthDelim) => resp.roles.push(r.read_string())
+      (2, LengthDelimited) => resp.roles.push(r.read_string())
       (_, wire) => r.skip(wire)
     }
   }
@@ -1119,7 +1119,7 @@ pub fn AuthRoleDeleteRequest::empty() -> AuthRoleDeleteRequest {
 
 ///|
 pub fn AuthRoleDeleteRequest::encode(self : AuthRoleDeleteRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.role.length() > 0 {
     w.string_(1, self.role)
   }
@@ -1130,11 +1130,11 @@ pub fn AuthRoleDeleteRequest::encode(self : AuthRoleDeleteRequest) -> Bytes {
 pub fn AuthRoleDeleteRequest::decode(
   data : Bytes,
 ) -> AuthRoleDeleteRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = AuthRoleDeleteRequest::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => req = { role: r.read_string(), }
+      (1, LengthDelimited) => req = { role: r.read_string(), }
       (_, wire) => r.skip(wire)
     }
   }
@@ -1158,7 +1158,7 @@ pub extend AuthRoleDeleteResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn AuthRoleDeleteResponse::encode(self : AuthRoleDeleteResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -1169,11 +1169,11 @@ pub fn AuthRoleDeleteResponse::encode(self : AuthRoleDeleteResponse) -> Bytes {
 pub fn AuthRoleDeleteResponse::decode(
   data : Bytes,
 ) -> AuthRoleDeleteResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => header = ResponseHeader::decode(r.read_bytes())
+      (1, LengthDelimited) => header = ResponseHeader::decode(r.read_bytes())
       (_, wire) => r.skip(wire)
     }
   }
@@ -1200,7 +1200,7 @@ pub fn AuthRoleGrantPermissionRequest::empty() -> AuthRoleGrantPermissionRequest
 pub fn AuthRoleGrantPermissionRequest::encode(
   self : AuthRoleGrantPermissionRequest,
 ) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.name.length() > 0 {
     w.string_(1, self.name)
   }
@@ -1214,12 +1214,12 @@ pub fn AuthRoleGrantPermissionRequest::encode(
 pub fn AuthRoleGrantPermissionRequest::decode(
   data : Bytes,
 ) -> AuthRoleGrantPermissionRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = AuthRoleGrantPermissionRequest::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => req = { ..req, name: r.read_string(), }
-      (2, LengthDelim) =>
+      (1, LengthDelimited) => req = { ..req, name: r.read_string(), }
+      (2, LengthDelimited) =>
         req = { ..req, perm: Permission::decode(r.read_bytes()), }
       (_, wire) => r.skip(wire)
     }
@@ -1246,7 +1246,7 @@ pub extend AuthRoleGrantPermissionResponse with Eq::{not_equal, equal}
 pub fn AuthRoleGrantPermissionResponse::encode(
   self : AuthRoleGrantPermissionResponse,
 ) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -1257,11 +1257,11 @@ pub fn AuthRoleGrantPermissionResponse::encode(
 pub fn AuthRoleGrantPermissionResponse::decode(
   data : Bytes,
 ) -> AuthRoleGrantPermissionResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => header = ResponseHeader::decode(r.read_bytes())
+      (1, LengthDelimited) => header = ResponseHeader::decode(r.read_bytes())
       (_, wire) => r.skip(wire)
     }
   }
@@ -1289,7 +1289,7 @@ pub fn AuthRoleRevokePermissionRequest::empty() -> AuthRoleRevokePermissionReque
 pub fn AuthRoleRevokePermissionRequest::encode(
   self : AuthRoleRevokePermissionRequest,
 ) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.role.length() > 0 {
     w.string_(1, self.role)
   }
@@ -1306,13 +1306,13 @@ pub fn AuthRoleRevokePermissionRequest::encode(
 pub fn AuthRoleRevokePermissionRequest::decode(
   data : Bytes,
 ) -> AuthRoleRevokePermissionRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = AuthRoleRevokePermissionRequest::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => req = { ..req, role: r.read_string(), }
-      (2, LengthDelim) => req = { ..req, key: r.read_bytes(), }
-      (3, LengthDelim) => req = { ..req, range_end: r.read_bytes(), }
+      (1, LengthDelimited) => req = { ..req, role: r.read_string(), }
+      (2, LengthDelimited) => req = { ..req, key: r.read_bytes(), }
+      (3, LengthDelimited) => req = { ..req, range_end: r.read_bytes(), }
       (_, wire) => r.skip(wire)
     }
   }
@@ -1338,7 +1338,7 @@ pub extend AuthRoleRevokePermissionResponse with Eq::{not_equal, equal}
 pub fn AuthRoleRevokePermissionResponse::encode(
   self : AuthRoleRevokePermissionResponse,
 ) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -1349,11 +1349,11 @@ pub fn AuthRoleRevokePermissionResponse::encode(
 pub fn AuthRoleRevokePermissionResponse::decode(
   data : Bytes,
 ) -> AuthRoleRevokePermissionResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => header = ResponseHeader::decode(r.read_bytes())
+      (1, LengthDelimited) => header = ResponseHeader::decode(r.read_bytes())
       (_, wire) => r.skip(wire)
     }
   }

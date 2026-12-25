@@ -20,7 +20,7 @@ pub fn LeaseGrantRequest::empty() -> LeaseGrantRequest {
 
 ///|
 pub fn LeaseGrantRequest::encode(self : LeaseGrantRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.ttl != 0 {
     w.int64(1, self.ttl)
   }
@@ -34,7 +34,7 @@ pub fn LeaseGrantRequest::encode(self : LeaseGrantRequest) -> Bytes {
 pub fn LeaseGrantRequest::decode(
   data : Bytes,
 ) -> LeaseGrantRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = LeaseGrantRequest::empty()
   while !r.eof() {
     match r.read_tag() {
@@ -67,7 +67,7 @@ pub extend LeaseGrantResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn LeaseGrantResponse::encode(self : LeaseGrantResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -87,15 +87,15 @@ pub fn LeaseGrantResponse::encode(self : LeaseGrantResponse) -> Bytes {
 pub fn LeaseGrantResponse::decode(
   data : Bytes,
 ) -> LeaseGrantResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = LeaseGrantResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
       (2, Varint) => resp = { ..resp, id: r.read_int64(), }
       (3, Varint) => resp = { ..resp, ttl: r.read_int64(), }
-      (4, LengthDelim) => resp = { ..resp, error: r.read_string(), }
+      (4, LengthDelimited) => resp = { ..resp, error: r.read_string(), }
       (_, wire) => r.skip(wire)
     }
   }
@@ -119,7 +119,7 @@ pub fn LeaseRevokeRequest::empty() -> LeaseRevokeRequest {
 
 ///|
 pub fn LeaseRevokeRequest::encode(self : LeaseRevokeRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.id != 0 {
     w.int64(1, self.id)
   }
@@ -130,7 +130,7 @@ pub fn LeaseRevokeRequest::encode(self : LeaseRevokeRequest) -> Bytes {
 pub fn LeaseRevokeRequest::decode(
   data : Bytes,
 ) -> LeaseRevokeRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = LeaseRevokeRequest::empty()
   while !r.eof() {
     match r.read_tag() {
@@ -158,7 +158,7 @@ pub extend LeaseRevokeResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn LeaseRevokeResponse::encode(self : LeaseRevokeResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -169,11 +169,11 @@ pub fn LeaseRevokeResponse::encode(self : LeaseRevokeResponse) -> Bytes {
 pub fn LeaseRevokeResponse::decode(
   data : Bytes,
 ) -> LeaseRevokeResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => header = ResponseHeader::decode(r.read_bytes())
+      (1, LengthDelimited) => header = ResponseHeader::decode(r.read_bytes())
       (_, wire) => r.skip(wire)
     }
   }
@@ -197,7 +197,7 @@ pub fn LeaseKeepAliveRequest::empty() -> LeaseKeepAliveRequest {
 
 ///|
 pub fn LeaseKeepAliveRequest::encode(self : LeaseKeepAliveRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.id != 0 {
     w.int64(1, self.id)
   }
@@ -208,7 +208,7 @@ pub fn LeaseKeepAliveRequest::encode(self : LeaseKeepAliveRequest) -> Bytes {
 pub fn LeaseKeepAliveRequest::decode(
   data : Bytes,
 ) -> LeaseKeepAliveRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = LeaseKeepAliveRequest::empty()
   while !r.eof() {
     match r.read_tag() {
@@ -239,7 +239,7 @@ pub extend LeaseKeepAliveResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn LeaseKeepAliveResponse::encode(self : LeaseKeepAliveResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -256,11 +256,11 @@ pub fn LeaseKeepAliveResponse::encode(self : LeaseKeepAliveResponse) -> Bytes {
 pub fn LeaseKeepAliveResponse::decode(
   data : Bytes,
 ) -> LeaseKeepAliveResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = LeaseKeepAliveResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
       (2, Varint) => resp = { ..resp, id: r.read_int64(), }
       (3, Varint) => resp = { ..resp, ttl: r.read_int64(), }
@@ -289,7 +289,7 @@ pub fn LeaseTimeToLiveRequest::empty() -> LeaseTimeToLiveRequest {
 
 ///|
 pub fn LeaseTimeToLiveRequest::encode(self : LeaseTimeToLiveRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.id != 0 {
     w.int64(1, self.id)
   }
@@ -303,7 +303,7 @@ pub fn LeaseTimeToLiveRequest::encode(self : LeaseTimeToLiveRequest) -> Bytes {
 pub fn LeaseTimeToLiveRequest::decode(
   data : Bytes,
 ) -> LeaseTimeToLiveRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = LeaseTimeToLiveRequest::empty()
   while !r.eof() {
     match r.read_tag() {
@@ -336,7 +336,7 @@ pub extend LeaseTimeToLiveResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn LeaseTimeToLiveResponse::encode(self : LeaseTimeToLiveResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -359,16 +359,16 @@ pub fn LeaseTimeToLiveResponse::encode(self : LeaseTimeToLiveResponse) -> Bytes 
 pub fn LeaseTimeToLiveResponse::decode(
   data : Bytes,
 ) -> LeaseTimeToLiveResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = LeaseTimeToLiveResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
       (2, Varint) => resp = { ..resp, id: r.read_int64(), }
       (3, Varint) => resp = { ..resp, ttl: r.read_int64(), }
       (4, Varint) => resp = { ..resp, granted_ttl: r.read_int64(), }
-      (5, LengthDelim) => resp.keys.push(r.read_bytes())
+      (5, LengthDelimited) => resp.keys.push(r.read_bytes())
       (_, wire) => r.skip(wire)
     }
   }
@@ -392,7 +392,7 @@ pub fn LeaseStatus::empty() -> LeaseStatus {
 
 ///|
 pub fn LeaseStatus::encode(self : LeaseStatus) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.id != 0 {
     w.int64(1, self.id)
   }
@@ -401,7 +401,7 @@ pub fn LeaseStatus::encode(self : LeaseStatus) -> Bytes {
 
 ///|
 pub fn LeaseStatus::decode(data : Bytes) -> LeaseStatus raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut s = LeaseStatus::empty()
   while !r.eof() {
     match r.read_tag() {
@@ -430,7 +430,7 @@ pub extend LeaseLeasesResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn LeaseLeasesResponse::encode(self : LeaseLeasesResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -444,13 +444,14 @@ pub fn LeaseLeasesResponse::encode(self : LeaseLeasesResponse) -> Bytes {
 pub fn LeaseLeasesResponse::decode(
   data : Bytes,
 ) -> LeaseLeasesResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = LeaseLeasesResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
-      (2, LengthDelim) => resp.leases.push(LeaseStatus::decode(r.read_bytes()))
+      (2, LengthDelimited) =>
+        resp.leases.push(LeaseStatus::decode(r.read_bytes()))
       (_, wire) => r.skip(wire)
     }
   }

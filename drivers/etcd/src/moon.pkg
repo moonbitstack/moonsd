@@ -4,7 +4,7 @@
 // client-side concurrency helpers in `moonetcd/concurrency`.
 import {
   "moonbitstack/moonjson",
-  "moonbitstack/moonrpc/proto",
+  "moonbitstack/moonproto/wire" @proto,
   "moonbitstack/moonbase/base64",
 }
 

@@ -45,12 +45,12 @@ fn gateway_error(code : Int32, message : String) -> EtcdError {
 /// The protobuf wire reader with its failures turned into gateway errors, so the
 /// read side below raises one error type and says nothing about who broke the bytes.
 priv struct WireReader {
-  inner : @proto.PbReader
+  inner : @proto.Reader
 }
 
 ///|
 fn WireReader::new(bytes : Bytes) -> WireReader {
-  { inner: @proto.PbReader::new(bytes), }
+  { inner: @proto.Reader::new(bytes), }
 }
 
 ///|
@@ -206,7 +206,7 @@ fn append_values(
   items : Array[Json],
 ) -> Unit raise EtcdError {
   match wire_type {
-    LengthDelim =>
+    LengthDelimited =>
       match item {
         Int64 | UInt32 | UInt64 | Bool | Enum(_) => {
           let packed = WireReader::new(reader.block())
@@ -275,7 +275,7 @@ fn message_wire(message : String, json : Json) -> Bytes raise EtcdError {
         "gateway: " + message + " is expected as an object",
       )
   }
-  let writer = @proto.PbWriter::new()
+  let writer = @proto.Writer::new()
   for field in fields {
     match object.get(field.name) {
       None => ()
@@ -310,7 +310,7 @@ fn message_wire(message : String, json : Json) -> Bytes raise EtcdError {
 /// default is left out, as every protobuf encoder does, unless the field is an arm
 /// of a oneof — there the arm has to be present to be selected.
 fn write_value(
-  writer : @proto.PbWriter,
+  writer : @proto.Writer,
   field : JsonField,
   kind : FieldKind,
   value : Json,

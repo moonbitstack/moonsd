@@ -84,7 +84,7 @@ pub fn Alarm::empty() -> Alarm {
 
 ///|
 pub fn Alarm::encode(self : Alarm) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.member_id != 0 {
     w.uint64(1, self.member_id)
   }
@@ -96,7 +96,7 @@ pub fn Alarm::encode(self : Alarm) -> Bytes {
 
 ///|
 pub fn Alarm::decode(data : Bytes) -> Alarm raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut a = Alarm::empty()
   while !r.eof() {
     match r.read_tag() {
@@ -127,7 +127,7 @@ pub fn AlarmRequest::empty() -> AlarmRequest {
 
 ///|
 pub fn AlarmRequest::encode(self : AlarmRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.action.to_int() != 0 {
     w.enum_(1, self.action.to_int())
   }
@@ -142,7 +142,7 @@ pub fn AlarmRequest::encode(self : AlarmRequest) -> Bytes {
 
 ///|
 pub fn AlarmRequest::decode(data : Bytes) -> AlarmRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = AlarmRequest::empty()
   while !r.eof() {
     match r.read_tag() {
@@ -176,7 +176,7 @@ pub extend AlarmResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn AlarmResponse::encode(self : AlarmResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -190,13 +190,13 @@ pub fn AlarmResponse::encode(self : AlarmResponse) -> Bytes {
 pub fn AlarmResponse::decode(
   data : Bytes,
 ) -> AlarmResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut header = ResponseHeader::empty()
   let alarms : Array[Alarm] = []
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => header = ResponseHeader::decode(r.read_bytes())
-      (2, LengthDelim) => alarms.push(Alarm::decode(r.read_bytes()))
+      (1, LengthDelimited) => header = ResponseHeader::decode(r.read_bytes())
+      (2, LengthDelimited) => alarms.push(Alarm::decode(r.read_bytes()))
       (_, wire) => r.skip(wire)
     }
   }
@@ -214,7 +214,7 @@ pub extend SnapshotRequest with Eq::{not_equal, equal}
 ///|
 pub fn SnapshotRequest::encode(self : SnapshotRequest) -> Bytes {
   let _ = self
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   w.to_bytes()
 }
 
@@ -243,7 +243,7 @@ pub extend SnapshotResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn SnapshotResponse::encode(self : SnapshotResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -260,13 +260,13 @@ pub fn SnapshotResponse::encode(self : SnapshotResponse) -> Bytes {
 pub fn SnapshotResponse::decode(
   data : Bytes,
 ) -> SnapshotResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = SnapshotResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
-      (3, LengthDelim) => resp = { ..resp, blob: r.read_bytes(), }
+      (3, LengthDelimited) => resp = { ..resp, blob: r.read_bytes(), }
       (2, Varint) => resp = { ..resp, remaining_bytes: r.read_int64(), }
       (_, wire) => r.skip(wire)
     }
@@ -292,7 +292,7 @@ pub fn HashResponse::empty() -> HashResponse {
 
 ///|
 pub fn HashResponse::encode(self : HashResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -304,11 +304,11 @@ pub fn HashResponse::encode(self : HashResponse) -> Bytes {
 
 ///|
 pub fn HashResponse::decode(data : Bytes) -> HashResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = HashResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
       (2, Varint) => resp = { ..resp, hash: r.read_uint32(), }
       (_, wire) => r.skip(wire)
@@ -342,7 +342,7 @@ pub extend HashKVResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn HashKVResponse::encode(self : HashKVResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -362,11 +362,11 @@ pub fn HashKVResponse::encode(self : HashKVResponse) -> Bytes {
 pub fn HashKVResponse::decode(
   data : Bytes,
 ) -> HashKVResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = HashKVResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
       (2, Varint) => resp = { ..resp, hash: r.read_uint32(), }
       (3, Varint) => resp = { ..resp, compact_revision: r.read_int64(), }
@@ -394,7 +394,7 @@ pub extend DefragmentResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn DefragmentResponse::encode(self : DefragmentResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -405,11 +405,11 @@ pub fn DefragmentResponse::encode(self : DefragmentResponse) -> Bytes {
 pub fn DefragmentResponse::decode(
   data : Bytes,
 ) -> DefragmentResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => header = ResponseHeader::decode(r.read_bytes())
+      (1, LengthDelimited) => header = ResponseHeader::decode(r.read_bytes())
       (_, wire) => r.skip(wire)
     }
   }
@@ -451,7 +451,7 @@ pub fn StatusResponse::empty() -> StatusResponse {
 
 ///|
 pub fn StatusResponse::encode(self : StatusResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -486,19 +486,19 @@ pub fn StatusResponse::encode(self : StatusResponse) -> Bytes {
 pub fn StatusResponse::decode(
   data : Bytes,
 ) -> StatusResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = StatusResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
-      (2, LengthDelim) => resp = { ..resp, version: r.read_string(), }
+      (2, LengthDelimited) => resp = { ..resp, version: r.read_string(), }
       (3, Varint) => resp = { ..resp, db_size: r.read_int64(), }
       (4, Varint) => resp = { ..resp, leader: r.read_uint64(), }
       (5, Varint) => resp = { ..resp, raft_index: r.read_uint64(), }
       (6, Varint) => resp = { ..resp, raft_term: r.read_uint64(), }
       (7, Varint) => resp = { ..resp, raft_applied_index: r.read_uint64(), }
-      (8, LengthDelim) => resp.errors.push(Alarm::decode(r.read_bytes()))
+      (8, LengthDelimited) => resp.errors.push(Alarm::decode(r.read_bytes()))
       (9, Varint) => resp = { ..resp, db_size_in_use: r.read_int64(), }
       (_, wire) => r.skip(wire)
     }
@@ -523,7 +523,7 @@ pub fn MoveLeaderRequest::empty() -> MoveLeaderRequest {
 
 ///|
 pub fn MoveLeaderRequest::encode(self : MoveLeaderRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.target_id != 0 {
     w.uint64(1, self.target_id)
   }
@@ -534,7 +534,7 @@ pub fn MoveLeaderRequest::encode(self : MoveLeaderRequest) -> Bytes {
 pub fn MoveLeaderRequest::decode(
   data : Bytes,
 ) -> MoveLeaderRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = MoveLeaderRequest::empty()
   while !r.eof() {
     match r.read_tag() {
@@ -562,7 +562,7 @@ pub extend MoveLeaderResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn MoveLeaderResponse::encode(self : MoveLeaderResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -573,11 +573,11 @@ pub fn MoveLeaderResponse::encode(self : MoveLeaderResponse) -> Bytes {
 pub fn MoveLeaderResponse::decode(
   data : Bytes,
 ) -> MoveLeaderResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => header = ResponseHeader::decode(r.read_bytes())
+      (1, LengthDelimited) => header = ResponseHeader::decode(r.read_bytes())
       (_, wire) => r.skip(wire)
     }
   }
@@ -634,7 +634,7 @@ pub fn DowngradeRequest::empty() -> DowngradeRequest {
 
 ///|
 pub fn DowngradeRequest::encode(self : DowngradeRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.action.to_int() != 0 {
     w.enum_(1, self.action.to_int())
   }
@@ -648,13 +648,13 @@ pub fn DowngradeRequest::encode(self : DowngradeRequest) -> Bytes {
 pub fn DowngradeRequest::decode(
   data : Bytes,
 ) -> DowngradeRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = DowngradeRequest::empty()
   while !r.eof() {
     match r.read_tag() {
       (1, Varint) =>
         req = { ..req, action: DowngradeAction::from_int(r.read_int32()), }
-      (2, LengthDelim) => req = { ..req, version: r.read_string(), }
+      (2, LengthDelimited) => req = { ..req, version: r.read_string(), }
       (_, wire) => r.skip(wire)
     }
   }
@@ -679,7 +679,7 @@ pub extend DowngradeResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn DowngradeResponse::encode(self : DowngradeResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -693,13 +693,13 @@ pub fn DowngradeResponse::encode(self : DowngradeResponse) -> Bytes {
 pub fn DowngradeResponse::decode(
   data : Bytes,
 ) -> DowngradeResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = DowngradeResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
-      (2, LengthDelim) => resp = { ..resp, version: r.read_string(), }
+      (2, LengthDelimited) => resp = { ..resp, version: r.read_string(), }
       (_, wire) => r.skip(wire)
     }
   }

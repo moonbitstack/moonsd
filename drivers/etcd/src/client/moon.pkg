@@ -13,7 +13,7 @@ import {
   "moonbitlang/async",
   "moonbitstack/moonrpc/net",
   "moonbitstack/moonrpc/wire",
-  "moonbitstack/moonrpc/proto",
+  "moonbitstack/moonproto/wire" @proto,
   "moonbitstack/moonhttp/header",
   "moonbitstack/moonhttp/http1",
   "moonbitstack/moonnet/tcp",

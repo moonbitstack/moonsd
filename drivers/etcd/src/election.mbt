@@ -22,7 +22,7 @@ pub fn LeaderKey::empty() -> LeaderKey {
 
 ///|
 pub fn LeaderKey::encode(self : LeaderKey) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.name.length() > 0 {
     w.bytes_(1, self.name)
   }
@@ -40,12 +40,12 @@ pub fn LeaderKey::encode(self : LeaderKey) -> Bytes {
 
 ///|
 pub fn LeaderKey::decode(data : Bytes) -> LeaderKey raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut k = LeaderKey::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => k = { ..k, name: r.read_bytes(), }
-      (2, LengthDelim) => k = { ..k, key: r.read_bytes(), }
+      (1, LengthDelimited) => k = { ..k, name: r.read_bytes(), }
+      (2, LengthDelimited) => k = { ..k, key: r.read_bytes(), }
       (3, Varint) => k = { ..k, rev: r.read_int64(), }
       (4, Varint) => k = { ..k, lease: r.read_int64(), }
       (_, wire) => r.skip(wire)
@@ -74,7 +74,7 @@ pub fn CampaignRequest::empty() -> CampaignRequest {
 
 ///|
 pub fn CampaignRequest::encode(self : CampaignRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.name.length() > 0 {
     w.bytes_(1, self.name)
   }
@@ -91,13 +91,13 @@ pub fn CampaignRequest::encode(self : CampaignRequest) -> Bytes {
 pub fn CampaignRequest::decode(
   data : Bytes,
 ) -> CampaignRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = CampaignRequest::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => req = { ..req, name: r.read_bytes(), }
+      (1, LengthDelimited) => req = { ..req, name: r.read_bytes(), }
       (2, Varint) => req = { ..req, lease: r.read_int64(), }
-      (3, LengthDelim) => req = { ..req, value: r.read_bytes(), }
+      (3, LengthDelimited) => req = { ..req, value: r.read_bytes(), }
       (_, wire) => r.skip(wire)
     }
   }
@@ -122,7 +122,7 @@ pub extend CampaignResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn CampaignResponse::encode(self : CampaignResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -136,13 +136,13 @@ pub fn CampaignResponse::encode(self : CampaignResponse) -> Bytes {
 pub fn CampaignResponse::decode(
   data : Bytes,
 ) -> CampaignResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = CampaignResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
-      (2, LengthDelim) =>
+      (2, LengthDelimited) =>
         resp = { ..resp, leader: LeaderKey::decode(r.read_bytes()), }
       (_, wire) => r.skip(wire)
     }
@@ -167,7 +167,7 @@ pub fn LeaderRequest::empty() -> LeaderRequest {
 
 ///|
 pub fn LeaderRequest::encode(self : LeaderRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.name.length() > 0 {
     w.bytes_(1, self.name)
   }
@@ -178,11 +178,11 @@ pub fn LeaderRequest::encode(self : LeaderRequest) -> Bytes {
 pub fn LeaderRequest::decode(
   data : Bytes,
 ) -> LeaderRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = LeaderRequest::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => req = { name: r.read_bytes(), }
+      (1, LengthDelimited) => req = { name: r.read_bytes(), }
       (_, wire) => r.skip(wire)
     }
   }
@@ -207,7 +207,7 @@ pub extend LeaderResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn LeaderResponse::encode(self : LeaderResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -221,13 +221,13 @@ pub fn LeaderResponse::encode(self : LeaderResponse) -> Bytes {
 pub fn LeaderResponse::decode(
   data : Bytes,
 ) -> LeaderResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut resp = LeaderResponse::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         resp = { ..resp, header: ResponseHeader::decode(r.read_bytes()), }
-      (2, LengthDelim) =>
+      (2, LengthDelimited) =>
         resp = { ..resp, kv: KeyValue::decode(r.read_bytes()), }
       (_, wire) => r.skip(wire)
     }
@@ -253,7 +253,7 @@ pub fn ProclaimRequest::empty() -> ProclaimRequest {
 
 ///|
 pub fn ProclaimRequest::encode(self : ProclaimRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.leader != LeaderKey::empty() {
     w.message_(1, self.leader.encode())
   }
@@ -267,13 +267,13 @@ pub fn ProclaimRequest::encode(self : ProclaimRequest) -> Bytes {
 pub fn ProclaimRequest::decode(
   data : Bytes,
 ) -> ProclaimRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = ProclaimRequest::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) =>
+      (1, LengthDelimited) =>
         req = { ..req, leader: LeaderKey::decode(r.read_bytes()), }
-      (2, LengthDelim) => req = { ..req, value: r.read_bytes(), }
+      (2, LengthDelimited) => req = { ..req, value: r.read_bytes(), }
       (_, wire) => r.skip(wire)
     }
   }
@@ -297,7 +297,7 @@ pub extend ProclaimResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn ProclaimResponse::encode(self : ProclaimResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -308,11 +308,11 @@ pub fn ProclaimResponse::encode(self : ProclaimResponse) -> Bytes {
 pub fn ProclaimResponse::decode(
   data : Bytes,
 ) -> ProclaimResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => header = ResponseHeader::decode(r.read_bytes())
+      (1, LengthDelimited) => header = ResponseHeader::decode(r.read_bytes())
       (_, wire) => r.skip(wire)
     }
   }
@@ -336,7 +336,7 @@ pub fn ResignRequest::empty() -> ResignRequest {
 
 ///|
 pub fn ResignRequest::encode(self : ResignRequest) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.leader != LeaderKey::empty() {
     w.message_(1, self.leader.encode())
   }
@@ -347,11 +347,12 @@ pub fn ResignRequest::encode(self : ResignRequest) -> Bytes {
 pub fn ResignRequest::decode(
   data : Bytes,
 ) -> ResignRequest raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut req = ResignRequest::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => req = { leader: LeaderKey::decode(r.read_bytes()), }
+      (1, LengthDelimited) =>
+        req = { leader: LeaderKey::decode(r.read_bytes()), }
       (_, wire) => r.skip(wire)
     }
   }
@@ -375,7 +376,7 @@ pub extend ResignResponse with Eq::{not_equal, equal}
 
 ///|
 pub fn ResignResponse::encode(self : ResignResponse) -> Bytes {
-  let w = @proto.PbWriter::new()
+  let w = @proto.Writer::new()
   if self.header != ResponseHeader::empty() {
     w.message_(1, self.header.encode())
   }
@@ -386,11 +387,11 @@ pub fn ResignResponse::encode(self : ResignResponse) -> Bytes {
 pub fn ResignResponse::decode(
   data : Bytes,
 ) -> ResignResponse raise @proto.Refused {
-  let r = @proto.PbReader::new(data)
+  let r = @proto.Reader::new(data)
   let mut header = ResponseHeader::empty()
   while !r.eof() {
     match r.read_tag() {
-      (1, LengthDelim) => header = ResponseHeader::decode(r.read_bytes())
+      (1, LengthDelimited) => header = ResponseHeader::decode(r.read_bytes())
       (_, wire) => r.skip(wire)
     }
   }
