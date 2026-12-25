@@ -73,8 +73,8 @@ pub async fn hold(
 ///|
 /// The latest word on a service, readable without waiting: one task runs `follow`, and the
 /// request path reads `endpoints`. Choosing an endpoint must not cost a round trip.
-pub struct View {
-  priv mut latest : Update
+struct View {
+  mut latest : Update
 }
 
 ///|

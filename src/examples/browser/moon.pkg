@@ -1,4 +1,4 @@
-pkgtype(kind: "executable")
+pkgtype(kind: "foreign_library")
 
 supported_targets = "js"
 
@@ -7,20 +7,9 @@ import {
   "moonbitstack/moonsd/memory",
   "moonbitlang/async",
   "moonbitlang/async/aqueue",
+  "moonbitlang/async/js_async",
 }
 
 options(
-  link: {
-    "js": {
-      "exports": [
-        "ready",
-        "join",
-        "lease_manually",
-        "renew",
-        "withdraw",
-        "reset",
-        "state",
-      ],
-    },
-  },
+  link: { "js": { "format": "esm" } },
 )

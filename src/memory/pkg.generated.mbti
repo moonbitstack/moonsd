@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsd/memory"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct Registry {
-  // private fields
-}
+type Registry
 pub async fn Registry::deregister(Self, @moonsd.Lease) -> Unit
 pub fn Registry::new(now? : () -> Int64) -> Self
 pub async fn Registry::register(Self, String, @moonsd.Endpoint, Int32) -> @moonsd.Lease

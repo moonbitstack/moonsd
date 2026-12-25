@@ -91,6 +91,8 @@ DECL_RE = re.compile(
     r"(?:\[[^\]]*\]\s*)?"
     r"([A-Za-z_]\w*(?:::[A-Za-z_]\w*)?)?"
 )
+BARE_TYPE_RE = re.compile(r"^type\s+(?:\[[^\]]*\]\s*)?([A-Za-z_]\w*)(?:\[[^\]]*\])?\s*$")
+BARE_STRUCT_RE = re.compile(r"^struct\s+([A-Za-z_]\w*)(?:\[[^\]]*\])?\s*\{")
 
 # The site says what this library does, not what it was read from: a declaration
 # whose prose names another implementation fails the build instead of leaking.
@@ -119,6 +121,10 @@ def parse_mbti(path):
             line = raw.rstrip("\n")
             s = line.strip()
             if buf is None:
+                bm = BARE_TYPE_RE.match(line)
+                if bm:
+                    out.append(("type", bm.group(1), line.strip()))
+                    continue
                 if not (s.startswith("pub ") or s.startswith("pub(")):
                     continue
                 m = DECL_RE.match(line)
@@ -186,12 +192,18 @@ def parse_docs(pkg_dir):
                         if pending:
                             pending.append("")
                         continue
-                    if pending and s.startswith("pub"):
+                    if pending and (s.startswith("pub") or s.startswith("struct ")):
                         m = DECL_RE.match(line)
                         if m and m.group(2):
                             body = "\n".join(pending).strip()
                             if body:
                                 docs.setdefault(m.group(2), body)
+                        else:
+                            sm = BARE_STRUCT_RE.match(line)
+                            if sm:
+                                body = "\n".join(pending).strip()
+                                if body:
+                                    docs.setdefault(sm.group(1), body)
                     pending = []
     return docs
 
@@ -331,9 +343,13 @@ def mbti_path(dir_rel, full):
     if os.path.exists(committed):
         return committed
     parts = full.split("/")
-    checked = os.path.join(ROOT, "_build", "native", "debug", "check", *parts, parts[-1] + ".mbti")
-    if os.path.exists(checked):
-        return checked
+    base = os.environ.get("MOON_TARGET_DIR") or os.path.join(ROOT, "_build")
+    for candidate in (
+        os.path.join(base, "native", "debug", "check", *parts, parts[-1] + ".mbti"),
+        os.path.join(base, "native", "debug", "check", "moonbitstack", *parts[1:], parts[-1] + ".mbti"),
+    ):
+        if os.path.exists(candidate):
+            return candidate
     return None
 
 
@@ -355,7 +371,11 @@ def build():
             entries = parse_mbti(path)
             if not entries:
                 raise SystemExit(f"{full}: the interface lists nothing public, which cannot be right")
-            declared = sum(1 for line in open(path, encoding="utf-8") if line.startswith("pub"))
+            declared = sum(
+                1
+                for line in open(path, encoding="utf-8")
+                if line.startswith("pub") or BARE_TYPE_RE.match(line)
+            )
             if declared != len(entries):
                 raise SystemExit(
                     f"{full}: the interface declares {declared} public items, the page parsed {len(entries)}"

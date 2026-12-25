@@ -106,9 +106,7 @@
   endpoints : Array[Endpoint]
   revision : Int64
 }</pre><div class="doc"><p>A service as it stands: all its live endpoints, and a revision that grows with every change a backend can number. A backend that numbers nothing counts its own updates.</p></div></div>
-<div class="entry" data-name="view struct"><pre class="sig">pub struct View {
-  // private fields
-}</pre><div class="doc"><p>The latest word on a service, readable without waiting: one task runs <code class="inline">follow</code>, and the request path reads <code class="inline">endpoints</code>. Choosing an endpoint must not cost a round trip.</p></div></div>
+<div class="entry" data-name="view type"><pre class="sig">type View</pre><div class="doc"><p>The latest word on a service, readable without waiting: one task runs <code class="inline">follow</code>, and the request path reads <code class="inline">endpoints</code>. Choosing an endpoint must not cost a round trip.</p></div></div>
 <div class="entry" data-name="watcher trait"><pre class="sig">pub(open) trait Watcher {
   async fn next(Self) -&gt; Update
   fn close(Self) -&gt; Unit
@@ -155,9 +153,7 @@
 <section class="pkg" id="moonsd-memory">
 <div class="pkg__head"><h3>memory</h3><span class="n">14 items · moonbitstack/moonsd/memory</span></div>
 <div class="pkg__group">Types <span class="n">1</span></div>
-<div class="entry" data-name="registry struct"><pre class="sig">pub struct Registry {
-  // private fields
-}</pre><div class="doc"><p>A registry in this process: for tests, for a single-process deployment, and as the worked example of the contract.</p><p>With a <code class="inline">now</code> clock a lease ends <code class="inline">ttl</code> milliseconds after its last renewal, noticed by the next call that looks and by <code class="inline">sweep</code>; without one nothing expires, because this package reads no clock of its own.</p></div></div>
+<div class="entry" data-name="registry type"><pre class="sig">type Registry</pre><div class="doc"><p>A registry in this process: for tests, for a single-process deployment, and as the worked example of the contract.</p><p>With a <code class="inline">now</code> clock a lease ends <code class="inline">ttl</code> milliseconds after its last renewal, noticed by the next call that looks and by <code class="inline">sweep</code>; without one nothing expires, because this package reads no clock of its own.</p></div></div>
 <div class="pkg__group">Functions &amp; methods <span class="n">11</span></div>
 <div class="entry" data-name="registry::deregister fn"><pre class="sig">pub async fn Registry::deregister(Self, @moonsd.Lease) -&gt; Unit</pre></div>
 <div class="entry" data-name="registry::new fn"><pre class="sig">pub fn Registry::new(now? : () -&gt; Int64) -&gt; Self</pre></div>

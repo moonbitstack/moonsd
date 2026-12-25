@@ -15,12 +15,12 @@ priv struct Held {
 /// With a `now` clock a lease ends `ttl` milliseconds after its last renewal, noticed by the next
 /// call that looks and by `sweep`; without one nothing expires, because this package reads no
 /// clock of its own.
-pub struct Registry {
-  priv services : Map[String, Map[String, Held]]
-  priv followers : Map[String, Array[Follower]]
-  priv now : (() -> Int64)?
-  priv mut revision : Int64
-  priv mut seq : Int64
+struct Registry {
+  services : Map[String, Map[String, Held]]
+  followers : Map[String, Array[Follower]]
+  now : (() -> Int64)?
+  mut revision : Int64
+  mut seq : Int64
 }
 
 ///|

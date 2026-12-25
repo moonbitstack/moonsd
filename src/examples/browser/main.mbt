@@ -23,7 +23,7 @@ let services : Array[String] = ["greeter", "checkout"]
 
 ///|
 /// One line of the board: what the page asked for, and what the registry holds.
-struct Row {
+priv struct Row {
   id : String
   service : String
   endpoint : @moonsd.Endpoint
@@ -37,7 +37,7 @@ struct Row {
 
 ///|
 /// What the page can ask for.
-enum Command {
+priv enum Command {
   Add(String, @moonsd.Endpoint, String)
   Renew(String)
   Withdraw(String)
@@ -46,7 +46,7 @@ enum Command {
 
 ///|
 /// Everything the demonstration owns. The page never sees it; `state` renders it.
-struct World {
+priv struct World {
   registry : @memory.Registry
   views : Map[String, @moonsd.View]
   rows : Map[String, Row]
@@ -395,12 +395,14 @@ let world : Ref[World?] = Ref(None)
 
 ///|
 /// Whether the loop is running and the page may talk to it.
+#export_name("ready")
 pub fn ready() -> Bool {
   world.val is Some(_)
 }
 
 ///|
 /// Put an instance on the board, kept alive by `hold`.
+#export_name("join")
 pub fn join(
   service : String,
   host : String,
@@ -423,6 +425,7 @@ pub fn join(
 ///|
 /// Add an instance that the page must renew itself, so a lease can be watched
 /// running out.
+#export_name("lease_manually")
 pub fn lease_manually(
   service : String,
   host : String,
@@ -453,6 +456,7 @@ fn zones(zone : String) -> Map[String, String] {
 
 ///|
 /// Renew a lease the page holds.
+#export_name("renew")
 pub fn renew(id : String) -> Unit {
   guard world.val is Some(w) else { return }
   ignore(w.inbox.try_put(Renew(id))) catch {
@@ -462,6 +466,7 @@ pub fn renew(id : String) -> Unit {
 
 ///|
 /// Take an instance off the board.
+#export_name("withdraw")
 pub fn withdraw(id : String) -> Unit {
   guard world.val is Some(w) else { return }
   ignore(w.inbox.try_put(Withdraw(id))) catch {
@@ -471,6 +476,7 @@ pub fn withdraw(id : String) -> Unit {
 
 ///|
 /// Put the opening fleet back.
+#export_name("reset")
 pub fn reset() -> Unit {
   guard world.val is Some(w) else { return }
   ignore(w.inbox.try_put(Reset)) catch {
@@ -480,6 +486,7 @@ pub fn reset() -> Unit {
 
 ///|
 /// The board, as JSON.
+#export_name("state")
 pub fn state() -> String {
   guard world.val is Some(w) else {
     return "{\"ttl\":0,\"revision\":0,\"rows\":[],\"views\":[],\"events\":[]}"
@@ -490,14 +497,18 @@ pub fn state() -> String {
 ///|
 /// The runtime: one registry on the clock of this page, a watcher for each
 /// service, a sweeper, and the loop that serves the page.
-async fn main {
-  let registry = @memory.Registry::new(now=() => World::now())
-  @async.with_task_group(group => {
-    let w = World::new(registry, group)
-    world.val = Some(w)
-    group.spawn_bg(() => w.seed())
-    group.spawn_bg(() => w.follow())
-    group.spawn_bg(() => w.sweep())
-    w.serve()
-  })
+fn init {
+  ignore(
+    @js_async.Promise::from_async(async fn() {
+      let registry = @memory.Registry::new(now=() => World::now())
+      @async.with_task_group(group => {
+        let w = World::new(registry, group)
+        world.val = Some(w)
+        group.spawn_bg(() => w.seed())
+        group.spawn_bg(() => w.follow())
+        group.spawn_bg(() => w.sweep())
+        w.serve()
+      })
+    }),
+  )
 }
