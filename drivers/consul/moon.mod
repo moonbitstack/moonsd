@@ -1,6 +1,6 @@
 name = "moonbitstack/moonconsul"
 
-version = "0.3.3"
+version = "0.3.4"
 
 readme = "README.md"
 
@@ -45,10 +45,10 @@ description = "A complete Consul client for MoonBit: agent, catalog, health, KV 
 source = "src"
 
 import {
-  "moonbitstack/moonjson@0.6.1",
+  "moonbitstack/moonjson@0.7.0",
   "moonbitlang/async@0.22.11",
-  "moonbitstack/moonfetch@0.4.1",
-  "moonbitstack/moonsd@0.3.2",
-  "moonbitstack/mooncrypt@0.7.1",
-  "moonbitstack/moonurl@0.4.1",
+  "moonbitstack/moonfetch@0.5.0",
+  "moonbitstack/moonsd@0.3.3",
+  "moonbitstack/mooncrypt@0.8.0",
+  "moonbitstack/moonurl@0.4.2",
 }
