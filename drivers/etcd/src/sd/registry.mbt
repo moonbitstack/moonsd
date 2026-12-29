@@ -149,7 +149,11 @@ async fn Follower::changed(self : Follower, revision : Int64) -> Unit {
   @async.with_task_group(g => {
     let chan = self.registry.client.watch().watch_create(g, request)
     for ;; {
-      match chan.next() {
+      let next = chan.next() catch {
+        @moonetcd.Compacted(_) => break
+        e => raise e
+      }
+      match next {
         Some(answer) if answer.events.is_empty() && !answer.canceled => ()
         _ => break
       }

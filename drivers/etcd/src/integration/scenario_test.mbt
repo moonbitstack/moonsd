@@ -159,7 +159,15 @@ async test "history compacted away is refused for a read and ends a watch" {
       })
     let mut canceled = false
     for _ in 0..<4 {
-      guard chan.next() is Some(answer) else { break }
+      let answer = chan.next() catch {
+        @moonetcd.Compacted(rev) => {
+          assert_true(rev >= top)
+          canceled = true
+          break
+        }
+        e => raise e
+      }
+      guard answer is Some(answer) else { break }
       if answer.canceled {
         assert_true(answer.compact_revision >= top)
         canceled = true

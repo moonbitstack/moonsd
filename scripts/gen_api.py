@@ -168,7 +168,8 @@ def _tidy(sig):
 def parse_docs(pkg_dir):
     """key -> doc text, from the `///` blocks in a package's sources."""
     docs = {}
-    for base, _dirs, files in os.walk(pkg_dir):
+    for base, dirs, files in os.walk(pkg_dir):
+        dirs.sort()
         if "examples" in base.split(os.sep) or "integration" in base.split(os.sep):
             continue
         for name in sorted(files):
