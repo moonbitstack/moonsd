@@ -18,9 +18,10 @@ pub struct Registry {
   client : @moonconsul.Client
   wait : Int64
   reap_after : String
+  include_warning : Bool
 }
 pub async fn Registry::deregister(Self, @moonsd.Lease) -> Unit
-pub fn Registry::new(@moonconsul.Client, wait? : Int64, reap_after? : String) -> Self
+pub fn Registry::new(@moonconsul.Client, wait? : Int64, reap_after? : String, include_warning? : Bool) -> Self
 pub async fn Registry::register(Self, String, @moonsd.Endpoint, Int32) -> @moonsd.Lease
 pub async fn Registry::renew(Self, @moonsd.Lease) -> Unit
 pub async fn Registry::resolve(Self, String) -> Array[@moonsd.Endpoint]

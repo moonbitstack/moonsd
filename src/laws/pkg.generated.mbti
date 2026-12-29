@@ -2,13 +2,27 @@
 package "moonbitstack/moonsd/laws"
 
 // Values
+pub fn aperture_size_bound(Int32, Int32) -> Int32
+
 pub fn clamp_ttl(Int32) -> Int32
 
+pub fn health_meet(Int32, Int32) -> Int32
+
+pub fn health_meet_associative(Int32, Int32, Int32) -> Bool
+
+pub fn health_meet_commutative(Int32, Int32) -> Bool
+
+pub fn health_meet_idempotent(Int32) -> Bool
+
 pub fn next_revision(Int32) -> Int32
+
+pub fn panic_keeps_non_empty(Int32, Int32, Int32) -> Int32
 
 pub fn renew_interval(Int32) -> Int32
 
 pub fn renew_within_ttl(Int32) -> Bool
+
+pub fn revision_monotone(Int32, Int32) -> Bool
 
 // Errors
 

@@ -256,3 +256,103 @@ fn decode_pairs(
   }
   out
 }
+
+///|
+/// `HEXPIRE key seconds [NX|XX|GT|LT] FIELDS numfields field ...` (Redis 7.4+).
+/// Returns per-field status codes (`1` set, `0` condition missed, `-2` missing field).
+pub async fn Client::hexpire(
+  self : Client,
+  key : String,
+  seconds : Int64,
+  fields : Array[String],
+  mode? : String,
+) -> Array[Int64] raise RedisError {
+  let args : Array[Bytes] = [b"HEXPIRE", arg_string(key), arg_int64(seconds)]
+  if mode is Some(m) {
+    args.push(arg_string(m))
+  }
+  args.push(b"FIELDS")
+  args.push(arg_int(fields.length()))
+  for f in fields {
+    args.push(arg_string(f))
+  }
+  expect_array(self.command(args)).map(expect_int64)
+}
+
+///|
+/// `HPEXPIRE key millis [NX|XX|GT|LT] FIELDS numfields field ...` (Redis 7.4+).
+pub async fn Client::hpexpire(
+  self : Client,
+  key : String,
+  millis : Int64,
+  fields : Array[String],
+  mode? : String,
+) -> Array[Int64] raise RedisError {
+  let args : Array[Bytes] = [b"HPEXPIRE", arg_string(key), arg_int64(millis)]
+  if mode is Some(m) {
+    args.push(arg_string(m))
+  }
+  args.push(b"FIELDS")
+  args.push(arg_int(fields.length()))
+  for f in fields {
+    args.push(arg_string(f))
+  }
+  expect_array(self.command(args)).map(expect_int64)
+}
+
+///|
+/// `HTTL key FIELDS numfields field ...` (Redis 7.4+): remaining TTL in seconds per field.
+pub async fn Client::httl(
+  self : Client,
+  key : String,
+  fields : Array[String],
+) -> Array[Int64] raise RedisError {
+  let args : Array[Bytes] = [
+    b"HTTL",
+    arg_string(key),
+    b"FIELDS",
+    arg_int(fields.length()),
+  ]
+  for f in fields {
+    args.push(arg_string(f))
+  }
+  expect_array(self.command(args)).map(expect_int64)
+}
+
+///|
+/// `HPTTL key FIELDS numfields field ...` (Redis 7.4+): remaining TTL in ms per field.
+pub async fn Client::hpttl(
+  self : Client,
+  key : String,
+  fields : Array[String],
+) -> Array[Int64] raise RedisError {
+  let args : Array[Bytes] = [
+    b"HPTTL",
+    arg_string(key),
+    b"FIELDS",
+    arg_int(fields.length()),
+  ]
+  for f in fields {
+    args.push(arg_string(f))
+  }
+  expect_array(self.command(args)).map(expect_int64)
+}
+
+///|
+/// `HPERSIST key FIELDS numfields field ...` (Redis 7.4+): clear field expirations.
+pub async fn Client::hpersist(
+  self : Client,
+  key : String,
+  fields : Array[String],
+) -> Array[Int64] raise RedisError {
+  let args : Array[Bytes] = [
+    b"HPERSIST",
+    arg_string(key),
+    b"FIELDS",
+    arg_int(fields.length()),
+  ]
+  for f in fields {
+    args.push(arg_string(f))
+  }
+  expect_array(self.command(args)).map(expect_int64)
+}

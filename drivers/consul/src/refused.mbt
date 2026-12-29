@@ -15,3 +15,17 @@ pub(all) suberror Refused {
   /// An argument was missing or malformed before the call left the client.
   Param(String)
 }
+
+///|
+/// Classify a Consul failure for retry and circuit-breaking policies.
+/// `429` signals backpressure (`Exceeded`), `5xx` and transport errors signal
+/// upstream faults (`Broken`), and `4xx`/decode/conflict/param errors are
+/// caller-side refusals (`Refused`).
+pub impl @moonward.ErrorClassified for Refused with fn error_class(self) {
+  match self {
+    Status(429, _) => @moonward.ErrorClass::Exceeded
+    Status(500..<=599, _) | Transport(_) => @moonward.ErrorClass::Broken
+    Status(_, _) | Json(_) | Conflict(_) | NotFound | Param(_) =>
+      @moonward.ErrorClass::Refused
+  }
+}

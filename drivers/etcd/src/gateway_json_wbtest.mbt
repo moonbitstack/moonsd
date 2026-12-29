@@ -4,6 +4,20 @@
 // right — base64 keys, 64-bit lease ids, and the arms of a oneof.
 
 ///|
+fn message_json(message : String, wire : Bytes) -> Json raise EtcdError {
+  @gateway.message_json(message, wire) catch {
+    err => raise from_gateway_error(err)
+  }
+}
+
+///|
+fn message_wire(message : String, json : Json) -> Bytes raise EtcdError {
+  @gateway.message_wire(message, json) catch {
+    err => raise from_gateway_error(err)
+  }
+}
+
+///|
 fn parsed(text : String) -> Json raise {
   @json.parse(text)
 }
@@ -176,8 +190,7 @@ test "gateway: a broken body is refused rather than guessed" {
     let _ = call.decode_reply("not json")
     -1
   } catch {
-    EtcdError::Refused(status) => status.code
-    _ => -2
+    GatewayError::Fault(code~, ..) => code
   }
   assert_eq(code, 13)
   let bad_base64 =

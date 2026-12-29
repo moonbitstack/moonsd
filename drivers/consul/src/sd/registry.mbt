@@ -21,11 +21,13 @@ let id_key : String = "moonsd_id"
 
 ///|
 /// A registry over one Consul client. It is both a `Registrar` and a `Discovery`, and any number
-/// of tasks may share it.
+/// of tasks may share it. When `include_warning` is true, instances whose checks are in `warning`
+/// state are kept using their configured `warning` weight instead of being filtered out.
 pub struct Registry {
   client : @moonconsul.Client
   wait : Int64
   reap_after : String
+  include_warning : Bool
 }
 
 ///|
@@ -33,8 +35,9 @@ pub fn Registry::new(
   client : @moonconsul.Client,
   wait~ : Int64 = wait,
   reap_after~ : String = reap_after,
+  include_warning~ : Bool = false,
 ) -> Registry {
-  { client, wait, reap_after, }
+  { client, wait, reap_after, include_warning, }
 }
 
 ///|
@@ -95,9 +98,35 @@ pub impl @moonsd.Registrar for Registry with fn deregister(self, lease) {
 }
 
 ///|
+/// Classify an entry's checks: `None` if any check is critical or maintenance,
+/// `Some(true)` if at least one check is warning, `Some(false)` if all pass.
+fn entry_warning_state(checks : Array[@moonconsul.HealthCheck]) -> Bool? {
+  let mut warned = false
+  for check in checks {
+    match check.status {
+      Some("critical") | Some("maintenance") => return None
+      Some("warning") => warned = true
+      _ => ()
+    }
+  }
+  Some(warned)
+}
+
+///|
 /// One instance as an endpoint, by the fields `register` wrote.
-fn endpoint_of(entry : @moonconsul.ServiceEntry) -> @moonsd.Endpoint? {
+fn endpoint_of(
+  entry : @moonconsul.ServiceEntry,
+  include_warning : Bool,
+) -> @moonsd.Endpoint? {
   guard entry.service is Some(service) else { return None }
+  let warned = if include_warning {
+    match entry_warning_state(entry.checks) {
+      Some(w) => w
+      None => return None
+    }
+  } else {
+    false
+  }
   let metadata : Map[String, String] = Map([])
   let mut id = service.id
   for key, value in service.meta.unwrap_or(Map([])) {
@@ -107,9 +136,16 @@ fn endpoint_of(entry : @moonconsul.ServiceEntry) -> @moonsd.Endpoint? {
       metadata[key] = value
     }
   }
-  let weight = match service.weights {
-    Some({ passing: Some(n), .. }) => n
-    _ => @moonsd.weight
+  let weight = if warned {
+    match service.weights {
+      Some({ warning: Some(n), .. }) => n
+      _ => 1
+    }
+  } else {
+    match service.weights {
+      Some({ passing: Some(n), .. }) => n
+      _ => @moonsd.weight
+    }
   }
   Some({
     id,
@@ -129,8 +165,8 @@ async fn Registry::look(
 ) -> (Array[@moonsd.Endpoint], UInt64) {
   let (entries, meta) = self.client
     .health()
-    .service(service, passing=true, options~)
-  let endpoints = entries.filter_map(endpoint_of)
+    .service(service, passing=!self.include_warning, options~)
+  let endpoints = entries.filter_map(e => endpoint_of(e, self.include_warning))
   endpoints.sort_by_key(e => e.id)
   (endpoints, meta.last_index)
 }
@@ -145,10 +181,12 @@ pub impl @moonsd.Discovery for Registry with fn resolve(self, service) {
 
 ///|
 /// One service followed by blocking queries from the last index seen.
+/// `revision` is kept strictly monotonic across Consul Raft snapshot rollbacks.
 priv struct Follower {
   registry : Registry
   service : String
   mut index : UInt64?
+  mut revision : UInt64
   mut closed : Bool
 }
 
@@ -163,11 +201,15 @@ impl @moonsd.Watcher for Follower with fn next(self) {
       wait_index: self.index,
       wait_time: Some(self.registry.wait),
     }
-    let (endpoints, index) = self.registry.look(self.service, options)
-    // A query that waited out its time answers with the index it was given.
-    if self.index != Some(index) {
-      self.index = Some(index)
-      return { endpoints, revision: index.reinterpret_as_int64(), }
+    let (endpoints, raw_index) = self.registry.look(self.service, options)
+    let next_idx = match self.index {
+      Some(prev) => @moonconsul.next_wait_index(prev, raw_index)
+      None => @moonconsul.next_wait_index(0UL, raw_index)
+    }
+    if self.index != Some(raw_index) {
+      self.index = Some(next_idx)
+      self.revision = @moonconsul.monotonic_revision(self.revision, raw_index)
+      return { endpoints, revision: self.revision.reinterpret_as_int64(), }
     }
   }
 }
@@ -183,6 +225,7 @@ pub impl @moonsd.Discovery for Registry with fn watch(self, service) {
     registry: self,
     service,
     index: None,
+    revision: 0UL,
     closed: false,
   }
   follower

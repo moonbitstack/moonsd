@@ -1,0 +1,79 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonsd/view"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonknob",
+  "moonbitstack/moonsd",
+}
+
+// Values
+pub fn apply_update(@moonsd.View, @moonsd.Update, config? : ViewConfig) -> Bool
+
+pub fn diff_endpoints(ArrayView[@moonsd.Endpoint], ArrayView[@moonsd.Endpoint]) -> @moonsd.ViewDiff
+
+pub async fn follow_with(@moonsd.View, &@moonsd.Discovery, String, config? : ViewConfig, report? : (Error) -> Unit) -> Unit
+
+pub let hold_preset : HoldConfig
+
+pub fn new_view(config? : ViewConfig, on_diff? : (@moonsd.ViewDiff) -> Unit, on_panic? : (Int32, Int32) -> Unit) -> @moonsd.View
+
+pub fn should_panic(Int32, Int32, Double) -> Bool
+
+pub let subset_preset : SubsetConfig
+
+pub let view_preset : ViewConfig
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct HoldConfig {
+  ttl_ms : Int32
+  renew_ratio : Double
+  jitter : Double
+  drain_ms : Int32
+  backoff_ms : Int32
+}
+pub fn HoldConfig::equal(Self, Self) -> Bool
+pub fn HoldConfig::new(ttl_ms? : Int32, renew_ratio? : Double, jitter? : Double, drain_ms? : Int32, backoff_ms? : Int32) -> Self
+pub fn HoldConfig::not_equal(Self, Self) -> Bool
+#callsite(autofill(loc))
+pub fn HoldConfig::resolve(config? : Self, ttl_ms? : Int32, renew_ratio? : Double, jitter? : Double, drain_ms? : Int32, backoff_ms? : Int32, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self raise @moonsd.Refused
+pub fn HoldConfig::to_repr(Self) -> @debug.Repr
+pub fn HoldConfig::validate(Self) -> Unit raise @moonsd.Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SubsetConfig {
+  client_index : Int32
+  client_total : Int32
+  subset_size : Int32
+}
+pub fn SubsetConfig::equal(Self, Self) -> Bool
+pub fn SubsetConfig::new(client_index? : Int32, client_total? : Int32, subset_size? : Int32) -> Self
+pub fn SubsetConfig::not_equal(Self, Self) -> Bool
+#callsite(autofill(loc))
+pub fn SubsetConfig::resolve(config? : Self, client_index? : Int32, client_total? : Int32, subset_size? : Int32, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self raise @moonsd.Refused
+pub fn SubsetConfig::to_repr(Self) -> @debug.Repr
+pub fn SubsetConfig::validate(Self) -> Unit raise @moonsd.Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ViewConfig {
+  retry_ms : Int32
+  panic_threshold : Double
+  only_passing : Bool
+}
+pub fn ViewConfig::equal(Self, Self) -> Bool
+pub fn ViewConfig::new(retry_ms? : Int32, panic_threshold? : Double, only_passing? : Bool) -> Self
+pub fn ViewConfig::not_equal(Self, Self) -> Bool
+#callsite(autofill(loc))
+pub fn ViewConfig::resolve(config? : Self, retry_ms? : Int32, panic_threshold? : Double, only_passing? : Bool, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self raise @moonsd.Refused
+pub fn ViewConfig::to_repr(Self) -> @debug.Repr
+pub fn ViewConfig::validate(Self) -> Unit raise @moonsd.Refused
+
+// Type aliases
+pub using @moonsd {type View}
+
+pub using @moonsd {type ViewDiff}
+
+// Traits

@@ -2,8 +2,10 @@
 package "moonbitstack/moonredis/socket"
 
 import {
+  "moonbitstack/moondate",
   "moonbitstack/moonnet/tcp",
   "moonbitstack/moonpool",
+  "moonbitstack/moonpool/async",
   "moonbitstack/moonredis",
   "moonbitstack/moonredis/resp",
 }
@@ -24,15 +26,38 @@ pub async fn Connection::execute_all(Self, Array[Array[Bytes]]) -> Array[@resp.R
 pub fn Connection::take_pushes(Self) -> Array[@resp.RespValue]
 pub impl @moonredis.RedisConn for Connection
 
+pub struct MuxConn {
+  conn : Connection
+  queue : Array[PendingCmd]
+  mut flushing : Bool
+  mut closed : Bool
+}
+pub fn MuxConn::close(Self) -> Unit
+pub async fn MuxConn::connect(@moonredis.ClientOptions) -> Self raise @moonredis.RedisError
+pub async fn MuxConn::execute(Self, Array[Bytes]) -> @resp.RespValue raise @moonredis.RedisError
+pub async fn MuxConn::execute_all(Self, Array[Array[Bytes]]) -> Array[@resp.RespValue] raise @moonredis.RedisError
+pub fn MuxConn::new(Connection) -> Self
+pub fn MuxConn::take_pushes(Self) -> Array[@resp.RespValue]
+pub impl @moonredis.RedisConn for MuxConn
+
+type PendingCmd
+
 pub struct Pool {
   options : @moonredis.ClientOptions
-  idle : Array[Connection]
+  inner : @async.AsyncPool[Connection]
 }
+pub async fn Pool::acquire(Self) -> Connection raise @moonredis.RedisError
+pub fn Pool::books(Self) -> @moonpool.Books
+pub async fn Pool::close(Self) -> Unit
+pub async fn Pool::discard(Self, Connection) -> Unit
+pub async fn Pool::evict(Self) -> Int32
 pub async fn Pool::get(Self) -> Connection raise @moonredis.RedisError
 pub fn Pool::idle_count(Self) -> Int32
 pub fn Pool::limits(Self) -> @moonpool.Limits
-pub fn Pool::new(@moonredis.ClientOptions) -> Self
-pub fn Pool::put(Self, Connection) -> Unit
+pub fn Pool::new(@moonredis.ClientOptions, now? : () -> Int64, wait_timeout? : @moondate.Span, max_waiters? : Int32) -> Self
+pub async fn Pool::put(Self, Connection) -> Unit
+pub async fn Pool::release(Self, Connection) -> Unit
+pub async fn[R] Pool::with_conn(Self, async (Connection) -> R raise @moonredis.RedisError) -> R raise @moonredis.RedisError
 
 pub struct Subscription {
   conn : Connection

@@ -80,3 +80,84 @@ pub async fn Client::bitop(
   }
   expect_int64(self.command(args))
 }
+
+///|
+/// A subcommand for `BITFIELD` / `BITFIELD_RO`.
+#derive(Eq, Debug)
+pub(all) enum BitfieldOp {
+  Get(encoding~ : String, offset~ : String)
+  Set(encoding~ : String, offset~ : String, value~ : Int64)
+  Incrby(encoding~ : String, offset~ : String, increment~ : Int64)
+  Overflow(mode~ : String)
+}
+
+///|
+fn push_bitfield_ops(args : Array[Bytes], ops : Array[BitfieldOp]) -> Unit {
+  for op in ops {
+    match op {
+      Get(encoding~, offset~) => {
+        args.push(b"GET")
+        args.push(arg_string(encoding))
+        args.push(arg_string(offset))
+      }
+      Set(encoding~, offset~, value~) => {
+        args.push(b"SET")
+        args.push(arg_string(encoding))
+        args.push(arg_string(offset))
+        args.push(arg_int64(value))
+      }
+      Incrby(encoding~, offset~, increment~) => {
+        args.push(b"INCRBY")
+        args.push(arg_string(encoding))
+        args.push(arg_string(offset))
+        args.push(arg_int64(increment))
+      }
+      Overflow(mode~) => {
+        args.push(b"OVERFLOW")
+        args.push(arg_string(mode))
+      }
+    }
+  }
+}
+
+///|
+fn decode_bitfield_reply(
+  reply : @resp.RespValue,
+) -> Array[Int64?] raise RedisError {
+  let items = expect_array(reply)
+  items.map(item => {
+    match item {
+      @resp.Null => None
+      @resp.Integer(n) => Some(n)
+      other =>
+        raise Protocol(
+          "expected bitfield integer, got " + @resp.resp_kind(other),
+        )
+    }
+  })
+}
+
+///|
+/// `BITFIELD key [GET|SET|INCRBY|OVERFLOW ...]`: read/modify arbitrary-width integer bit
+/// fields stored inside a string key. `OVERFLOW` produces no slot in the reply array.
+pub async fn Client::bitfield(
+  self : Client,
+  key : String,
+  ops : Array[BitfieldOp],
+) -> Array[Int64?] raise RedisError {
+  let args : Array[Bytes] = [b"BITFIELD", arg_string(key)]
+  push_bitfield_ops(args, ops)
+  decode_bitfield_reply(self.command(args))
+}
+
+///|
+/// `BITFIELD_RO key GET encoding offset ...`: read-only variant safe for replicas.
+pub async fn Client::bitfield_ro(
+  self : Client,
+  key : String,
+  ops : Array[BitfieldOp],
+) -> Array[Int64?] raise RedisError {
+  let args : Array[Bytes] = [b"BITFIELD_RO", arg_string(key)]
+  push_bitfield_ops(args, ops)
+  decode_bitfield_reply(self.command(args))
+}

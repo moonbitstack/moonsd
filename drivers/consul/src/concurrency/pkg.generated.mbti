@@ -4,6 +4,7 @@ package "moonbitstack/moonconsul/concurrency"
 import {
   "moonbitlang/core/json",
   "moonbitstack/moonconsul",
+  "moonbitstack/moonknob",
 }
 
 // Values
@@ -17,11 +18,20 @@ pub let lock_flag : UInt64
 
 pub let semaphore_flag : UInt64
 
-pub async fn watch(@moonconsul.Client, @moonconsul.WatchKind, async (UInt64, @json.Json) -> Unit, options? : @moonconsul.QueryOptions, retry? : Int32, limit? : Int32) -> Unit
+pub async fn watch(@moonconsul.Client, @moonconsul.WatchKind, async (UInt64, @json.Json) -> Unit, options? : @moonconsul.QueryOptions, retry? : Int32, limit? : Int32, min_poll? : Int32) -> Unit
 
 // Errors
 
 // Types and methods
+pub struct LeafCertWatcher {
+  client : @moonconsul.Client
+  service : String
+  retry : Int32
+  limit : Int32
+}
+pub fn LeafCertWatcher::new(@moonconsul.Client, String, retry? : Int32, limit? : Int32) -> Self
+pub async fn LeafCertWatcher::watch(Self, async (@moonconsul.LeafCert) -> Unit, options? : @moonconsul.QueryOptions) -> Unit
+
 pub struct Lock {
   client : @moonconsul.Client
   key : String
@@ -44,6 +54,8 @@ pub(all) struct LockOptions {
   monitor_retries : Int32
   monitor_retry : Int32
 }
+#callsite(autofill(loc))
+pub fn LockOptions::resolve(options? : Self, value? : Bytes, session? : String?, entry? : @moonconsul.SessionEntry, wait? : Int64, retry? : Int32, monitor_retries? : Int32, monitor_retry? : Int32, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 
 pub struct Semaphore {
   client : @moonconsul.Client
@@ -67,6 +79,8 @@ pub(all) struct SemaphoreOptions {
   monitor_retries : Int32
   monitor_retry : Int32
 }
+#callsite(autofill(loc))
+pub fn SemaphoreOptions::resolve(options? : Self, value? : Bytes, session? : String?, entry? : @moonconsul.SessionEntry, wait? : Int64, monitor_retries? : Int32, monitor_retry? : Int32, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 
 // Type aliases
 

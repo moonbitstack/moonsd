@@ -1,0 +1,10 @@
+import {
+  "moonbitstack/moonsd",
+  "moonbitlang/core/json",
+  "moonbitlang/core/string",
+}
+
+import {
+  "moonbitstack/moonsd",
+  "moonbitstack/moonsd/policy",
+} for "test"

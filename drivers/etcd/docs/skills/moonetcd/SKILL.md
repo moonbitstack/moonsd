@@ -90,8 +90,10 @@ async fn leased(client : @client.Client) -> Unit {
 }
 ```
 
-A key on a lease goes when the lease does. `@concurrency.Session` wraps that for a lock:
-`Mutex::lock` and `unlock` over the `v3lock` service, `Election` over `v3election`.
+A key on a lease goes when the lease does. `@conc.Session` wraps that for concurrency
+primitives: fenced `Mutex` (`lock`, `try_lock`, `my_revision`, `with_lock`), herd-free
+`RwLock` (`rlock`, `try_rlock`, `wlock`, `try_wlock`), `Election` (with `observe`), and
+optimistic `apply_stm` transactions.
 
 ## TLS
 

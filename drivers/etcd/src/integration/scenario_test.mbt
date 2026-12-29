@@ -175,10 +175,10 @@ async test "history compacted away is refused for a read and ends a watch" {
 async test "a lock is held by one session at a time" {
   guard open_scenario() is Some(c) else { return }
   defer c.close()
-  let one = @concurrency.Session::new(c, 10)
-  let two = @concurrency.Session::new(c, 10)
-  let first = @concurrency.Mutex::new(c, one, b"/moonetcd-it/lock/held")
-  let second = @concurrency.Mutex::new(c, two, b"/moonetcd-it/lock/held")
+  let one = @conc.Session::new(c, 10)
+  let two = @conc.Session::new(c, 10)
+  let first = @conc.Mutex::new(c, one, b"/moonetcd-it/lock/held")
+  let second = @conc.Mutex::new(c, two, b"/moonetcd-it/lock/held")
   first.lock()
   let got_it = Ref(false)
   @async.with_task_group(g => {
@@ -200,10 +200,10 @@ async test "a lock is held by one session at a time" {
 async test "a lock goes when the session holding it does" {
   guard open_scenario() is Some(c) else { return }
   defer c.close()
-  let holder = @concurrency.Session::new(c, 10)
-  let waiter = @concurrency.Session::new(c, 10)
-  let held = @concurrency.Mutex::new(c, holder, b"/moonetcd-it/lock/expired")
-  let waiting = @concurrency.Mutex::new(c, waiter, b"/moonetcd-it/lock/expired")
+  let holder = @conc.Session::new(c, 10)
+  let waiter = @conc.Session::new(c, 10)
+  let held = @conc.Mutex::new(c, holder, b"/moonetcd-it/lock/expired")
+  let waiting = @conc.Mutex::new(c, waiter, b"/moonetcd-it/lock/expired")
   held.lock()
   let got_it = Ref(false)
   @async.with_task_group(g => {
@@ -224,11 +224,11 @@ async test "a lock goes when the session holding it does" {
 async test "leadership passes to the next campaign when the leader resigns" {
   guard open_scenario() is Some(c) else { return }
   defer c.close()
-  let first = @concurrency.Session::new(c, 10)
-  let second = @concurrency.Session::new(c, 10)
+  let first = @conc.Session::new(c, 10)
+  let second = @conc.Session::new(c, 10)
   let name = b"/moonetcd-it/election/handover"
-  let a = @concurrency.Election::new(c, first, name)
-  let b = @concurrency.Election::new(c, second, name)
+  let a = @conc.Election::new(c, first, name)
+  let b = @conc.Election::new(c, second, name)
   a.campaign(b"a")
   assert_eq(a.current_leader().value, b"a")
   a.proclaim(b"a2")

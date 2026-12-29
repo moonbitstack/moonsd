@@ -4,8 +4,10 @@
 import {
   "moonbitstack/moonredis",
   "moonbitstack/moonredis/resp",
+  "moonbitstack/moondate",
   "moonbitstack/moonnet/tcp",
   "moonbitstack/moonpool",
+  "moonbitstack/moonpool/async" @mpasync,
   "moonbitlang/async",
   "moonbitlang/core/buffer",
   "moonbitlang/core/encoding/utf8",

@@ -1,0 +1,11 @@
+predicate valid_slot(s : Int) {
+  s >= 0 && s < 16384
+}
+
+predicate valid_delay(d : Int, max_d : Int) {
+  d >= 0 && d <= max_d
+}
+
+predicate valid_budget(b : Int) {
+  b >= 0 && b <= 67108864
+}

@@ -1,47 +1,33 @@
-// JSON helpers shared by the API groups. The core `Json` enum is used
-// directly (Object/Array/String/Number/True/False/Null) and each type has a
-// plain `*_of(Json)` / `*_to_json` pair in its own file. Plain functions, not
-// trait impls, keep the package warning-clean under `--deny-warn`; the codecs
-// are still "core `Json`", which is what the organisation's convention asks
-// for.
+// Package-private JSON and URL encoding helpers built on `@moonjson` and
+// `@moonurl` so internal glue never leaks into the public `.mbti`.
 
 ///|
-/// The JSON `null`, built through `Unit`'s `ToJson` (the `Null` variant is
-/// read-only and cannot be constructed directly).
-pub fn json_null() -> Json {
+/// The JSON `null`, built through `Unit`'s `ToJson`.
+fn json_null() -> Json {
   @json.to_json(())
 }
 
 ///|
 /// The object map behind a `Json`, or an empty map when it is not an object.
-pub fn json_map(j : Json) -> Map[String, Json] {
-  match j {
-    Object(m) => m
-    _ => Map([])
-  }
+fn json_map(j : Json) -> Map[String, Json] {
+  @moonjson.as_object(j).unwrap_or(Map([]))
 }
 
 ///|
 /// The array behind a `Json`, or an empty array when it is not an array.
-pub fn json_array(j : Json) -> Array[Json] {
-  match j {
-    Array(a) => a
-    _ => []
-  }
+fn json_array(j : Json) -> Array[Json] {
+  @moonjson.as_array(j).unwrap_or([])
 }
 
 ///|
 /// A `Json` as a bool: `true` only for `True`.
-pub fn json_bool(j : Json) -> Bool {
-  match j {
-    True => true
-    _ => false
-  }
+fn json_bool(j : Json) -> Bool {
+  @moonjson.as_bool(j).unwrap_or(false)
 }
 
 ///|
 /// The `key` value as a string, or `""` when absent or not a string.
-pub fn jstr(m : Map[String, Json], key : String) -> String {
+fn jstr(m : Map[String, Json], key : String) -> String {
   match m.get(key) {
     Some(String(s)) => s
     _ => ""
@@ -50,7 +36,7 @@ pub fn jstr(m : Map[String, Json], key : String) -> String {
 
 ///|
 /// The `key` value as a string, or `None`.
-pub fn jstr_opt(m : Map[String, Json], key : String) -> String? {
+fn jstr_opt(m : Map[String, Json], key : String) -> String? {
   match m.get(key) {
     Some(String(s)) => Some(s)
     _ => None
@@ -59,7 +45,7 @@ pub fn jstr_opt(m : Map[String, Json], key : String) -> String? {
 
 ///|
 /// The `key` value as an `Int32`, or `0` when absent or not a number.
-pub fn ji32(m : Map[String, Json], key : String) -> Int32 {
+fn ji32(m : Map[String, Json], key : String) -> Int32 {
   match m.get(key) {
     Some(Number(n, ..)) => n.to_int()
     _ => 0
@@ -68,7 +54,7 @@ pub fn ji32(m : Map[String, Json], key : String) -> Int32 {
 
 ///|
 /// The `key` value as an `Int32`, or `None`.
-pub fn ji32_opt(m : Map[String, Json], key : String) -> Int32? {
+fn ji32_opt(m : Map[String, Json], key : String) -> Int32? {
   match m.get(key) {
     Some(Number(n, ..)) => Some(n.to_int())
     _ => None
@@ -76,17 +62,8 @@ pub fn ji32_opt(m : Map[String, Json], key : String) -> Int32? {
 }
 
 ///|
-/// The `key` value as an `Int64`, or `0L` when absent or not a number.
-pub fn ji64(m : Map[String, Json], key : String) -> Int64 {
-  match m.get(key) {
-    Some(Number(n, ..)) => n.to_int64()
-    _ => 0L
-  }
-}
-
-///|
 /// The `key` value as an `Int64`, or `None`.
-pub fn ji64_opt(m : Map[String, Json], key : String) -> Int64? {
+fn ji64_opt(m : Map[String, Json], key : String) -> Int64? {
   match m.get(key) {
     Some(Number(n, ..)) => Some(n.to_int64())
     _ => None
@@ -94,15 +71,14 @@ pub fn ji64_opt(m : Map[String, Json], key : String) -> Int64? {
 }
 
 ///|
-/// The `key` value as a `UInt64`, or `0`. A `Double` cannot hold a large one, so
-/// it comes from the number's text.
-pub fn ju64(m : Map[String, Json], key : String) -> UInt64 {
+/// The `key` value as a `UInt64`, or `0`.
+fn ju64(m : Map[String, Json], key : String) -> UInt64 {
   ju64_opt(m, key).unwrap_or(0UL)
 }
 
 ///|
 /// The `key` value as a `UInt64`, or `None`.
-pub fn ju64_opt(m : Map[String, Json], key : String) -> UInt64? {
+fn ju64_opt(m : Map[String, Json], key : String) -> UInt64? {
   match m.get(key) {
     Some(Number(_, repr=Some(text))) => Some(parse_u64(text))
     Some(Number(n, ..)) => Some(n.to_uint64())
@@ -112,7 +88,7 @@ pub fn ju64_opt(m : Map[String, Json], key : String) -> UInt64? {
 
 ///|
 /// The `key` value as a `Double`, or `None`.
-pub fn jdouble_opt(m : Map[String, Json], key : String) -> Double? {
+fn jdouble_opt(m : Map[String, Json], key : String) -> Double? {
   match m.get(key) {
     Some(Number(n, ..)) => Some(n)
     _ => None
@@ -121,7 +97,7 @@ pub fn jdouble_opt(m : Map[String, Json], key : String) -> Double? {
 
 ///|
 /// The `key` value as a nested object, or `None`.
-pub fn jobj_opt(m : Map[String, Json], key : String) -> Map[String, Json]? {
+fn jobj_opt(m : Map[String, Json], key : String) -> Map[String, Json]? {
   match m.get(key) {
     Some(Object(o)) => Some(o)
     _ => None
@@ -130,13 +106,13 @@ pub fn jobj_opt(m : Map[String, Json], key : String) -> Map[String, Json]? {
 
 ///|
 /// The `key` value as a bool, `false` when absent or not a bool.
-pub fn jbool(m : Map[String, Json], key : String) -> Bool {
+fn jbool(m : Map[String, Json], key : String) -> Bool {
   jbool_opt(m, key).unwrap_or(false)
 }
 
 ///|
 /// The `key` value as a bool, or `None`.
-pub fn jbool_opt(m : Map[String, Json], key : String) -> Bool? {
+fn jbool_opt(m : Map[String, Json], key : String) -> Bool? {
   match m.get(key) {
     Some(True) => Some(true)
     Some(False) => Some(false)
@@ -146,7 +122,7 @@ pub fn jbool_opt(m : Map[String, Json], key : String) -> Bool? {
 
 ///|
 /// The `key` value as an array, or `[]` when absent or not an array.
-pub fn jarray(m : Map[String, Json], key : String) -> Array[Json] {
+fn jarray(m : Map[String, Json], key : String) -> Array[Json] {
   match m.get(key) {
     Some(Array(a)) => a
     _ => []
@@ -155,7 +131,7 @@ pub fn jarray(m : Map[String, Json], key : String) -> Array[Json] {
 
 ///|
 /// The `key` value as a string array, or `None`.
-pub fn jstr_array_opt(m : Map[String, Json], key : String) -> Array[String]? {
+fn jstr_array_opt(m : Map[String, Json], key : String) -> Array[String]? {
   match m.get(key) {
     Some(Array(a)) => {
       let out : Array[String] = []
@@ -172,7 +148,7 @@ pub fn jstr_array_opt(m : Map[String, Json], key : String) -> Array[String]? {
 
 ///|
 /// The `key` value as a `String` map, or `None`.
-pub fn jmap_opt(m : Map[String, Json], key : String) -> Map[String, String]? {
+fn jmap_opt(m : Map[String, Json], key : String) -> Map[String, String]? {
   match m.get(key) {
     Some(Object(o)) => {
       let out : Map[String, String] = Map([])
@@ -188,9 +164,8 @@ pub fn jmap_opt(m : Map[String, Json], key : String) -> Map[String, String]? {
 }
 
 ///|
-/// The `key` value as bytes, base64-decoded (Consul's encoding for binary
-/// fields), or `None`.
-pub fn jbytes_b64_opt(m : Map[String, Json], key : String) -> Bytes? {
+/// The `key` value as bytes, base64-decoded, or `None`.
+fn jbytes_b64_opt(m : Map[String, Json], key : String) -> Bytes? {
   match m.get(key) {
     Some(String(s)) =>
       if s == "" {
@@ -204,13 +179,13 @@ pub fn jbytes_b64_opt(m : Map[String, Json], key : String) -> Bytes? {
 
 ///|
 /// An empty JSON object to fill with `put_*`.
-pub fn jobj() -> Map[String, Json] {
+fn jobj() -> Map[String, Json] {
   Map([])
 }
 
 ///|
 /// A `String` map as a JSON object.
-pub fn map_to_json(m : Map[String, String]) -> Json {
+fn map_to_json(m : Map[String, String]) -> Json {
   let out : Map[String, Json] = Map([])
   for k, v in m {
     out[k] = @json.to_json(v)
@@ -220,7 +195,7 @@ pub fn map_to_json(m : Map[String, String]) -> Json {
 
 ///|
 /// Set `m[key]` when `v` is `Some`, leaving it out when `None`.
-pub fn put_str(m : Map[String, Json], key : String, v : String?) -> Unit {
+fn put_str(m : Map[String, Json], key : String, v : String?) -> Unit {
   match v {
     Some(s) => m[key] = @json.to_json(s)
     None => ()
@@ -229,7 +204,7 @@ pub fn put_str(m : Map[String, Json], key : String, v : String?) -> Unit {
 
 ///|
 /// Set an `Int32` field when `Some`.
-pub fn put_i32(m : Map[String, Json], key : String, v : Int32?) -> Unit {
+fn put_i32(m : Map[String, Json], key : String, v : Int32?) -> Unit {
   match v {
     Some(n) => m[key] = @json.to_json(n)
     None => ()
@@ -238,7 +213,7 @@ pub fn put_i32(m : Map[String, Json], key : String, v : Int32?) -> Unit {
 
 ///|
 /// Set an `Int64` field when `Some`.
-pub fn put_i64(m : Map[String, Json], key : String, v : Int64?) -> Unit {
+fn put_i64(m : Map[String, Json], key : String, v : Int64?) -> Unit {
   match v {
     Some(n) => m[key] = Json::number(n.to_double(), repr=n.to_string())
     None => ()
@@ -247,7 +222,7 @@ pub fn put_i64(m : Map[String, Json], key : String, v : Int64?) -> Unit {
 
 ///|
 /// Set a `UInt64` field when `Some`, with its text so that a large one survives.
-pub fn put_u64(m : Map[String, Json], key : String, v : UInt64?) -> Unit {
+fn put_u64(m : Map[String, Json], key : String, v : UInt64?) -> Unit {
   match v {
     Some(n) => m[key] = Json::number(n.to_double(), repr=n.to_string())
     None => ()
@@ -256,7 +231,7 @@ pub fn put_u64(m : Map[String, Json], key : String, v : UInt64?) -> Unit {
 
 ///|
 /// Set a bool field when `Some`.
-pub fn put_bool(m : Map[String, Json], key : String, v : Bool?) -> Unit {
+fn put_bool(m : Map[String, Json], key : String, v : Bool?) -> Unit {
   match v {
     Some(b) => m[key] = @json.to_json(b)
     None => ()
@@ -265,7 +240,7 @@ pub fn put_bool(m : Map[String, Json], key : String, v : Bool?) -> Unit {
 
 ///|
 /// Set a nested JSON value when `Some`.
-pub fn put_json(m : Map[String, Json], key : String, v : Json?) -> Unit {
+fn put_json(m : Map[String, Json], key : String, v : Json?) -> Unit {
   match v {
     Some(j) => m[key] = j
     None => ()
@@ -274,7 +249,7 @@ pub fn put_json(m : Map[String, Json], key : String, v : Json?) -> Unit {
 
 ///|
 /// Set a string-array field when `Some`.
-pub fn put_str_array(
+fn put_str_array(
   m : Map[String, Json],
   key : String,
   v : Array[String]?,
@@ -292,8 +267,8 @@ pub fn put_str_array(
 }
 
 ///|
-/// Parse a decimal `Int64` from a string, returning `0L` on anything non-numeric.
-pub fn parse_u64(s : StringView) -> UInt64 {
+/// Parse a decimal `UInt64` from a string, returning `0UL` on non-numeric input.
+fn parse_u64(s : StringView) -> UInt64 {
   let mut n = 0UL
   for ch in s {
     let code = ch.to_int()
@@ -307,7 +282,7 @@ pub fn parse_u64(s : StringView) -> UInt64 {
 
 ///|
 /// The leading decimal integer of `s`, or `0`.
-pub fn parse_i64(s : StringView) -> Int64 {
+fn parse_i64(s : StringView) -> Int64 {
   let text = s.to_owned()
   let mut n : Int64 = 0L
   let mut neg = false
@@ -333,9 +308,17 @@ pub fn parse_i64(s : StringView) -> Int64 {
 }
 
 ///|
-/// Percent-encode a path segment or a query component, keeping only the RFC
-/// 3986 unreserved set. The input is encoded as UTF-8 first, so a name outside
-/// ASCII arrives at the agent as the bytes the agent expects.
-pub fn url_encode(s : String) -> String {
+/// Percent-encode a path segment or query component via `@moonurl`.
+fn url_encode(s : String) -> String {
   @moonurl.escape_text(s[:], kind=@moonurl.Kind::Bare)
+}
+
+///|
+/// Percent-encode a slash-separated key path while keeping `/` separators.
+fn url_encode_path(s : String) -> String {
+  let parts : Array[String] = []
+  for part in s.split("/") {
+    parts.push(url_encode(part.to_owned()))
+  }
+  parts.join("/")
 }

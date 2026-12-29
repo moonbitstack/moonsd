@@ -10,8 +10,8 @@ async fn main {
     endpoints: ["127.0.0.1:2379"],
   }
   let client = @client.Client::connect(config)
-  let session = @concurrency.Session::new(client, 30L)
-  let mutex = @concurrency.Mutex::new(client, session, b"/demo/lock")
+  let session = @conc.Session::new(client, 30L)
+  let mutex = @conc.Mutex::new(client, session, b"/demo/lock")
   mutex.lock()
   println("lock acquired on lease \{session.lease_id()}")
   mutex.unlock()

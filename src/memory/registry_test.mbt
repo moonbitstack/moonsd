@@ -149,3 +149,48 @@ async test "closing a watcher ends it and stops feeding it" {
   }
   assert_true(ended)
 }
+
+///|
+async test "set_health updates endpoint metadata and notifies watchers" {
+  let registry = @memory.Registry::new()
+  let ep = @moonsd.Endpoint::new("10.0.0.1", 8080, id="a")
+  registry.register("api", ep, 5000) |> ignore
+  let w = registry.watch("api")
+  defer w.close()
+  assert_eq(
+    @policy.health_of(w.next().endpoints[0]),
+    @policy.HealthState::Passing,
+  )
+  assert_true(registry.set_health("api", "a", @policy.HealthState::Warning))
+  assert_true(
+    !registry.set_health("api", "missing", @policy.HealthState::Critical),
+  )
+  let updated = w.next()
+  assert_eq(
+    @policy.health_of(updated.endpoints[0]),
+    @policy.HealthState::Warning,
+  )
+}
+
+///|
+async test "to_json/from_json and chaos hooks force_expire/inject_reset work" {
+  let registry = @memory.Registry::new()
+  let ep = @moonsd.Endpoint::new("10.0.0.1", 8080, id="a")
+  registry.register("api", ep, 5000) |> ignore
+  let back = @memory.Registry::from_json(registry.to_json())
+  assert_eq(back.resolve("api"), [ep])
+  assert_eq(back.revision(), registry.revision())
+  let w = registry.watch("api")
+  assert_eq(w.next().endpoints, [ep])
+  assert_eq(registry.inject_reset("api"), 1)
+  let reset_err = try {
+    w.next() |> ignore
+    false
+  } catch {
+    _ => true
+  }
+  assert_true(reset_err)
+  assert_true(registry.force_expire("api", "a"))
+  assert_true(!registry.force_expire("api", "a"))
+  assert_eq(registry.resolve("api"), [])
+}

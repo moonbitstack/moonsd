@@ -324,7 +324,12 @@ pub async fn KV::txn(
   let (json, meta) = self.client.do_put_q(
     "/v1/txn",
     body,
-    { datacenter: options.datacenter, ns: options.ns, token: options.token, },
+    {
+      datacenter: options.datacenter,
+      ns: options.ns,
+      partition: options.partition,
+      token: options.token,
+    },
     [],
   )
   let m = json_map(json)

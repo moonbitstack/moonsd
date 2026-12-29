@@ -15,8 +15,7 @@ pub(all) struct Status {
 pub extend Status with Eq::{not_equal, equal}
 
 ///|
-/// The message that comes with a `Compacted` or `FutureRev` error: the revision
-/// the server rejected.
+/// Format the gRPC status line.
 pub fn Status::to_string(self : Status) -> String {
   "rpc error: code = " + self.code.to_string() + " desc = " + self.message
 }
@@ -38,6 +37,23 @@ pub impl Show for EtcdError with fn output(self, logger) {
 
 ///|
 pub extend EtcdError with Show::{to_string, output}
+
+///|
+/// Classify etcd errors for `@moonward` retry, breaker, and backpressure policies.
+pub impl @moonward.ErrorClassified for EtcdError with fn error_class(self) {
+  match self {
+    Compacted(_) | FutureRev(_) => @moonward.Refused
+    Refused(status) => @moonward.ErrorClass::of_grpc_code(status.code)
+  }
+}
+
+///|
+pub fn EtcdError::error_class(self : EtcdError) -> @moonward.ErrorClass {
+  match self {
+    Compacted(_) | FutureRev(_) => @moonward.Refused
+    Refused(status) => @moonward.ErrorClass::of_grpc_code(status.code)
+  }
+}
 
 ///|
 /// The error a failed call ended with, from the status its transport reported. Both

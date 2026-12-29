@@ -135,7 +135,11 @@ pub async fn Health::node(
   node : String,
   options~ : QueryOptions = default_query_options,
 ) -> (Array[HealthCheck], QueryMeta) raise Refused {
-  let (json, meta) = self.client.do_get("/v1/health/node/" + node, options, []) catch {
+  let (json, meta) = self.client.do_get(
+    "/v1/health/node/" + url_encode(node),
+    options,
+    [],
+  ) catch {
     Refused::NotFound => return ([], empty_query_meta())
     e => raise e
   }
@@ -150,7 +154,7 @@ pub async fn Health::checks(
   options~ : QueryOptions = default_query_options,
 ) -> (Array[HealthCheck], QueryMeta) raise Refused {
   let (json, meta) = self.client.do_get(
-    "/v1/health/checks/" + service,
+    "/v1/health/checks/" + url_encode(service),
     options,
     [],
   ) catch {
@@ -167,7 +171,11 @@ pub async fn Health::checks_in_state(
   state : String,
   options~ : QueryOptions = default_query_options,
 ) -> (Array[HealthCheck], QueryMeta) raise Refused {
-  let (json, meta) = self.client.do_get("/v1/health/state/" + state, options, []) catch {
+  let (json, meta) = self.client.do_get(
+    "/v1/health/state/" + url_encode(state),
+    options,
+    [],
+  ) catch {
     Refused::NotFound => return ([], empty_query_meta())
     e => raise e
   }
@@ -175,20 +183,57 @@ pub async fn Health::checks_in_state(
 }
 
 ///|
-/// The healthy instances of `service`; `passing` filters to passing instances
-/// only. A blocking query (`QueryOptions.wait_index`) watches the set change.
-pub async fn Health::service(
-  self : Health,
-  service : String,
-  passing~ : Bool = false,
-  options~ : QueryOptions = default_query_options,
-) -> (Array[ServiceEntry], QueryMeta) raise Refused {
+/// Build extra query parameters for health service / connect queries.
+fn health_service_query(
+  passing : Bool,
+  tags : Array[String]?,
+  service_meta : Map[String, String]?,
+  merge_central_config : Bool,
+) -> Array[(String, String)] {
   let extra : Array[(String, String)] = []
   if passing {
     extra.push(("passing", "true"))
   }
+  match tags {
+    Some(ts) =>
+      for t in ts {
+        extra.push(("tag", t))
+      }
+    None => ()
+  }
+  match service_meta {
+    Some(mm) =>
+      for k, v in mm {
+        extra.push(("service-meta", k + ":" + v))
+      }
+    None => ()
+  }
+  if merge_central_config {
+    extra.push(("merge-central-config", "true"))
+  }
+  extra
+}
+
+///|
+/// The healthy instances of `service`; `passing` filters to passing instances
+/// only. Supports optional multi-tag intersection filtering (`tags`), service
+/// metadata filtering (`service_meta`) and central config merging
+/// (`merge_central_config`). A blocking query (`QueryOptions.wait_index`)
+/// watches the set change.
+pub async fn Health::service(
+  self : Health,
+  service : String,
+  passing~ : Bool = false,
+  tags? : Array[String],
+  service_meta? : Map[String, String],
+  merge_central_config~ : Bool = false,
+  options~ : QueryOptions = default_query_options,
+) -> (Array[ServiceEntry], QueryMeta) raise Refused {
+  let extra = health_service_query(
+    passing, tags, service_meta, merge_central_config,
+  )
   let (json, meta) = self.client.do_get(
-    "/v1/health/service/" + service,
+    "/v1/health/service/" + url_encode(service),
     options,
     extra,
   ) catch {
@@ -209,7 +254,11 @@ pub async fn Health::state(
   state : String,
   options~ : QueryOptions = default_query_options,
 ) -> (Array[HealthCheck], QueryMeta) raise Refused {
-  let (json, meta) = self.client.do_get("/v1/health/state/" + state, options, []) catch {
+  let (json, meta) = self.client.do_get(
+    "/v1/health/state/" + url_encode(state),
+    options,
+    [],
+  ) catch {
     Refused::NotFound => return ([], empty_query_meta())
     e => raise e
   }
@@ -222,14 +271,16 @@ pub async fn Health::connect_service(
   self : Health,
   service : String,
   passing~ : Bool = false,
+  tags? : Array[String],
+  service_meta? : Map[String, String],
+  merge_central_config~ : Bool = false,
   options~ : QueryOptions = default_query_options,
 ) -> (Array[ServiceEntry], QueryMeta) raise Refused {
-  let extra : Array[(String, String)] = []
-  if passing {
-    extra.push(("passing", "true"))
-  }
+  let extra = health_service_query(
+    passing, tags, service_meta, merge_central_config,
+  )
   let (json, meta) = self.client.do_get(
-    "/v1/health/connect/" + service,
+    "/v1/health/connect/" + url_encode(service),
     options,
     extra,
   ) catch {

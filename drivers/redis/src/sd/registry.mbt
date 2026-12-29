@@ -128,7 +128,7 @@ async fn Registry::look(
     seen[key] = ()
     if self.one(() => self.client.get(key)) is Some(value) {
       let text = @utf8.decode_lossy(value)
-      let parsed = @moonjson.loads(text, @moonjson.strict) catch {
+      let parsed = @moonjson.loads(text, flavor=@moonjson.strict) catch {
         _ => raise @moonsd.Malformed(text)
       }
       let endpoint : @moonsd.Endpoint = @json.from_json(parsed) catch {

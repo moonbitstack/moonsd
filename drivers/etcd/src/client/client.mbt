@@ -166,8 +166,35 @@ let repeatable : Array[String] = [
 ]
 
 ///|
+/// Refresh the client's endpoint list from the cluster's `MemberList`.
+/// Only client URLs whose scheme is stripped (`host:port`) replace `self.targets`.
+pub async fn Client::sync_endpoints(self : Client) -> Unit raise EtcdError {
+  let resp = self.cluster().member_list()
+  let next : Array[(String, Int32)] = []
+  for entry in resp.members {
+    for url in entry.client_urls {
+      let stripped = if url.has_prefix("https://") {
+        url[8:].to_owned()
+      } else if url.has_prefix("http://") {
+        url[7:].to_owned()
+      } else {
+        url
+      }
+      next.push(parse_endpoint(stripped))
+    }
+  }
+  if next.length() > 0 {
+    self.targets.clear()
+    for target in next {
+      self.targets.push(target)
+    }
+  }
+}
+
+///|
 /// One unary RPC: send `body` to `grpc_method`, decode the single reply with `decode`,
-/// and let a dead connection retry a repeatable call on the next member.
+/// retry repeatable calls on a dead connection, and transparently re-authenticate once
+/// on `UNAUTHENTICATED` when username/password credentials are configured.
 async fn[R] Client::rpc(
   self : Client,
   grpc_method : String,
@@ -175,14 +202,24 @@ async fn[R] Client::rpc(
   decode : (Bytes) -> R raise @proto.Refused,
   timeout? : Int32,
 ) -> R raise EtcdError {
-  let metadata = self.metadata()
-  let attempts = if repeatable.contains(grpc_method) {
-    self.endpoint_count()
+  let max_attempts = if repeatable.contains(grpc_method) {
+    let n = self.endpoint_count()
+    if n > 0 {
+      n
+    } else {
+      1
+    }
   } else {
     1
   }
+  let can_reauth = grpc_method != "/etcdserverpb.Auth/Authenticate" &&
+    self.config.username != "" &&
+    self.config.password != ""
+  let mut reauthed = false
   let mut last : EtcdError? = None
-  for i = 0; i < attempts; i = i + 1 {
+  let mut i = 0
+  while i < max_attempts {
+    let metadata = self.metadata()
     let outcome : Result[Bytes, EtcdError] = Ok(
       self.transport.unary(grpc_method, body, metadata~, timeout?),
     ) catch {
@@ -195,8 +232,17 @@ async fn[R] Client::rpc(
             raise refused(13, "failed to decode response from " + grpc_method)
         }
       Err(@moonetcd.EtcdError::Refused(status)) =>
-        if status.code == unavailable {
+        if status.code == 16 && can_reauth && !reauthed {
+          reauthed = true
+          let fresh = self.authenticate(
+            self.config.username,
+            self.config.password,
+          )
+          self.token = fresh
+          continue
+        } else if status.code == unavailable {
           last = Some(@moonetcd.EtcdError::Refused(status))
+          i = i + 1
         } else {
           raise @moonetcd.EtcdError::Refused(status)
         }

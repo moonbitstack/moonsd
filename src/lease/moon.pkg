@@ -1,0 +1,22 @@
+import {
+  "moonbitstack/moonsd",
+  "moonbitstack/moonsd/policy",
+  "moonbitstack/moonsd/view",
+  "moonbitlang/async",
+}
+
+import {
+  "moonbitstack/moonsd",
+  "moonbitstack/moonsd/lease",
+  "moonbitstack/moonsd/policy",
+  "moonbitstack/moonsd/memory",
+  "moonbitlang/async",
+} for "test"
+
+// Work around upstream moonc v1.0.0-rc3 + moonbitlang/async@0.22.11 wasm-gc scheduler global type mismatch.
+
+warnings = "-unused_package"
+
+options(
+  targets: { "drain_test.mbt": [ "native", "wasm", "js" ] },
+)

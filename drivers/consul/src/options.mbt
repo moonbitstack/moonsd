@@ -3,6 +3,7 @@
 /// follower that may be stale within a bounded window; `Consistent` is served
 /// from the leader and linearizable; `Stale` is served from any node, including
 /// one with no leader, for maximum availability.
+#derive(Eq, @debug.Debug)
 pub(all) enum ConsistencyMode {
   Default
   Consistent
@@ -15,11 +16,12 @@ pub(all) enum ConsistencyMode {
 /// `wait_time` nanoseconds elapse, then returns the new `QueryMeta.last_index`
 /// to feed the next blocking call. The agent's own endpoints block on a content
 /// hash instead, which is what `wait_hash` and `QueryMeta.last_hash` carry.
-/// `datacenter`, `namespace` and `token` override the client defaults for this
-/// call only.
+/// `datacenter`, `ns`, `partition` and `token` override the client defaults for
+/// this call only.
 pub(all) struct QueryOptions {
   datacenter : String?
   ns : String?
+  partition : String?
   token : String?
   wait_index : UInt64?
   wait_hash : String?
@@ -36,6 +38,7 @@ pub(all) struct QueryOptions {
 pub let default_query_options : QueryOptions = {
   datacenter: None,
   ns: None,
+  partition: None,
   token: None,
   wait_index: None,
   wait_hash: None,
@@ -47,11 +50,50 @@ pub let default_query_options : QueryOptions = {
 }
 
 ///|
-/// Options for a write: the datacenter and namespace to target and the ACL
-/// token to use, overriding the client defaults for this call only.
+/// Merge `default_query_options < options < flat` according to `wins`.
+#callsite(autofill(loc))
+pub fn QueryOptions::resolve(
+  options? : QueryOptions,
+  datacenter? : String?,
+  ns? : String?,
+  partition? : String?,
+  token? : String?,
+  wait_index? : UInt64?,
+  wait_hash? : String?,
+  wait_time? : Int64?,
+  consistency? : ConsistencyMode,
+  near? : String?,
+  filter? : String?,
+  node_meta? : Map[String, String]?,
+  wins~ : @moonknob.Wins = @moonknob.Wins::Extra,
+  clash~ : @moonknob.OnClash[QueryOptions] = @moonknob.OnClash::Ignore,
+  loc~ : SourceLoc,
+) -> QueryOptions {
+  let base = options.unwrap_or(default_query_options)
+  let m = @moonknob.Merge::new(wins)
+  let merged : QueryOptions = {
+    datacenter: m.pick("datacenter", base.datacenter, datacenter),
+    ns: m.pick("ns", base.ns, ns),
+    partition: m.pick("partition", base.partition, partition),
+    token: m.pick("token", base.token, token),
+    wait_index: m.pick("wait_index", base.wait_index, wait_index),
+    wait_hash: m.pick("wait_hash", base.wait_hash, wait_hash),
+    wait_time: m.pick("wait_time", base.wait_time, wait_time),
+    consistency: m.pick("consistency", base.consistency, consistency),
+    near: m.pick("near", base.near, near),
+    filter: m.pick("filter", base.filter, filter),
+    node_meta: m.pick("node_meta", base.node_meta, node_meta),
+  }
+  m.settle(clash, base, merged, "QueryOptions::resolve", loc~)
+}
+
+///|
+/// Options for a write: the datacenter, namespace and partition to target and
+/// the ACL token to use, overriding the client defaults for this call only.
 pub(all) struct WriteOptions {
   datacenter : String?
   ns : String?
+  partition : String?
   token : String?
 }
 
@@ -60,7 +102,32 @@ pub(all) struct WriteOptions {
 pub let default_write_options : WriteOptions = {
   datacenter: None,
   ns: None,
+  partition: None,
   token: None,
+}
+
+///|
+/// Merge `default_write_options < options < flat` according to `wins`.
+#callsite(autofill(loc))
+pub fn WriteOptions::resolve(
+  options? : WriteOptions,
+  datacenter? : String?,
+  ns? : String?,
+  partition? : String?,
+  token? : String?,
+  wins~ : @moonknob.Wins = @moonknob.Wins::Extra,
+  clash~ : @moonknob.OnClash[WriteOptions] = @moonknob.OnClash::Ignore,
+  loc~ : SourceLoc,
+) -> WriteOptions {
+  let base = options.unwrap_or(default_write_options)
+  let m = @moonknob.Merge::new(wins)
+  let merged : WriteOptions = {
+    datacenter: m.pick("datacenter", base.datacenter, datacenter),
+    ns: m.pick("ns", base.ns, ns),
+    partition: m.pick("partition", base.partition, partition),
+    token: m.pick("token", base.token, token),
+  }
+  m.settle(clash, base, merged, "WriteOptions::resolve", loc~)
 }
 
 ///|

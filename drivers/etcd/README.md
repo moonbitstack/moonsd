@@ -16,10 +16,13 @@ mutexes, leader election).
 
 | Package | Contents |
 | --- | --- |
-| `moonbitstack/moonetcd` | Protobuf message types and codecs for the etcd v3 API, the JSON mapping the gateway speaks, key helpers and the error model. Pure data — builds on every target. |
-| `moonbitstack/moonetcd/client` | Both transports — gRPC, and the HTTP/JSON gateway — under one set of handles: `Client`, `KV`, `Watch`, `Lease`, `Cluster`, `Auth`, `Maintenance`, `Lock`, `Election`. Native only. |
-| `moonbitstack/moonetcd/concurrency` | `Session`, `Mutex`, `Election` built on the client. Native only. |
+| `moonbitstack/moonetcd` | Facade re-exporting `pb` and `gateway`, plus `ClientConfig::resolve`, `TlsConfig::resolve`, and `EtcdError` (`@moonward.ErrorClassified`). Pure data — builds on every target. |
+| `moonbitstack/moonetcd/pb` | Sans-I/O protobuf message types and codecs for the etcd v3 API (`mvccpb`, `etcdserverpb`, `authpb`, `v3lockpb`, `v3electionpb`). |
+| `moonbitstack/moonetcd/gateway` | Sans-I/O HTTP/JSON gRPC-Gateway routing, encoding, and decoding. |
+| `moonbitstack/moonetcd/client` | Both transports — gRPC, and the HTTP/JSON gateway — under one set of handles: `Client`, `KV`, `TxnBuilder`, `Watch`, `Lease`, `Cluster`, `Auth`, `Maintenance`, `Lock`, `Election`. Native only. |
+| `moonbitstack/moonetcd/conc` | `Session`, fenced `Mutex`, herd-free `RwLock`, `Election` (with `observe`), and `Stm` transactions. Native only. |
 | `moonbitstack/moonetcd/sd` | The `moonsd` contract on etcd: `Registry`. Native only. |
+| `moonbitstack/moonetcd/laws` | 8 Z3-verified formal invariants proved via `moon prove src/laws`. |
 | `moonbitstack/moonetcd/examples/...` | Runnable examples (see below). |
 
 The root package carries no transport, so a program on any target can decode etcd
@@ -233,28 +236,30 @@ held in memory.
 
 ## Concurrency helpers
 
-`moonbitstack/moonetcd/concurrency` wraps the lease-backed patterns from clientv3.
+`moonbitstack/moonetcd/conc` wraps the lease-backed patterns from clientv3.
 
 ```moonbit
 import {
   "moonbitstack/moonetcd/client",
-  "moonbitstack/moonetcd/concurrency",
+  "moonbitstack/moonetcd/conc",
 }
 
-let session = @concurrency.Session::new(client, 30L)   // grants a lease
-let mutex = @concurrency.Mutex::new(client, session, b"/my-lock")
+let session = @conc.Session::new(client, 30L)   // grants a lease
+let mutex = @conc.Mutex::new(client, session, b"/my-lock")
 mutex.lock()
-// critical section
+// critical section (fencing token: mutex.my_revision())
 mutex.unlock()
-session.close()                                         // revokes the lease
+session.close()                                 // revokes the lease
 ```
 
-- `Session` grants a lease and revokes it on `close`; both are plain unary calls. For a
-  long-lived session, open `session.keep_alive(task_group)` and drive the returned
-  `KeepAlive` so the lease does not expire.
-- `Mutex` is a distributed lock over `v3lock`, held on the session's lease, so it is
-  released automatically if the holder dies.
-- `Election` campaigns, proclaims, and resigns over `v3election`.
+- `Session` grants a lease and revokes it on `close`; `keep_alive_bg(g)` renews in the
+  background and sets `is_expired()` on lease loss; `Session::with_session` revokes on exit.
+- `Mutex` supports blocking `lock` (`v3lock`), non-blocking `try_lock` (atomic
+  `CreateRevision == 0` `Txn`), fencing revision `my_revision()`, and `with_lock`.
+- `RwLock` provides fair, herd-free shared/exclusive locking ordered by `create_revision`.
+- `Election` campaigns, proclaims, observes (`observe`), and resigns over `v3election`.
+- `apply_stm` runs optimistic MVCC transactions with conflict-tracking retries across
+  `SerializableSnapshot`, `RepeatableReads`, and `ReadCommitted` isolation levels.
 
 ## Service discovery
 

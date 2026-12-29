@@ -249,3 +249,30 @@ pub async fn Client::getex(
   }
   expect_bytes(self.command(args))
 }
+
+///|
+/// `LCS key1 key2 [LEN] [IDX] [MINMATCHLEN n] [WITHMATCHLEN]`: longest common
+/// subsequence between two string keys. Returns the raw reply because Redis returns a
+/// bulk string by default, an integer with `LEN`, and a map/array with `IDX`.
+pub async fn Client::lcs(
+  self : Client,
+  key1 : String,
+  key2 : String,
+  len_only? : Bool,
+  idx? : Bool,
+  minmatchlen? : Int32,
+  withmatchlen? : Bool,
+) -> @resp.RespValue raise RedisError {
+  let args : Array[Bytes] = [b"LCS", arg_string(key1), arg_string(key2)]
+  if len_only.unwrap_or(false) {
+    args.push(b"LEN")
+  }
+  if idx.unwrap_or(false) {
+    args.push(b"IDX")
+  }
+  push_some(args, b"MINMATCHLEN", minmatchlen.map(arg_int))
+  if withmatchlen.unwrap_or(false) {
+    args.push(b"WITHMATCHLEN")
+  }
+  self.command(args)
+}

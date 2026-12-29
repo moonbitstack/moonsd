@@ -2,7 +2,10 @@
 package "moonbitstack/moonconsul"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/json",
+  "moonbitstack/moonknob",
+  "moonbitstack/moonward",
 }
 
 // Values
@@ -34,71 +37,15 @@ pub fn empty_query_meta() -> QueryMeta
 
 pub fn empty_write_meta() -> WriteMeta
 
-pub fn jarray(Map[String, @json.Json], String) -> Array[@json.Json]
+pub fn estimate_rtt_ms(CoordinateValue, CoordinateValue) -> Double
 
-pub fn jbool(Map[String, @json.Json], String) -> Bool
+pub fn monotonic_revision(UInt64, UInt64) -> UInt64
 
-pub fn jbool_opt(Map[String, @json.Json], String) -> Bool?
-
-pub fn jbytes_b64_opt(Map[String, @json.Json], String) -> Bytes?
-
-pub fn jdouble_opt(Map[String, @json.Json], String) -> Double?
-
-pub fn ji32(Map[String, @json.Json], String) -> Int32
-
-pub fn ji32_opt(Map[String, @json.Json], String) -> Int32?
-
-pub fn ji64(Map[String, @json.Json], String) -> Int64
-
-pub fn ji64_opt(Map[String, @json.Json], String) -> Int64?
-
-pub fn jmap_opt(Map[String, @json.Json], String) -> Map[String, String]?
-
-pub fn jobj() -> Map[String, @json.Json]
-
-pub fn jobj_opt(Map[String, @json.Json], String) -> Map[String, @json.Json]?
-
-pub fn json_array(@json.Json) -> Array[@json.Json]
-
-pub fn json_bool(@json.Json) -> Bool
-
-pub fn json_map(@json.Json) -> Map[String, @json.Json]
-
-pub fn json_null() -> @json.Json
-
-pub fn jstr(Map[String, @json.Json], String) -> String
-
-pub fn jstr_array_opt(Map[String, @json.Json], String) -> Array[String]?
-
-pub fn jstr_opt(Map[String, @json.Json], String) -> String?
-
-pub fn ju64(Map[String, @json.Json], String) -> UInt64
-
-pub fn ju64_opt(Map[String, @json.Json], String) -> UInt64?
-
-pub fn map_to_json(Map[String, String]) -> @json.Json
+pub fn next_wait_index(UInt64, UInt64) -> UInt64
 
 pub fn node_of(@json.Json) -> Node
 
-pub fn parse_i64(StringView) -> Int64
-
-pub fn parse_u64(StringView) -> UInt64
-
-pub fn put_bool(Map[String, @json.Json], String, Bool?) -> Unit
-
-pub fn put_i32(Map[String, @json.Json], String, Int32?) -> Unit
-
-pub fn put_i64(Map[String, @json.Json], String, Int64?) -> Unit
-
-pub fn put_json(Map[String, @json.Json], String, @json.Json?) -> Unit
-
-pub fn put_str(Map[String, @json.Json], String, String?) -> Unit
-
-pub fn put_str_array(Map[String, @json.Json], String, Array[String]?) -> Unit
-
-pub fn put_u64(Map[String, @json.Json], String, UInt64?) -> Unit
-
-pub fn url_encode(String) -> String
+pub fn sort_by_rtt(CoordinateValue, Array[CoordinateEntry]) -> Array[CoordinateEntry]
 
 // Errors
 pub(all) suberror Refused {
@@ -109,6 +56,7 @@ pub(all) suberror Refused {
   NotFound
   Param(String)
 }
+pub impl @moonward.ErrorClassified for Refused
 
 // Types and methods
 pub struct ACL {
@@ -354,6 +302,34 @@ pub(all) struct AgentWeights {
   warning : Int32?
 }
 
+pub(all) struct AutopilotConfiguration {
+  cleanup_dead_servers : Bool
+  last_contact_threshold : String
+  max_trailing_logs : UInt64
+  min_quorum : UInt32
+  server_stabilization_time : String
+  redundancy_zone_tag : String
+  disable_upgrade_migration : Bool
+  upgrade_version_tag : String
+  create_index : UInt64
+  modify_index : UInt64
+}
+
+pub(all) struct AutopilotServerHealth {
+  id : String
+  name : String
+  address : String
+  serf_status : String
+  version : String
+  leader : Bool
+  last_contact : String
+  last_term : UInt64
+  last_index : UInt64
+  healthy : Bool
+  voter : Bool
+  stable_since : String
+}
+
 pub(all) struct CAConfig {
   provider : String
   config : Map[String, @json.Json]?
@@ -395,7 +371,7 @@ pub async fn Catalog::deregister(Self, CatalogDeregistration, options? : WriteOp
 pub async fn Catalog::node(Self, String, options? : QueryOptions) -> (CatalogNode, QueryMeta) raise Refused
 pub async fn Catalog::nodes(Self, options? : QueryOptions) -> (Array[Node], QueryMeta) raise Refused
 pub async fn Catalog::register(Self, CatalogRegistration, options? : WriteOptions) -> WriteMeta raise Refused
-pub async fn Catalog::service(Self, String, options? : QueryOptions) -> (Array[CatalogService], QueryMeta) raise Refused
+pub async fn Catalog::service(Self, String, tags? : Array[String], service_meta? : Map[String, String], merge_central_config? : Bool, options? : QueryOptions) -> (Array[CatalogService], QueryMeta) raise Refused
 pub async fn Catalog::services(Self, options? : QueryOptions) -> (Map[String, Array[String]], QueryMeta) raise Refused
 
 pub(all) struct CatalogDeregistration {
@@ -469,6 +445,7 @@ pub fn Client::event(Self) -> Event
 pub fn Client::health(Self) -> Health
 pub fn Client::kv(Self) -> KV
 pub fn Client::new(Config, &Transport) -> Self
+pub fn Client::operator(Self) -> Operator
 pub async fn Client::poll(Self, WatchKind, options? : QueryOptions) -> (@json.Json?, QueryMeta) raise Refused
 pub fn Client::prepared_query(Self) -> PreparedQuery
 pub fn Client::session(Self) -> Session
@@ -480,12 +457,15 @@ pub(all) struct Config {
   scheme : String
   datacenter : String?
   ns : String?
+  partition : String?
   token : String?
   wait_time : Int64
   consistency : ConsistencyMode
   tls : TlsConfig
   transport : &Transport?
 }
+#callsite(autofill(loc))
+pub fn Config::resolve(config? : Self, address? : String, scheme? : String, datacenter? : String?, ns? : String?, partition? : String?, token? : String?, wait_time? : Int64, consistency? : ConsistencyMode, tls? : TlsConfig, transport? : &Transport?, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 
 pub struct ConfigEntries {
   client : Client
@@ -501,6 +481,9 @@ pub(all) enum ConfigEntry {
   ServiceSplitter(ServiceSplitterConfigEntry)
   ServiceResolver(ServiceResolverConfigEntry)
   Mesh(MeshConfigEntry)
+  IngressGateway(IngressGatewayConfigEntry)
+  TerminatingGateway(TerminatingGatewayConfigEntry)
+  RawEntry(kind~ : String, name~ : String, body~ : @json.Json)
 }
 
 pub struct Connect {
@@ -518,6 +501,7 @@ pub async fn Connect::intention_list(Self, options? : QueryOptions) -> (Array[In
 pub async fn Connect::intention_match(Self, IntentionMatchBy, Array[String], options? : QueryOptions) -> (Map[String, Array[Intention]], QueryMeta) raise Refused
 pub async fn Connect::intention_upsert(Self, Intention, options? : WriteOptions) -> WriteMeta raise Refused
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ConsistencyMode {
   Default
   Consistent
@@ -574,9 +558,9 @@ pub struct Health {
 }
 pub async fn Health::checks(Self, String, options? : QueryOptions) -> (Array[HealthCheck], QueryMeta) raise Refused
 pub async fn Health::checks_in_state(Self, String, options? : QueryOptions) -> (Array[HealthCheck], QueryMeta) raise Refused
-pub async fn Health::connect_service(Self, String, passing? : Bool, options? : QueryOptions) -> (Array[ServiceEntry], QueryMeta) raise Refused
+pub async fn Health::connect_service(Self, String, passing? : Bool, tags? : Array[String], service_meta? : Map[String, String], merge_central_config? : Bool, options? : QueryOptions) -> (Array[ServiceEntry], QueryMeta) raise Refused
 pub async fn Health::node(Self, String, options? : QueryOptions) -> (Array[HealthCheck], QueryMeta) raise Refused
-pub async fn Health::service(Self, String, passing? : Bool, options? : QueryOptions) -> (Array[ServiceEntry], QueryMeta) raise Refused
+pub async fn Health::service(Self, String, passing? : Bool, tags? : Array[String], service_meta? : Map[String, String], merge_central_config? : Bool, options? : QueryOptions) -> (Array[ServiceEntry], QueryMeta) raise Refused
 pub async fn Health::state(Self, String, options? : QueryOptions) -> (Array[HealthCheck], QueryMeta) raise Refused
 
 pub(all) struct HealthCheck {
@@ -601,6 +585,26 @@ pub(all) struct HealthService {
   partition : String?
   port : Int32?
   weights : AgentWeights?
+}
+
+pub(all) struct IngressGatewayConfigEntry {
+  name : String
+  ns : String?
+  partition : String?
+  listeners : Array[IngressListener]?
+}
+
+pub(all) struct IngressListener {
+  port : Int32
+  protocol : String?
+  services : Array[IngressService]?
+}
+
+pub(all) struct IngressService {
+  name : String
+  hosts : Array[String]?
+  ns : String?
+  partition : String?
 }
 
 pub(all) struct Intention {
@@ -702,6 +706,14 @@ pub(all) struct KVTxnResponse {
   errors : Array[KVTxnError]?
 }
 
+pub(all) struct KeyringResponse {
+  wan : Bool
+  datacenter : String
+  segment : String
+  keys : Map[String, Int32]
+  num_nodes : Int32
+}
+
 pub(all) struct LeafCert {
   serial_number : String
   cert_pem : String
@@ -712,6 +724,15 @@ pub(all) struct LeafCert {
   valid_before : String?
   create_index : UInt64
   modify_index : UInt64
+}
+
+pub(all) struct LinkedService {
+  name : String
+  ca_file : String?
+  cert_file : String?
+  key_file : String?
+  sni : String?
+  ns : String?
 }
 
 pub(all) struct MeshConfigEntry {
@@ -734,6 +755,27 @@ pub(all) struct Node {
   create_index : UInt64?
   modify_index : UInt64?
   deregister_critical_service_after : String?
+}
+
+pub struct Operator {
+  client : Client
+}
+pub async fn Operator::autopilot_get_configuration(Self, options? : QueryOptions) -> (AutopilotConfiguration, QueryMeta) raise Refused
+pub async fn Operator::autopilot_server_health(Self, options? : QueryOptions) -> (OperatorHealthReply, QueryMeta) raise Refused
+pub async fn Operator::autopilot_set_configuration(Self, AutopilotConfiguration, options? : WriteOptions) -> WriteMeta raise Refused
+pub async fn Operator::keyring_install(Self, String, options? : WriteOptions) -> WriteMeta raise Refused
+pub async fn Operator::keyring_list(Self, options? : QueryOptions) -> (Array[KeyringResponse], QueryMeta) raise Refused
+pub async fn Operator::keyring_remove(Self, String, options? : WriteOptions) -> WriteMeta raise Refused
+pub async fn Operator::keyring_use(Self, String, options? : WriteOptions) -> WriteMeta raise Refused
+pub async fn Operator::raft_get_configuration(Self, options? : QueryOptions) -> (RaftConfiguration, QueryMeta) raise Refused
+pub async fn Operator::raft_remove_peer_by_address(Self, String, options? : WriteOptions) -> WriteMeta raise Refused
+pub async fn Operator::raft_remove_peer_by_id(Self, String, options? : WriteOptions) -> WriteMeta raise Refused
+pub async fn Operator::raft_transfer_leader(Self, id? : String, options? : WriteOptions) -> WriteMeta raise Refused
+
+pub(all) struct OperatorHealthReply {
+  healthy : Bool
+  failure_tolerance : Int32
+  servers : Array[AutopilotServerHealth]
 }
 
 pub struct PreparedQuery {
@@ -784,6 +826,7 @@ pub(all) struct QueryMeta {
 pub(all) struct QueryOptions {
   datacenter : String?
   ns : String?
+  partition : String?
   token : String?
   wait_index : UInt64?
   wait_hash : String?
@@ -792,6 +835,22 @@ pub(all) struct QueryOptions {
   near : String?
   filter : String?
   node_meta : Map[String, String]?
+}
+#callsite(autofill(loc))
+pub fn QueryOptions::resolve(options? : Self, datacenter? : String?, ns? : String?, partition? : String?, token? : String?, wait_index? : UInt64?, wait_hash? : String?, wait_time? : Int64?, consistency? : ConsistencyMode, near? : String?, filter? : String?, node_meta? : Map[String, String]?, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
+
+pub(all) struct RaftConfiguration {
+  servers : Array[RaftServer]
+  index : UInt64
+}
+
+pub(all) struct RaftServer {
+  id : String
+  node : String
+  address : String
+  leader : Bool
+  protocol_version : String
+  voter : Bool
 }
 
 pub(all) struct Request {
@@ -920,6 +979,13 @@ pub struct Status {
 pub async fn Status::leader(Self, options? : QueryOptions) -> (String, QueryMeta) raise Refused
 pub async fn Status::peers(Self, options? : QueryOptions) -> (Array[String], QueryMeta) raise Refused
 
+pub(all) struct TerminatingGatewayConfigEntry {
+  name : String
+  ns : String?
+  partition : String?
+  services : Array[LinkedService]?
+}
+
 pub(all) struct TlsConfig {
   ca_file : String?
   cert_file : String?
@@ -959,8 +1025,11 @@ pub(all) struct WriteMeta {
 pub(all) struct WriteOptions {
   datacenter : String?
   ns : String?
+  partition : String?
   token : String?
 }
+#callsite(autofill(loc))
+pub fn WriteOptions::resolve(options? : Self, datacenter? : String?, ns? : String?, partition? : String?, token? : String?, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 
 // Type aliases
 

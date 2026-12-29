@@ -26,7 +26,8 @@ async fn main {
         "moonredis:example:doc",
         "$",
         @moonjson.loads(
-          "{\"title\":\"moon\",\"readings\":[1,2,3]}", @moonjson.strict,
+          "{\"title\":\"moon\",\"readings\":[1,2,3]}",
+          flavor=@moonjson.strict,
         ),
       ),
     )

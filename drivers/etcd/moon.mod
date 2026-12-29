@@ -1,6 +1,6 @@
 name = "moonbitstack/moonetcd"
 
-version = "0.3.3"
+version = "0.4.0"
 
 readme = "README.md"
 
@@ -24,6 +24,8 @@ keywords = [
   "lease",
   "lock",
   "distributed-lock",
+  "rwlock",
+  "stm",
   "election",
   "leader-election",
   "transaction",
@@ -47,15 +49,17 @@ keywords = [
 description = "An etcd v3 client for MoonBit."
 
 import {
-  "moonbitstack/moonjson@0.7.0",
-  "moonbitstack/moonsd@0.3.3",
-  "moonbitstack/moonrpc@0.26.1",
-  "moonbitstack/moonproto@0.4.4",
-  "moonbitstack/moonhttp@0.19.1",
-  "moonbitstack/moonnet@0.6.1",
-  "moonbitstack/moonbase@0.8.0",
-  "moonbitstack/mooncred@0.11.1",
-  "moonbitstack/moontls@0.12.1",
+  "moonbitstack/moonjson@0.8.0",
+  "moonbitstack/moonknob@0.5.0",
+  "moonbitstack/moonward@0.5.0",
+  "moonbitstack/moonsd@0.4.0",
+  "moonbitstack/moonrpc@0.26.2",
+  "moonbitstack/moonproto@0.5.0",
+  "moonbitstack/moonhttp@0.20.0",
+  "moonbitstack/moonnet@0.7.0",
+  "moonbitstack/moonbase@0.9.0",
+  "moonbitstack/mooncred@0.12.0",
+  "moonbitstack/moontls@0.13.0",
   "moonbitlang/async@0.22.11",
 }
 

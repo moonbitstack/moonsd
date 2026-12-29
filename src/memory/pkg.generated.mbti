@@ -2,7 +2,9 @@
 package "moonbitstack/moonsd/memory"
 
 import {
+  "moonbitlang/core/json",
   "moonbitstack/moonsd",
+  "moonbitstack/moonsd/policy",
 }
 
 // Values
@@ -12,6 +14,9 @@ import {
 // Types and methods
 type Registry
 pub async fn Registry::deregister(Self, @moonsd.Lease) -> Unit
+pub fn Registry::force_expire(Self, String, String) -> Bool
+pub fn Registry::from_json(@json.Json, now? : () -> Int64) -> Self raise @moonsd.Refused
+pub fn Registry::inject_reset(Self, String) -> Int32
 pub fn Registry::new(now? : () -> Int64) -> Self
 pub async fn Registry::register(Self, String, @moonsd.Endpoint, Int32) -> @moonsd.Lease
 pub async fn Registry::renew(Self, @moonsd.Lease) -> Unit
@@ -19,8 +24,10 @@ pub async fn Registry::resolve(Self, String) -> Array[@moonsd.Endpoint]
 pub fn Registry::restore(StringView, now? : () -> Int64) -> Self raise @moonsd.Refused
 pub fn Registry::revision(Self) -> Int64
 pub fn Registry::services(Self) -> Array[String]
+pub fn Registry::set_health(Self, String, String, @policy.HealthState) -> Bool
 pub fn Registry::snapshot(Self) -> String
 pub fn Registry::sweep(Self) -> Unit
+pub fn Registry::to_json(Self) -> @json.Json
 pub async fn Registry::watch(Self, String) -> &@moonsd.Watcher
 pub impl @moonsd.Discovery for Registry
 pub impl @moonsd.Registrar for Registry

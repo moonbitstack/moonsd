@@ -1,11 +1,11 @@
-// moonetcd: an etcd v3 client for MoonBit. The root package holds the protobuf
-// message types and codecs for the etcd v3 API (etcdserverpb and the mvccpb
-// values it carries); the gRPC transport lives in `moonetcd/client`, and the
-// client-side concurrency helpers in `moonetcd/concurrency`.
+// moonetcd: an etcd v3 client for MoonBit. The root package re-exports the
+// protobuf message codecs (`pb`) and HTTP/JSON gateway codecs (`gateway`) and
+// defines configuration and error types for all targets.
 import {
-  "moonbitstack/moonjson",
-  "moonbitstack/moonproto/wire" @proto,
-  "moonbitstack/moonbase/base64",
+  "moonbitstack/moonetcd/pb",
+  "moonbitstack/moonetcd/gateway",
+  "moonbitstack/moonknob",
+  "moonbitstack/moonward",
 }
 
 import {

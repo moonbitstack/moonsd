@@ -1,0 +1,27 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonetcd/laws"
+
+// Values
+pub fn law_lease_no_early_expire(Int64) -> Int64
+
+pub fn law_lease_tight_bound(Int64) -> Int64
+
+pub fn law_prefix_byte_upper(Int32) -> Int32
+
+pub fn law_prefix_ff_overflow(Int32) -> Int32
+
+pub fn law_rwlock_rev_antisym(Int64, Int64) -> Bool
+
+pub fn law_stm_conflict_detected(Int64, Int64) -> Bool
+
+pub fn law_watch_resume_no_dup(Int64) -> Int64
+
+pub fn law_watch_resume_no_gap(Int64, Int64) -> Int64
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

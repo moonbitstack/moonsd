@@ -2,7 +2,9 @@
 // `watch.Plan`. The root package has none.
 import {
   "moonbitstack/moonjson",
+  "moonbitstack/moonknob",
   "moonbitstack/moonconsul",
   "moonbitlang/async",
   "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/json",
 }

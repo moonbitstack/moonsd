@@ -321,3 +321,82 @@ fn decode_key_value(
     other => raise Protocol("expected key/value, got " + @resp.resp_kind(other))
   }
 }
+
+///|
+/// `LMPOP numkeys key ... LEFT|RIGHT [COUNT n]`: pop one or more elements from the first
+/// non-empty list key. Returns `(key, values)` or `None` if all keys are empty.
+pub async fn Client::lmpop(
+  self : Client,
+  keys : Array[String],
+  right? : Bool,
+  count? : Int32,
+) -> (String, Array[Bytes])? raise RedisError {
+  let args : Array[Bytes] = [b"LMPOP", arg_int(keys.length())]
+  for k in keys {
+    args.push(arg_string(k))
+  }
+  args.push(if right.unwrap_or(false) { b"RIGHT" } else { b"LEFT" })
+  push_some(args, b"COUNT", count.map(arg_int))
+  decode_key_values(self.command(args))
+}
+
+///|
+/// `BLMPOP timeout numkeys key ... LEFT|RIGHT [COUNT n]`: blocking `LMPOP`.
+pub async fn Client::blmpop(
+  self : Client,
+  timeout : Double,
+  keys : Array[String],
+  right? : Bool,
+  count? : Int32,
+) -> (String, Array[Bytes])? raise RedisError {
+  let args : Array[Bytes] = [
+    b"BLMPOP",
+    arg_double(timeout),
+    arg_int(keys.length()),
+  ]
+  for k in keys {
+    args.push(arg_string(k))
+  }
+  args.push(if right.unwrap_or(false) { b"RIGHT" } else { b"LEFT" })
+  push_some(args, b"COUNT", count.map(arg_int))
+  decode_key_values(self.command(args))
+}
+
+///|
+/// `LPOS key element [RANK r] [MAXLEN m]`: index of the first matching element, or `None`.
+pub async fn Client::lpos(
+  self : Client,
+  key : String,
+  element : String,
+  rank? : Int32,
+  maxlen? : Int32,
+) -> Int64? raise RedisError {
+  let args : Array[Bytes] = [b"LPOS", arg_string(key), arg_string(element)]
+  push_some(args, b"RANK", rank.map(arg_int))
+  push_some(args, b"MAXLEN", maxlen.map(arg_int))
+  match self.command(args) {
+    @resp.Null => None
+    @resp.Integer(n) => Some(n)
+    other =>
+      raise Protocol("expected integer/null, got " + @resp.resp_kind(other))
+  }
+}
+
+///|
+fn decode_key_values(
+  reply : @resp.RespValue,
+) -> (String, Array[Bytes])? raise RedisError {
+  match reply {
+    @resp.Null => None
+    @resp.Array(items) => {
+      guard items.length() == 2 else {
+        raise Protocol("unexpected multi-pop reply")
+      }
+      let key = @utf8.decode_lossy(expect_bytes(items[0]).unwrap())
+      let vals = expect_array(items[1]).map(v => expect_bytes(v).unwrap())
+      Some((key, vals))
+    }
+    other =>
+      raise Protocol("expected multi-pop reply, got " + @resp.resp_kind(other))
+  }
+}

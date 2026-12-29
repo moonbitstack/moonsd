@@ -225,3 +225,32 @@ pub async fn Client::sscan(
   let members = expect_array(arr[1])
   (next, members.map(x => @utf8.decode_lossy(expect_bytes(x).unwrap())))
 }
+
+///|
+/// `SMISMEMBER key member ...`: whether each candidate belongs to the set.
+pub async fn Client::smismember(
+  self : Client,
+  key : String,
+  members : Array[String],
+) -> Array[Bool] raise RedisError {
+  let args : Array[Bytes] = [b"SMISMEMBER", arg_string(key)]
+  for m in members {
+    args.push(arg_string(m))
+  }
+  expect_array(self.command(args)).map(expect_bool)
+}
+
+///|
+/// `SINTERCARD numkeys key ... [LIMIT limit]`: cardinality of the intersection of sets.
+pub async fn Client::sintercard(
+  self : Client,
+  keys : Array[String],
+  limit? : Int32,
+) -> Int64 raise RedisError {
+  let args : Array[Bytes] = [b"SINTERCARD", arg_int(keys.length())]
+  for k in keys {
+    args.push(arg_string(k))
+  }
+  push_some(args, b"LIMIT", limit.map(arg_int))
+  expect_int64(self.command(args))
+}

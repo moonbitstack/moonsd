@@ -31,10 +31,75 @@ pub fn Registry::new(now? : () -> Int64) -> Registry {
 ///|
 fn Registry::update(self : Registry, service : String) -> @moonsd.Update {
   let endpoints = match self.services.get(service) {
-    Some(held) => held.values().map(h => h.endpoint).collect()
+    Some(held) => {
+      let list = held.values().map(h => h.endpoint).collect()
+      list.sort_by((a, b) => a.id.compare(b.id))
+      list
+    }
     None => []
   }
   { endpoints, revision: self.revision, }
+}
+
+///|
+/// Update the health state metadata of a currently registered endpoint and notify watchers.
+/// Returns `true` if the endpoint was found and updated.
+pub fn Registry::set_health(
+  self : Registry,
+  service : String,
+  id : String,
+  state : @policy.HealthState,
+) -> Bool {
+  match self.services.get(service) {
+    Some(held) =>
+      match held.get(id) {
+        Some(entry) => {
+          held[id] = {
+            ..entry,
+            endpoint: @policy.set_health(entry.endpoint, state),
+          }
+          self.changed(service)
+          true
+        }
+        None => false
+      }
+    None => false
+  }
+}
+
+///|
+/// Chaos hook: immediately expire a registered endpoint's lease and notify watchers.
+/// Returns `true` if the endpoint existed and was removed.
+pub fn Registry::force_expire(
+  self : Registry,
+  service : String,
+  id : String,
+) -> Bool {
+  match self.services.get(service) {
+    Some(held) if held.contains(id) => {
+      held.remove(id)
+      self.changed(service)
+      true
+    }
+    _ => false
+  }
+}
+
+///|
+/// Chaos hook: close all active watcher queues for `service` to simulate a transport reset.
+/// Returns the number of watchers reset.
+pub fn Registry::inject_reset(self : Registry, service : String) -> Int32 {
+  match self.followers.get(service) {
+    Some(list) => {
+      let count = list.length()
+      for one in list {
+        one.queue.close()
+      }
+      self.followers[service] = []
+      count
+    }
+    None => 0
+  }
 }
 
 ///|
@@ -84,33 +149,25 @@ pub fn Registry::revision(self : Registry) -> Int64 {
 }
 
 ///|
-/// Everything registered, as text `restore` reads.
-///
-/// The revision goes out as the digits it holds rather than as a double, so a register that
-/// has numbered more changes than a double carries still comes back with the number it had.
-pub fn Registry::snapshot(self : Registry) -> String {
+/// Serialize the registry state directly to `@json.Json`.
+pub fn Registry::to_json(self : Registry) -> @json.Json {
   let services : Map[String, Array[@moonsd.Endpoint]] = Map([])
   for name in self.services() {
     services[name] = self.update(name).endpoints
   }
   let revision = self.revision
-  let doc : Json = {
+  {
     "revision": Json::number(revision.to_double(), repr=revision.to_string()),
     "services": Json(services),
   }
-  @moonjson.dumps(doc)
 }
 
 ///|
-/// A registry holding what `snapshot` wrote. Restored entries have no lease to renew and do not
-/// expire: whoever registered them registers again.
-pub fn Registry::restore(
-  text : StringView,
+/// Restore a registry directly from a `@json.Json` document produced by `to_json`.
+pub fn Registry::from_json(
+  doc : @json.Json,
   now? : () -> Int64,
 ) -> Registry raise @moonsd.Refused {
-  let doc = @moonjson.loads(text, @moonjson.strict) catch {
-    e => raise Malformed("not a snapshot: " + e.message())
-  }
   guard doc is Object(fields) else { raise Malformed("not a snapshot") }
   let revision = match fields.get("revision") {
     Some(Number(_, repr=Some(digits))) =>
@@ -137,6 +194,28 @@ pub fn Registry::restore(
     out.services[name] = held
   }
   out
+}
+
+///|
+/// Everything registered, as text `restore` reads.
+///
+/// The revision goes out as the digits it holds rather than as a double, so a register that
+/// has numbered more changes than a double carries still comes back with the number it had.
+pub fn Registry::snapshot(self : Registry) -> String {
+  @moonjson.dumps(self.to_json())
+}
+
+///|
+/// A registry holding what `snapshot` wrote. Restored entries have no lease to renew and do not
+/// expire: whoever registered them registers again.
+pub fn Registry::restore(
+  text : StringView,
+  now? : () -> Int64,
+) -> Registry raise @moonsd.Refused {
+  let doc = @moonjson.loads(text, flavor=@moonjson.strict) catch {
+    e => raise Malformed("not a snapshot: " + e.message())
+  }
+  Registry::from_json(doc, now?)
 }
 
 ///|

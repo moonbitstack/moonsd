@@ -1,0 +1,62 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonsd/resolve"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonsd",
+}
+
+// Values
+pub fn default_schemes() -> SchemeRegistry
+
+// Errors
+
+// Types and methods
+type CompositeDiscovery
+pub fn CompositeDiscovery::new(&@moonsd.Discovery, &@moonsd.Discovery) -> Self
+pub async fn CompositeDiscovery::resolve(Self, String) -> Array[@moonsd.Endpoint]
+pub async fn CompositeDiscovery::watch(Self, String) -> &@moonsd.Watcher
+pub impl @moonsd.Discovery for CompositeDiscovery
+
+type SchemeRegistry
+pub fn SchemeRegistry::has(Self, StringView) -> Bool
+pub fn SchemeRegistry::new() -> Self
+pub fn SchemeRegistry::register(Self, String, &ResolverFactory) -> Unit
+pub fn SchemeRegistry::resolve_uri(Self, StringView) -> &@moonsd.Discovery raise @moonsd.Refused
+
+type ScopedRegistrar
+pub async fn ScopedRegistrar::deregister(Self, @moonsd.Lease) -> Unit
+pub fn ScopedRegistrar::new(&@moonsd.Registrar, String) -> Self
+pub async fn ScopedRegistrar::register(Self, String, @moonsd.Endpoint, Int32) -> @moonsd.Lease
+pub async fn ScopedRegistrar::renew(Self, @moonsd.Lease) -> Unit
+pub impl @moonsd.Registrar for ScopedRegistrar
+
+type StaticDiscovery
+pub fn StaticDiscovery::of_list(String, ArrayView[@moonsd.Endpoint], revision? : Int64) -> Self
+pub fn StaticDiscovery::of_map(Map[String, Array[@moonsd.Endpoint]], revision? : Int64) -> Self
+pub async fn StaticDiscovery::resolve(Self, String) -> Array[@moonsd.Endpoint]
+pub async fn StaticDiscovery::watch(Self, String) -> &@moonsd.Watcher
+pub impl @moonsd.Discovery for StaticDiscovery
+
+pub(all) struct StaticFactory(Unit)
+pub fn StaticFactory::new() -> Self
+pub impl ResolverFactory for StaticFactory
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TargetUri {
+  scheme : String
+  authority : String
+  endpoint : String
+  params : Map[String, String]
+}
+pub fn TargetUri::equal(Self, Self) -> Bool
+pub fn TargetUri::not_equal(Self, Self) -> Bool
+pub fn TargetUri::parse(StringView) -> Self raise @moonsd.Refused
+pub fn TargetUri::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits
+pub(open) trait ResolverFactory {
+  fn build(Self, TargetUri) -> &@moonsd.Discovery raise @moonsd.Refused
+}

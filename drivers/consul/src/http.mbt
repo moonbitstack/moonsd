@@ -79,6 +79,14 @@ fn Client::read_query(
       None => self.config.ns
     },
   )
+  push_q(
+    out,
+    "partition",
+    match opt.partition {
+      Some(s) => Some(s)
+      None => self.config.partition
+    },
+  )
   match opt.consistency {
     Consistent => out.push(("consistent", ""))
     Stale => out.push(("stale", ""))
@@ -132,6 +140,14 @@ fn Client::write_query(
       None => self.config.ns
     },
   )
+  push_q(
+    out,
+    "partition",
+    match opt.partition {
+      Some(s) => Some(s)
+      None => self.config.partition
+    },
+  )
   for p in extra {
     out.push(p)
   }
@@ -156,7 +172,7 @@ async fn Client::do_request(
     json_null()
   } else {
     let text = @utf8.decode_lossy(resp.body[:])
-    @moonjson.loads(text, @moonjson.strict) catch {
+    @moonjson.loads(text, flavor=@moonjson.strict) catch {
       e => raise Refused::Json(e.message())
     }
   }

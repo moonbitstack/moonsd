@@ -56,7 +56,7 @@ MODULES = [
         [
             ("drivers/etcd/src", "moonbitstack/moonetcd", "moonetcd", "moonetcd"),
             ("drivers/etcd/src/client", "moonbitstack/moonetcd/client", "client", "moonetcd-client"),
-            ("drivers/etcd/src/concurrency", "moonbitstack/moonetcd/concurrency", "concurrency", "moonetcd-concurrency"),
+            ("drivers/etcd/src/conc", "moonbitstack/moonetcd/conc", "conc", "moonetcd-conc"),
             ("drivers/etcd/src/sd", "moonbitstack/moonetcd/sd", "sd", "moonetcd-sd"),
         ],
     ),

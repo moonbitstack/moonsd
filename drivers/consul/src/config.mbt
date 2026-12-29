@@ -20,15 +20,17 @@ pub let default_tls : TlsConfig = {
 
 ///|
 /// A Consul client configuration. `address` is `host:port`; `scheme` is `http`
-/// or `https`. `datacenter`, `namespace` and `token` are the defaults applied to
-/// every call unless a call's own options override them. `wait_time` bounds a
-/// blocking query when `QueryOptions.wait_time` is unset. `transport` overrides
-/// the default `moonfetch`-backed medium; tests pass an in-memory fake.
+/// or `https`. `datacenter`, `namespace`, `partition` and `token` are the
+/// defaults applied to every call unless a call's own options override them.
+/// `wait_time` bounds a blocking query when `QueryOptions.wait_time` is unset.
+/// `transport` overrides the default `moonfetch`-backed medium; tests pass an
+/// in-memory fake.
 pub(all) struct Config {
   address : String
   scheme : String
   datacenter : String?
   ns : String?
+  partition : String?
   token : String?
   wait_time : Int64
   consistency : ConsistencyMode
@@ -38,17 +40,69 @@ pub(all) struct Config {
 
 ///|
 /// The default configuration: `http://127.0.0.1:8500`, no datacenter,
-/// namespace or token, a default-consistency read, and no transport override.
+/// namespace, partition or token, a default-consistency read, and no transport
+/// override.
 pub let default_config : Config = {
   address: "127.0.0.1:8500",
   scheme: "http",
   datacenter: None,
   ns: None,
+  partition: None,
   token: None,
   wait_time: 0,
   consistency: Default,
   tls: default_tls,
   transport: None,
+}
+
+///|
+/// Merge `default_config < config < flat` according to `wins`.
+#callsite(autofill(loc))
+pub fn Config::resolve(
+  config? : Config,
+  address? : String,
+  scheme? : String,
+  datacenter? : String?,
+  ns? : String?,
+  partition? : String?,
+  token? : String?,
+  wait_time? : Int64,
+  consistency? : ConsistencyMode,
+  tls? : TlsConfig,
+  transport? : &Transport?,
+  wins~ : @moonknob.Wins = @moonknob.Wins::Extra,
+  clash~ : @moonknob.OnClash[Config] = @moonknob.OnClash::Ignore,
+  loc~ : SourceLoc,
+) -> Config {
+  let base = config.unwrap_or(default_config)
+  let m = @moonknob.Merge::new(wins)
+  let merged : Config = {
+    address: m.pick("address", base.address, address),
+    scheme: m.pick("scheme", base.scheme, scheme),
+    datacenter: m.pick("datacenter", base.datacenter, datacenter),
+    ns: m.pick("ns", base.ns, ns),
+    partition: m.pick("partition", base.partition, partition),
+    token: m.pick("token", base.token, token),
+    wait_time: m.pick("wait_time", base.wait_time, wait_time),
+    consistency: m.pick("consistency", base.consistency, consistency),
+    tls: match tls {
+      Some(t) =>
+        match wins {
+          @moonknob.Wins::Extra => t
+          @moonknob.Wins::Base => base.tls
+        }
+      None => base.tls
+    },
+    transport: match transport {
+      Some(t) =>
+        match wins {
+          @moonknob.Wins::Extra => t
+          @moonknob.Wins::Base => base.transport
+        }
+      None => base.transport
+    },
+  }
+  m.settle(clash, base, merged, "Config::resolve", loc~)
 }
 
 ///|
@@ -150,5 +204,12 @@ pub fn Client::config_entries(self : Client) -> ConfigEntries {
 /// The Connect API: the certificate authority and the intentions that decide
 /// which services may talk to which.
 pub fn Client::connect(self : Client) -> Connect {
+  { client: self, }
+}
+
+///|
+/// The Operator API: Raft peer management, Autopilot health and Gossip keyring
+/// rotation.
+pub fn Client::operator(self : Client) -> Operator {
   { client: self, }
 }

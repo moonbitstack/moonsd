@@ -4,9 +4,13 @@ package "moonbitstack/moonredis/resp"
 import {
   "moonbitlang/core/buffer",
   "moonbitlang/core/debug",
+  "moonbitstack/moonknob",
+  "moonbitstack/moonward",
 }
 
 // Values
+pub let frame_default : FrameLimits
+
 pub fn resp_command(Array[String]) -> Bytes
 
 pub fn resp_encode_command(Array[Bytes]) -> Bytes
@@ -16,18 +20,43 @@ pub fn resp_kind(RespValue) -> String
 // Errors
 pub(all) suberror RespError {
   RespError(String)
+  Exceeded(String)
 }
+pub fn RespError::error_class(Self) -> @moonward.ErrorClass
+pub impl @moonward.ErrorClassified for RespError
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct FrameLimits {
+  max_bulk : Int32
+  max_elems : Int32
+  max_depth : Int32
+}
+#callsite(autofill(loc))
+pub fn FrameLimits::resolve(config? : Self, max_bulk? : Int32, max_elems? : Int32, max_depth? : Int32, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
+
 pub struct RespReader {
-  data : Bytes
+  data : BytesView
   mut pos : Int32
+  limits : FrameLimits
 }
 pub fn RespReader::at_end(Self) -> Bool
 pub fn RespReader::decode_first(Self) -> RespValue raise RespError
-pub fn RespReader::new(Bytes) -> Self
+pub fn RespReader::from_view(BytesView, limits? : FrameLimits) -> Self
+pub fn RespReader::new(Bytes, limits? : FrameLimits) -> Self
 pub fn RespReader::read(Self) -> RespValue raise RespError
 pub fn RespReader::rest(Self) -> Bytes
+
+pub struct RespStreamDecoder {
+  mut buf : Bytes
+  mut pos : Int32
+  limits : FrameLimits
+}
+pub fn RespStreamDecoder::buffered(Self) -> Int32
+pub fn RespStreamDecoder::feed(Self, BytesView) -> Unit
+pub fn RespStreamDecoder::new(limits? : FrameLimits) -> Self
+pub fn RespStreamDecoder::next(Self) -> RespValue? raise RespError
+pub fn RespStreamDecoder::reset(Self) -> Unit
 
 #derive(Eq, @debug.Debug)
 pub(all) enum RespValue {
@@ -47,6 +76,7 @@ pub(all) enum RespValue {
   Push(Array[RespValue])
 }
 pub fn RespValue::decode(Bytes) -> Self raise RespError
+pub fn RespValue::decode_view(BytesView, limits? : FrameLimits) -> Self raise RespError
 pub fn RespValue::encode(Self) -> Bytes
 pub fn RespValue::encode_into(Self, @buffer.Buffer) -> Unit
 pub fn RespValue::equal(Self, Self) -> Bool

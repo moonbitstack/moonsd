@@ -7,8 +7,10 @@
 // Commands: https://redis.io/commands
 import {
   "moonbitstack/moonjson",
+  "moonbitstack/moonknob",
   "moonbitstack/moonredis/resp",
   "moonbitstack/moontls/tls",
+  "moonbitstack/moonward",
   "moonbitlang/core/double",
   "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/json",

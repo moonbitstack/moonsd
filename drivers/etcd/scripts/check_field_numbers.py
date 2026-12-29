@@ -130,7 +130,12 @@ def gateway_rows():
         r"presence: (true|false),?\s*\}",
         re.S,
     )
-    for path in [ROOT / "src" / "admin.mbt", ROOT / "src" / "kvfields.mbt"]:
+    for path in [
+        ROOT / "src" / "gateway" / "fields.mbt",
+        ROOT / "src" / "gateway" / "watch.mbt",
+        ROOT / "src" / "gateway" / "admin.mbt",
+        ROOT / "src" / "gateway" / "auth.mbt",
+    ]:
         text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
         message = None
         for m in pattern.finditer(text):
@@ -153,7 +158,7 @@ def main():
     proto = {}
     for text in texts:
         proto.update(messages(text))
-    source = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "src").glob("*.mbt"))
+    source = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "src" / "pb").glob("*.mbt"))
     source = source.replace("\r\n", "\n")
     wrong = []
     patterns = {

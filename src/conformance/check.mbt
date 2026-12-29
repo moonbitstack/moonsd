@@ -89,12 +89,16 @@ pub async fn check(
   }
   // A watcher starts from the present, then follows.
   let watcher = discovery.watch(service)
+  let fanout = discovery.watch(service)
   defer watcher.close()
+  defer fanout.close()
   let first = watcher.next()
-  if !has(first.endpoints, ep(1)) {
+  let first_fanout = fanout.next()
+  if !has(first.endpoints, ep(1)) || !has(first_fanout.endpoints, ep(1)) {
     fail("a watcher's first update is not the service as it stands")
   }
   let mut last = first.revision
+  let mut last_fanout = first_fanout.revision
   let next = async fn(
     what : String,
     wanted : (Array[@moonsd.Endpoint]) -> Bool,
@@ -117,6 +121,32 @@ pub async fn check(
   }
   let c = registrar.register(service, ep(3), ttl)
   next("a watcher hears an endpoint arrive", list => has(list, ep(3)))
+  let fanout_waited = @async.with_timeout_opt(settle, () => {
+    for ;; {
+      let update = fanout.next()
+      if update.revision < last_fanout {
+        fail("a second watcher's revision went backwards")
+      }
+      last_fanout = update.revision
+      if has(update.endpoints, ep(3)) {
+        break
+      }
+    }
+  })
+  if fanout_waited is None {
+    fail("not within \{settle} ms: multi-watcher fan-out sees arrival")
+  }
+  // Verify health metadata survives round-trip when present.
+  let healthy = @moonsd.Endpoint::new(
+    "10.0.0.99",
+    9099,
+    metadata=Map([("health", "warning")]),
+  )
+  let h_lease = registrar.register(service, healthy, ttl)
+  eventually(settle, "endpoint health metadata round-trips intact", () => {
+    has(discovery.resolve(service), healthy)
+  })
+  registrar.deregister(h_lease)
   registrar.deregister(c)
   next("a watcher hears an endpoint leave", list => !has(list, ep(3)))
   registrar.deregister(a)

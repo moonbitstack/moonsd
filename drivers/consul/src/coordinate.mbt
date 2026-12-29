@@ -149,3 +149,57 @@ pub async fn Coordinate::update(
   let (_, meta) = self.client.do_put("/v1/coordinate/update", body, options, [])
   meta
 }
+
+///|
+/// Estimate the round-trip latency in milliseconds between two Vivaldi network
+/// coordinates using Consul's `lib/rtt.go` model (Euclidean norm + heights +
+/// adjustments, falling back to the unadjusted distance if the adjustment sum
+/// turns the result negative).
+pub fn estimate_rtt_ms(a : CoordinateValue, b : CoordinateValue) -> Double {
+  let n = if a.vec.length() < b.vec.length() {
+    a.vec.length()
+  } else {
+    b.vec.length()
+  }
+  let mut sumsq = 0.0
+  for i = 0; i < n; i = i + 1 {
+    let diff = a.vec[i] - b.vec[i]
+    sumsq = sumsq + diff * diff
+  }
+  let dist = sumsq.sqrt() + a.height + b.height
+  let adjusted = dist + a.adjustment + b.adjustment
+  let secs = if adjusted > 0.0 {
+    adjusted
+  } else if dist > 0.0 {
+    dist
+  } else {
+    0.0
+  }
+  secs * 1000.0
+}
+
+///|
+/// Sort `entries` by ascending estimated RTT from `origin`. Entries without a
+/// coordinate are placed after all entries with one.
+pub fn sort_by_rtt(
+  origin : CoordinateValue,
+  entries : Array[CoordinateEntry],
+) -> Array[CoordinateEntry] {
+  let with_coord : Array[(Double, CoordinateEntry)] = []
+  let without_coord : Array[CoordinateEntry] = []
+  for entry in entries {
+    match entry.coord {
+      Some(c) => with_coord.push((estimate_rtt_ms(origin, c), entry))
+      None => without_coord.push(entry)
+    }
+  }
+  with_coord.sort_by((a, b) => a.0.compare(b.0))
+  let out : Array[CoordinateEntry] = []
+  for pair in with_coord {
+    out.push(pair.1)
+  }
+  for entry in without_coord {
+    out.push(entry)
+  }
+  out
+}

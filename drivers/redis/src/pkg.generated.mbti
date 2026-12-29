@@ -4,8 +4,10 @@ package "moonbitstack/moonredis"
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/json",
+  "moonbitstack/moonknob",
   "moonbitstack/moonredis/resp",
   "moonbitstack/moontls/tls",
+  "moonbitstack/moonward",
 }
 
 // Values
@@ -28,6 +30,8 @@ pub fn backoff_delay(Int32, RetryOptions) -> Int64
 pub let client_default : ClientOptions
 
 pub fn crc16(Bytes) -> Int32
+
+pub fn decode_cluster_shards(@resp.RespValue) -> Array[ClusterShard] raise RedisError
 
 pub fn decode_cluster_slots(@resp.RespValue) -> ClusterTopology raise RedisError
 
@@ -77,7 +81,11 @@ pub let multi_range_default : MultiRangeOptions
 
 pub fn numeric_value(@resp.RespValue) -> Double
 
+pub fn parse_switch_master(String) -> SwitchMaster?
+
 pub fn path_items(@resp.RespValue) -> Array[@resp.RespValue]
+
+pub fn pick_shard_node(Array[ClusterShard], Int32, ReadPolicy, seed? : Int32) -> String?
 
 pub let pool_default : PoolOptions
 
@@ -105,6 +113,8 @@ pub fn status_ok(@resp.RespValue) -> Unit raise RedisError
 
 pub let tracking_default : TrackingOptions
 
+pub async fn verify_master_role(&RedisConn) -> Bool raise RedisError
+
 // Errors
 #derive(Eq, @debug.Debug)
 pub(all) suberror RedisError {
@@ -115,8 +125,10 @@ pub(all) suberror RedisError {
   Aborted
 }
 pub fn RedisError::equal(Self, Self) -> Bool
+pub fn RedisError::error_class(Self) -> @moonward.ErrorClass
 pub fn RedisError::not_equal(Self, Self) -> Bool
 pub fn RedisError::to_repr(Self) -> @debug.Repr
+pub impl @moonward.ErrorClassified for RedisError
 
 // Types and methods
 pub(all) struct AggregateOptions {
@@ -142,6 +154,20 @@ pub(all) struct AggregateResult {
   cursor : Int64?
 }
 
+#derive(Eq, @debug.Debug)
+pub(all) enum BitfieldOp {
+  Get(encoding~ : String, offset~ : String)
+  Set(encoding~ : String, offset~ : String, value~ : Int64)
+  Incrby(encoding~ : String, offset~ : String, increment~ : Int64)
+  Overflow(mode~ : String)
+}
+
+pub(all) struct ClaimResult {
+  next_id : String
+  entries : Array[StreamEntry]
+  deleted : Array[String]
+}
+
 pub struct Client {
   conn : &RedisConn
 }
@@ -161,12 +187,16 @@ pub async fn Client::bf_scandump(Self, String, Int64) -> (Int64, Bytes?) raise R
 pub async fn Client::bgrewriteaof(Self) -> String raise RedisError
 pub async fn Client::bgsave(Self) -> String raise RedisError
 pub async fn Client::bitcount(Self, String, start? : Int32, end? : Int32) -> Int64 raise RedisError
+pub async fn Client::bitfield(Self, String, Array[BitfieldOp]) -> Array[Int64?] raise RedisError
+pub async fn Client::bitfield_ro(Self, String, Array[BitfieldOp]) -> Array[Int64?] raise RedisError
 pub async fn Client::bitop(Self, String, String, Array[String]) -> Int64 raise RedisError
 pub async fn Client::bitpos(Self, String, Int32, start? : Int32, end? : Int32) -> Int64 raise RedisError
 pub async fn Client::blmove(Self, String, String, String, String, Int32) -> Bytes? raise RedisError
+pub async fn Client::blmpop(Self, Double, Array[String], right? : Bool, count? : Int32) -> (String, Array[Bytes])? raise RedisError
 pub async fn Client::blpop(Self, Array[String], Int32) -> (String, Bytes)? raise RedisError
 pub async fn Client::brpop(Self, Array[String], Int32) -> (String, Bytes)? raise RedisError
 pub async fn Client::brpoplpush(Self, String, String, Int32) -> Bytes? raise RedisError
+pub async fn Client::bzmpop(Self, Double, Array[String], max? : Bool, count? : Int32) -> (String, Array[(String, Double)])? raise RedisError
 pub async fn Client::bzpopmax(Self, Array[String], Int32) -> (String, String, Double)? raise RedisError
 pub async fn Client::bzpopmin(Self, Array[String], Int32) -> (String, String, Double)? raise RedisError
 pub async fn Client::cf_add(Self, String, String) -> Bool raise RedisError
@@ -185,6 +215,7 @@ pub async fn Client::client_getname(Self) -> String? raise RedisError
 pub async fn Client::client_id(Self) -> Int64 raise RedisError
 pub async fn Client::client_kill(Self, Array[String]) -> Int64 raise RedisError
 pub async fn Client::client_setname(Self, String) -> Unit raise RedisError
+pub async fn Client::cluster_shards(Self) -> Array[ClusterShard] raise RedisError
 pub async fn Client::cluster_slots(Self) -> @resp.RespValue raise RedisError
 pub async fn Client::cms_incrby(Self, String, Array[(String, Int64)]) -> Array[Int64] raise RedisError
 pub async fn Client::cms_info(Self, String) -> Info raise RedisError
@@ -252,6 +283,7 @@ pub async fn Client::geodist(Self, String, String, String, unit? : String) -> Do
 pub async fn Client::geohash(Self, String, Array[String]) -> Array[String?] raise RedisError
 pub async fn Client::geopos(Self, String, Array[String]) -> Array[(Double, Double)?] raise RedisError
 pub async fn Client::geosearch(Self, String, from_member? : String, longitude? : Double, latitude? : Double, radius? : Double, width? : Double, height? : Double, String, count? : Int32, asc? : Bool, desc? : Bool) -> Array[String] raise RedisError
+pub async fn Client::geosearchstore(Self, String, String, from_member? : String, longitude? : Double, latitude? : Double, radius? : Double, width? : Double, height? : Double, unit? : String, count? : Int32, asc? : Bool, desc? : Bool, storedist? : Bool) -> Int64 raise RedisError
 pub async fn Client::get(Self, String) -> Bytes? raise RedisError
 pub async fn Client::getbit(Self, String, Int64) -> Int64 raise RedisError
 pub async fn Client::getdel(Self, String) -> Bytes? raise RedisError
@@ -259,6 +291,7 @@ pub async fn Client::getex(Self, String, ex? : Int64, px? : Int64, exat? : Int64
 pub async fn Client::getrange(Self, String, Int32, Int32) -> Bytes raise RedisError
 pub async fn Client::hdel(Self, String, Array[String]) -> Int64 raise RedisError
 pub async fn Client::hexists(Self, String, String) -> Bool raise RedisError
+pub async fn Client::hexpire(Self, String, Int64, Array[String], mode? : String) -> Array[Int64] raise RedisError
 pub async fn Client::hget(Self, String, String) -> Bytes? raise RedisError
 pub async fn Client::hgetall(Self, String) -> Array[(String, String)] raise RedisError
 pub async fn Client::hincrby(Self, String, String, Int64) -> Int64 raise RedisError
@@ -267,12 +300,16 @@ pub async fn Client::hkeys(Self, String) -> Array[String] raise RedisError
 pub async fn Client::hlen(Self, String) -> Int64 raise RedisError
 pub async fn Client::hmget(Self, String, Array[String]) -> Array[Bytes?] raise RedisError
 pub async fn Client::hmset(Self, String, Array[(String, String)]) -> Unit raise RedisError
+pub async fn Client::hpersist(Self, String, Array[String]) -> Array[Int64] raise RedisError
+pub async fn Client::hpexpire(Self, String, Int64, Array[String], mode? : String) -> Array[Int64] raise RedisError
+pub async fn Client::hpttl(Self, String, Array[String]) -> Array[Int64] raise RedisError
 pub async fn Client::hrandfield(Self, String, count? : Int32) -> Array[String] raise RedisError
 pub async fn Client::hrandfield_values(Self, String, Int32) -> Array[(String, String)] raise RedisError
 pub async fn Client::hscan(Self, String, String, pattern? : String, count? : Int32) -> (String, Array[(String, String)]) raise RedisError
 pub async fn Client::hset(Self, String, Array[(String, String)]) -> Int64 raise RedisError
 pub async fn Client::hsetnx(Self, String, String, String) -> Bool raise RedisError
 pub async fn Client::hstrlen(Self, String, String) -> Int64 raise RedisError
+pub async fn Client::httl(Self, String, Array[String]) -> Array[Int64] raise RedisError
 pub async fn Client::hvals(Self, String) -> Array[String] raise RedisError
 pub async fn Client::incr(Self, String) -> Int64 raise RedisError
 pub async fn Client::incrby(Self, String, Int64) -> Int64 raise RedisError
@@ -304,12 +341,15 @@ pub async fn Client::json_toggle(Self, String, String) -> Array[Bool?] raise Red
 pub async fn Client::json_type(Self, String, path? : String) -> Array[String?] raise RedisError
 pub async fn Client::keys(Self, String) -> Array[String] raise RedisError
 pub async fn Client::lastsave(Self) -> Int64 raise RedisError
+pub async fn Client::lcs(Self, String, String, len_only? : Bool, idx? : Bool, minmatchlen? : Int32, withmatchlen? : Bool) -> @resp.RespValue raise RedisError
 pub async fn Client::lindex(Self, String, Int32) -> Bytes? raise RedisError
 pub async fn Client::linsert(Self, String, String, String, String) -> Int64 raise RedisError
 pub async fn Client::llen(Self, String) -> Int64 raise RedisError
 pub async fn Client::lmove(Self, String, String, String, String) -> Bytes? raise RedisError
+pub async fn Client::lmpop(Self, Array[String], right? : Bool, count? : Int32) -> (String, Array[Bytes])? raise RedisError
 pub async fn Client::lpop(Self, String) -> Bytes? raise RedisError
 pub async fn Client::lpopn(Self, String, Int32) -> Array[Bytes] raise RedisError
+pub async fn Client::lpos(Self, String, String, rank? : Int32, maxlen? : Int32) -> Int64? raise RedisError
 pub async fn Client::lpush(Self, String, Array[String]) -> Int64 raise RedisError
 pub async fn Client::lpushx(Self, String, Array[String]) -> Int64 raise RedisError
 pub async fn Client::lrange(Self, String, Int32, Int32) -> Array[Bytes] raise RedisError
@@ -367,12 +407,14 @@ pub async fn Client::setnx(Self, String, String) -> Bool raise RedisError
 pub async fn Client::setrange(Self, String, Int32, String) -> Int64 raise RedisError
 pub async fn Client::shutdown(Self, save? : Bool) -> Unit raise RedisError
 pub async fn Client::sinter(Self, Array[String]) -> Array[String] raise RedisError
+pub async fn Client::sintercard(Self, Array[String], limit? : Int32) -> Int64 raise RedisError
 pub async fn Client::sinterstore(Self, String, Array[String]) -> Int64 raise RedisError
 pub async fn Client::sismember(Self, String, String) -> Bool raise RedisError
 pub async fn Client::slowlog_get(Self, count? : Int32) -> Array[@resp.RespValue] raise RedisError
 pub async fn Client::slowlog_len(Self) -> Int64 raise RedisError
 pub async fn Client::slowlog_reset(Self) -> Unit raise RedisError
 pub async fn Client::smembers(Self, String) -> Array[String] raise RedisError
+pub async fn Client::smismember(Self, String, Array[String]) -> Array[Bool] raise RedisError
 pub async fn Client::smove(Self, String, String, String) -> Bool raise RedisError
 pub async fn Client::spop(Self, String) -> String? raise RedisError
 pub async fn Client::spopn(Self, String, Int32) -> Array[String] raise RedisError
@@ -442,11 +484,16 @@ pub async fn Client::unwatch(Self) -> Unit raise RedisError
 pub async fn Client::watch(Self, Array[String]) -> Unit raise RedisError
 pub async fn Client::xack(Self, String, String, Array[String]) -> Int64 raise RedisError
 pub async fn Client::xadd(Self, String, String, Array[(String, String)], maxlen? : Int64, approx? : Bool) -> String raise RedisError
+pub async fn Client::xautoclaim(Self, String, String, String, Int64, start? : String, count? : Int32, justid? : Bool) -> ClaimResult raise RedisError
+pub async fn Client::xclaim(Self, String, String, String, Int64, Array[String], idle? : Int64, time? : Int64, retrycount? : Int64, force? : Bool, justid? : Bool) -> Array[StreamEntry] raise RedisError
 pub async fn Client::xdel(Self, String, Array[String]) -> Int64 raise RedisError
 pub async fn Client::xgroup_create(Self, String, String, String, mkstream? : Bool) -> Unit raise RedisError
 pub async fn Client::xgroup_createconsumer(Self, String, String, String) -> Bool raise RedisError
 pub async fn Client::xgroup_delconsumer(Self, String, String, String) -> Int64 raise RedisError
 pub async fn Client::xgroup_destroy(Self, String, String) -> Bool raise RedisError
+pub async fn Client::xinfo_consumers(Self, String, String) -> Array[Info] raise RedisError
+pub async fn Client::xinfo_groups(Self, String) -> Array[Info] raise RedisError
+pub async fn Client::xinfo_stream(Self, String, full? : Bool, count? : Int32) -> Info raise RedisError
 pub async fn Client::xlen(Self, String) -> Int64 raise RedisError
 pub async fn Client::xpending(Self, String, String) -> PendingSummary raise RedisError
 pub async fn Client::xrange(Self, String, String, String, count? : Int32) -> Array[StreamEntry] raise RedisError
@@ -459,6 +506,7 @@ pub async fn Client::zcard(Self, String) -> Int64 raise RedisError
 pub async fn Client::zcount(Self, String, String, String) -> Int64 raise RedisError
 pub async fn Client::zincrby(Self, String, Double, String) -> Double raise RedisError
 pub async fn Client::zinterstore(Self, String, Array[String], weights? : Array[Double], aggregate? : String) -> Int64 raise RedisError
+pub async fn Client::zmpop(Self, Array[String], max? : Bool, count? : Int32) -> (String, Array[(String, Double)])? raise RedisError
 pub async fn Client::zmscore(Self, String, Array[String]) -> Array[Double?] raise RedisError
 pub async fn Client::zpopmax(Self, String, count? : Int32) -> Array[(String, Double)] raise RedisError
 pub async fn Client::zpopmin(Self, String, count? : Int32) -> Array[(String, Double)] raise RedisError
@@ -468,6 +516,7 @@ pub async fn Client::zrange(Self, String, Int32, Int32) -> Array[String] raise R
 pub async fn Client::zrange_scores(Self, String, Int32, Int32) -> Array[(String, Double)] raise RedisError
 pub async fn Client::zrangebyscore(Self, String, String, String, offset? : Int32, count? : Int32) -> Array[String] raise RedisError
 pub async fn Client::zrangebyscore_scores(Self, String, String, String, offset? : Int32, count? : Int32) -> Array[(String, Double)] raise RedisError
+pub async fn Client::zrangestore(Self, String, String, String, String, byscore? : Bool, bylex? : Bool, rev? : Bool, offset? : Int32, count? : Int32) -> Int64 raise RedisError
 pub async fn Client::zrank(Self, String, String) -> Int64? raise RedisError
 pub async fn Client::zrem(Self, String, Array[String]) -> Int64 raise RedisError
 pub async fn Client::zremrangebyrank(Self, String, Int32, Int32) -> Int64 raise RedisError
@@ -497,6 +546,8 @@ pub(all) struct ClientOptions {
   tracking : TrackingOptions
 }
 pub fn ClientOptions::at(String, Int32) -> Self
+#callsite(autofill(loc))
+pub fn ClientOptions::resolve(config? : Self, host? : String, port? : Int32, username? : String?, password? : String?, db? : Int32, protocol? : Protocol, connect_timeout? : Int64, read_timeout? : Int64, write_timeout? : Int64, pool? : PoolOptions, retry? : RetryOptions, tracking? : TrackingOptions, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 pub fn ClientOptions::with_auth(Self, String?, String?) -> Self
 pub fn ClientOptions::with_db(Self, Int32) -> Self
 
@@ -507,8 +558,18 @@ pub struct ClusterClient {
   dial : (async (String) -> &RedisConn raise RedisError)?
 }
 pub async fn ClusterClient::command(Self, Array[Bytes]) -> @resp.RespValue raise RedisError
+pub async fn ClusterClient::del_all(Self, Array[String]) -> Int64 raise RedisError
+pub async fn ClusterClient::mget_all(Self, Array[String]) -> Array[Bytes?] raise RedisError
+pub async fn ClusterClient::mset_all(Self, Array[(String, String)]) -> Unit raise RedisError
 pub fn ClusterClient::new(Array[(String, &RedisConn)], ClusterTopology, limit? : Int32, dial? : async (String) -> &RedisConn raise RedisError) -> Self
 pub fn ClusterClient::set_topology(Self, ClusterTopology) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ClusterShard {
+  ranges : Array[(Int32, Int32)]
+  primary : String
+  replicas : Array[String]
+}
 
 pub struct ClusterSlot {
   start : Int32
@@ -521,6 +582,7 @@ pub struct ClusterTopology {
   slots : Array[ClusterSlot]
 }
 pub fn ClusterTopology::assign(Self, Int32, String) -> Unit
+pub fn ClusterTopology::from_shards(Array[ClusterShard]) -> Self
 pub fn ClusterTopology::new(Array[ClusterSlot]) -> Self
 pub fn ClusterTopology::node_for_slot(Self, Int32) -> String?
 
@@ -708,6 +770,7 @@ pub(all) struct PivotRow {
   values : Array[Double?]
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) struct PoolOptions {
   max_idle : Int32
   max_active : Int32
@@ -715,7 +778,10 @@ pub(all) struct PoolOptions {
   idle_timeout : Int64
   health_check : Bool
 }
+#callsite(autofill(loc))
+pub fn PoolOptions::resolve(config? : Self, max_idle? : Int32, max_active? : Int32, min_idle? : Int32, idle_timeout? : Int64, health_check? : Bool, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Protocol {
   Resp2
   Resp3
@@ -731,6 +797,13 @@ pub(all) struct RangeOptions {
   align : String?
   bucket_timestamp : String?
   empty : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ReadPolicy {
+  Primary
+  PreferReplica
+  RandomReplica
 }
 
 #derive(Eq, @debug.Debug)
@@ -759,6 +832,7 @@ pub async fn RetryConn::execute_all(Self, Array[Array[Bytes]]) -> Array[@resp.Re
 pub fn RetryConn::new(&RedisConn, RetryOptions, dial? : async () -> &RedisConn raise RedisError, wait? : async (Int64) -> Unit noraise) -> Self
 pub impl RedisConn for RetryConn
 
+#derive(Eq, @debug.Debug)
 pub(all) struct RetryOptions {
   attempts : Int32
   base_delay : Int64
@@ -766,6 +840,8 @@ pub(all) struct RetryOptions {
   level : Int32
   jitter : Bool
 }
+#callsite(autofill(loc))
+pub fn RetryOptions::resolve(config? : Self, attempts? : Int32, base_delay? : Int64, max_delay? : Int64, level? : Int32, jitter? : Bool, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Sample {
@@ -878,6 +954,17 @@ pub struct SentinelClient {
 pub fn SentinelClient::new(Array[&RedisConn]) -> Self
 pub async fn SentinelClient::resolve(Self, String) -> String raise RedisError
 
+pub struct SentinelMaster {
+  name : String
+  sentinel : SentinelClient
+  mut current : String?
+}
+pub fn SentinelMaster::apply_switch(Self, String) -> Bool
+pub async fn SentinelMaster::connect_master(Self, async (String) -> &RedisConn raise RedisError) -> &RedisConn raise RedisError
+pub fn SentinelMaster::current_addr(Self) -> String?
+pub fn SentinelMaster::new(String, SentinelClient) -> Self
+pub async fn SentinelMaster::refresh(Self) -> String raise RedisError
+
 pub(all) struct Series {
   key : String
   labels : Array[(String, String)]
@@ -907,6 +994,13 @@ pub(all) struct Summarize {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) struct SwitchMaster {
+  name : String
+  old_addr : String
+  new_addr : String
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) enum TimeBound {
   Min
   Max
@@ -917,6 +1011,7 @@ pub fn TimeBound::not_equal(Self, Self) -> Bool
 pub fn TimeBound::text(Self) -> String
 pub fn TimeBound::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct TrackingOptions {
   enabled : Bool
   bcast : Bool
@@ -925,6 +1020,8 @@ pub(all) struct TrackingOptions {
   noloop : Bool
   redirect : Int64?
 }
+#callsite(autofill(loc))
+pub fn TrackingOptions::resolve(config? : Self, enabled? : Bool, bcast? : Bool, optin? : Bool, optout? : Bool, noloop? : Bool, redirect? : Int64?, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 
 pub(all) struct TsInfo {
   total_samples : Int64

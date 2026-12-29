@@ -1,0 +1,29 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonconsul/laws"
+
+// Values
+pub fn agent_effective_weight_non_negative(Int32) -> Int32
+
+pub fn blocking_advance_preserves_seen(Int32, Int32) -> Int32
+
+pub fn blocking_rollback_resets_to_zero(Int32, Int32) -> Int32
+
+pub fn blocking_zero_lifts_to_one(Int32, Int32) -> Int32
+
+pub fn monotonic_rev_never_decreases(Int32, Int32) -> Int32
+
+pub fn semaphore_holders_bounded_by_limit(Int32, Int32) -> Int32
+
+pub fn session_renew_strictly_before_ttl(Int32) -> Int32
+
+pub fn session_ttl_clamp_min_ten_seconds(Int32) -> Int32
+
+pub fn vivaldi_rtt_non_negative(Int32, Int32) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

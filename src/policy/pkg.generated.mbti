@@ -1,0 +1,119 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonsd/policy"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/moonsd",
+}
+
+// Values
+pub fn aggregate_health(ArrayView[HealthState]) -> HealthState
+
+pub let default_warning_scale : Double
+
+pub fn effective_weight(@moonsd.Endpoint, warning_scale? : Double) -> Int32
+
+pub fn endpoints_of_srv(ArrayView[SrvRecord], txt_meta? : ArrayView[String]) -> Array[@moonsd.Endpoint]
+
+pub fn filter_passing(ArrayView[@moonsd.Endpoint]) -> Array[@moonsd.Endpoint]
+
+pub fn filter_routable(ArrayView[@moonsd.Endpoint]) -> Array[@moonsd.Endpoint]
+
+pub let health_key : String
+
+pub fn health_of(@moonsd.Endpoint) -> HealthState
+
+pub fn locality_of(@moonsd.Endpoint) -> Locality
+
+pub fn parse_txt(ArrayView[String]) -> Map[String, String]
+
+pub let region_key : String
+
+pub fn route_locality(ArrayView[@moonsd.Endpoint], home~ : Locality, min_healthy_weight? : Int32) -> Array[@moonsd.Endpoint]
+
+pub fn set_health(@moonsd.Endpoint, HealthState) -> @moonsd.Endpoint
+
+pub fn sort_unique(ArrayView[@moonsd.Endpoint]) -> Array[@moonsd.Endpoint]
+
+pub fn subset_aperture(ArrayView[@moonsd.Endpoint], client_index~ : Int32, client_total~ : Int32, subset_size~ : Int32) -> Array[@moonsd.Endpoint]
+
+pub fn subset_consistent(ArrayView[@moonsd.Endpoint], client_key~ : StringView, subset_size~ : Int32) -> Array[@moonsd.Endpoint]
+
+pub let subzone_key : String
+
+pub fn with_locality(@moonsd.Endpoint, Locality) -> @moonsd.Endpoint
+
+pub let zone_key : String
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum HealthState {
+  Passing
+  Warning
+  Maintenance
+  Critical
+}
+pub fn HealthState::equal(Self, Self) -> Bool
+pub fn HealthState::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn HealthState::from_rank(Int32) -> Self
+pub fn HealthState::is_routable(Self) -> Bool
+pub fn HealthState::join(Self, Self) -> Self
+pub fn HealthState::meet(Self, Self) -> Self
+pub fn HealthState::not_equal(Self, Self) -> Bool
+pub fn HealthState::output(Self, &Logger) -> Unit
+pub fn HealthState::parse(StringView) -> Self
+pub fn HealthState::rank(Self) -> Int32
+pub fn HealthState::to_json(Self) -> @json.Json
+pub fn HealthState::to_repr(Self) -> @debug.Repr
+pub fn HealthState::to_string(Self) -> String
+pub impl Show for HealthState
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Locality {
+  region : String
+  zone : String
+  subzone : String
+}
+pub fn Locality::equal(Self, Self) -> Bool
+pub fn Locality::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Locality::new(region? : String, zone? : String, subzone? : String) -> Self
+pub fn Locality::not_equal(Self, Self) -> Bool
+pub fn Locality::same_region(Self, Self) -> Bool
+pub fn Locality::same_subzone(Self, Self) -> Bool
+pub fn Locality::same_zone(Self, Self) -> Bool
+pub fn Locality::to_json(Self) -> @json.Json
+pub fn Locality::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Selector {
+  labels : Map[String, String]
+  required_keys : Array[String]
+  min_version : String?
+}
+pub fn Selector::equal(Self, Self) -> Bool
+pub fn Selector::filter(Self, ArrayView[@moonsd.Endpoint]) -> Array[@moonsd.Endpoint]
+pub fn Selector::matches(Self, @moonsd.Endpoint) -> Bool
+pub fn Selector::new(labels? : Map[String, String], required_keys? : Array[String], min_version? : String) -> Self
+pub fn Selector::not_equal(Self, Self) -> Bool
+pub fn Selector::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct SrvRecord {
+  priority : Int32
+  weight : Int32
+  port : Int32
+  target : String
+}
+pub fn SrvRecord::equal(Self, Self) -> Bool
+pub fn SrvRecord::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SrvRecord::new(String, Int32, priority? : Int32, weight? : Int32) -> Self
+pub fn SrvRecord::not_equal(Self, Self) -> Bool
+pub fn SrvRecord::to_json(Self) -> @json.Json
+pub fn SrvRecord::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

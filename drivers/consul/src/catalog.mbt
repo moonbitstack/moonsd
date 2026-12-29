@@ -321,7 +321,11 @@ pub async fn Catalog::node(
   node : String,
   options~ : QueryOptions = default_query_options,
 ) -> (CatalogNode, QueryMeta) raise Refused {
-  let (json, meta) = self.client.do_get("/v1/catalog/node/" + node, options, []) catch {
+  let (json, meta) = self.client.do_get(
+    "/v1/catalog/node/" + url_encode(node),
+    options,
+    [],
+  ) catch {
     Refused::NotFound =>
       return (
         { node: node_of(@json.to_json(jobj())), services: None, },
@@ -353,16 +357,39 @@ pub async fn Catalog::services(
 }
 
 ///|
-/// The instances of `service` in this datacenter.
+/// The instances of `service` in this datacenter. Supports optional multi-tag
+/// intersection filtering (`tags`), service metadata filtering (`service_meta`)
+/// and central config merging (`merge_central_config`).
 pub async fn Catalog::service(
   self : Catalog,
   service : String,
+  tags? : Array[String],
+  service_meta? : Map[String, String],
+  merge_central_config~ : Bool = false,
   options~ : QueryOptions = default_query_options,
 ) -> (Array[CatalogService], QueryMeta) raise Refused {
+  let extra : Array[(String, String)] = []
+  match tags {
+    Some(ts) =>
+      for t in ts {
+        extra.push(("tag", t))
+      }
+    None => ()
+  }
+  match service_meta {
+    Some(mm) =>
+      for k, v in mm {
+        extra.push(("service-meta", k + ":" + v))
+      }
+    None => ()
+  }
+  if merge_central_config {
+    extra.push(("merge-central-config", "true"))
+  }
   let (json, meta) = self.client.do_get(
-    "/v1/catalog/service/" + service,
+    "/v1/catalog/service/" + url_encode(service),
     options,
-    [],
+    extra,
   ) catch {
     Refused::NotFound => return ([], empty_query_meta())
     e => raise e

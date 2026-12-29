@@ -26,23 +26,50 @@ pub(all) enum WatchKind {
 }
 
 ///|
+/// Official Consul blocking-query index transition rule:
+/// - If `seen < last`, the server index rolled back (e.g. snapshot restore), so
+///   reset to `0` to re-sync from scratch.
+/// - If `seen == 0`, lift to `1` to avoid hot-looping on non-blocking zeros.
+/// - Otherwise advance to `seen`.
+pub fn next_wait_index(last : UInt64, seen : UInt64) -> UInt64 {
+  if seen < last {
+    0UL
+  } else if seen == 0UL {
+    1UL
+  } else {
+    seen
+  }
+}
+
+///|
+/// Maintain a monotonic logical revision across Consul Raft snapshot rollbacks.
+pub fn monotonic_revision(prev : UInt64, seen : UInt64) -> UInt64 {
+  if seen > prev {
+    seen
+  } else {
+    prev + 1UL
+  }
+}
+
+///|
 fn watch_request(kind : WatchKind) -> (String, Array[(String, String)]) {
   match kind {
-    Key(key) => ("/v1/kv/" + key, [])
-    KeyPrefix(prefix) => ("/v1/kv/" + prefix, [("recurse", "")])
+    Key(key) => ("/v1/kv/" + url_encode_path(key), [])
+    KeyPrefix(prefix) =>
+      ("/v1/kv/" + url_encode_path(prefix), [("recurse", "")])
     Services => ("/v1/catalog/services", [])
     Nodes => ("/v1/catalog/nodes", [])
     Service(name, passing~) =>
       (
-        "/v1/health/service/" + name,
+        "/v1/health/service/" + url_encode(name),
         if passing {
           [("passing", "")]
         } else {
           []
         },
       )
-    Checks(name) => ("/v1/health/checks/" + name, [])
-    State(state) => ("/v1/health/state/" + state, [])
+    Checks(name) => ("/v1/health/checks/" + url_encode(name), [])
+    State(state) => ("/v1/health/state/" + url_encode(state), [])
     Event(name) => ("/v1/event/list", [("name", name)])
     ConnectRoots => ("/v1/agent/connect/ca/roots", [])
     ConnectLeaf(name) => ("/v1/agent/connect/ca/leaf/" + url_encode(name), [])

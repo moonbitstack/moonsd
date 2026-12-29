@@ -4,14 +4,19 @@ package "moonbitstack/moonsd"
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/json",
+  "moonbitstack/moonward",
 }
 
 // Values
+pub fn diff_endpoints(ArrayView[Endpoint], ArrayView[Endpoint]) -> ViewDiff
+
 pub async fn hold(&Registrar, String, Endpoint, ttl? : Int32, report? : (Error) -> Unit) -> Unit
 
 pub fn renew_after(Int32) -> Int32
 
 pub let retry : Int32
+
+pub fn should_panic(Int32, Int32, Double) -> Bool
 
 pub let ttl : Int32
 
@@ -24,11 +29,13 @@ pub(all) suberror Refused {
   Expired(Lease)
 }
 pub fn Refused::equal(Self, Self) -> Bool
+pub fn Refused::error_class(Self) -> @moonward.ErrorClass
 pub fn Refused::not_equal(Self, Self) -> Bool
 pub fn Refused::output(Self, &Logger) -> Unit
 pub fn Refused::to_repr(Self) -> @debug.Repr
 pub fn Refused::to_string(Self) -> String
 pub impl Show for Refused
+pub impl @moonward.ErrorClassified for Refused
 
 // Types and methods
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
@@ -71,12 +78,28 @@ pub fn Update::to_json(Self) -> @json.Json
 pub fn Update::to_repr(Self) -> @debug.Repr
 
 type View
+pub fn View::apply(Self, Update) -> Bool
+#alias("_[_]")
+pub fn View::at(Self, Int32) -> Endpoint
 pub fn View::endpoints(Self) -> Array[Endpoint]
 pub async fn View::follow(Self, &Discovery, String, retry? : Int32, report? : (Error) -> Unit) -> Unit
+pub fn View::in_panic(Self) -> Bool
 pub fn View::is_empty(Self) -> Bool
+pub fn View::iter(Self) -> Iter[Endpoint]
 pub fn View::len(Self) -> Int32
-pub fn View::new() -> Self
+pub fn View::new(panic_threshold? : Double, on_diff? : (ViewDiff) -> Unit, on_panic? : (Int32, Int32) -> Unit) -> Self
 pub fn View::revision(Self) -> Int64
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ViewDiff {
+  added : Array[Endpoint]
+  updated : Array[Endpoint]
+  removed : Array[Endpoint]
+}
+pub fn ViewDiff::equal(Self, Self) -> Bool
+pub fn ViewDiff::is_empty(Self) -> Bool
+pub fn ViewDiff::not_equal(Self, Self) -> Bool
+pub fn ViewDiff::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

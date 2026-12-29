@@ -1,0 +1,32 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonsd/lease"
+
+import {
+  "moonbitstack/moonsd",
+  "moonbitstack/moonsd/view",
+}
+
+// Values
+pub async fn hold(&@moonsd.Registrar, String, @moonsd.Endpoint, ttl? : Int32, report? : (Error) -> Unit) -> Unit
+
+pub async fn hold_with(&@moonsd.Registrar, String, @moonsd.Endpoint, config? : @view.HoldConfig, report? : (Error) -> Unit) -> Unit
+
+pub fn renew_after(Int32) -> Int32
+
+pub fn renew_after_ratio(Int32, Double) -> Int32
+
+pub async fn[T] with_lease(&@moonsd.Registrar, String, @moonsd.Endpoint, ttl? : Int32, drain_ms? : Int32, report? : (Error) -> Unit, async (LeaseHold) -> T) -> T
+
+// Errors
+
+// Types and methods
+type LeaseHold
+pub async fn LeaseHold::acquire(&@moonsd.Registrar, String, @moonsd.Endpoint, ttl? : Int32) -> Self
+pub async fn LeaseHold::deregister(Self) -> Unit
+pub fn LeaseHold::is_draining(Self) -> Bool
+pub fn LeaseHold::lease(Self) -> @moonsd.Lease
+pub async fn LeaseHold::mark_draining(Self, drain_ms? : Int32) -> Unit
+
+// Type aliases
+
+// Traits

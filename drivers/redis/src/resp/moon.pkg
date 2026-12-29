@@ -5,6 +5,9 @@
 // decodes to.
 // Protocol: https://redis.io/docs/reference/protocol-spec
 import {
+  "moonbitstack/moonknob",
+  "moonbitstack/moonward",
+  "moonbitlang/core/buffer",
   "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/double",
   "moonbitlang/core/string",

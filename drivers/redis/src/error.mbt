@@ -24,6 +24,33 @@ pub extend RedisError with Debug::{to_repr}
 pub extend RedisError with Eq::{not_equal, equal}
 
 ///|
+/// Classify a `RedisError` for `@moonward`: syntax/type/ACL errors are `Refused`,
+/// capacity/overload/busy replies are `Exceeded`, and transport/protocol faults are
+/// `Broken`.
+pub fn RedisError::error_class(self : RedisError) -> @moonward.ErrorClass {
+  match self {
+    Connection(_) | Closed | Protocol(_) => @moonward.Broken
+    Aborted => @moonward.Exceeded
+    Reply(msg) =>
+      if msg.has_prefix("OOM") ||
+        msg.has_prefix("BUSY") ||
+        msg.has_prefix("TRYAGAIN") ||
+        msg.has_prefix("LOADING") ||
+        msg.has_prefix("CLUSTERDOWN") ||
+        msg.has_prefix("MASTERDOWN") {
+        @moonward.Exceeded
+      } else {
+        @moonward.Refused
+      }
+  }
+}
+
+///|
+pub impl @moonward.ErrorClassified for RedisError with fn error_class(self) {
+  self.error_class()
+}
+
+///|
 /// The client's reply when a command returns a redis error value, or `Protocol` when the
 /// reply is not an error value at all but also not the shape the command expected.
 pub fn reply_error(reply : @resp.RespValue) -> RedisError {

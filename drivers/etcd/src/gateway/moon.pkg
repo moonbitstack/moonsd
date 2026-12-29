@@ -1,0 +1,6 @@
+// Sans-I/O HTTP/JSON gRPC-Gateway codecs for the etcd v3 API.
+import {
+  "moonbitstack/moonjson",
+  "moonbitstack/moonproto/wire" @proto,
+  "moonbitstack/moonbase/base64",
+}

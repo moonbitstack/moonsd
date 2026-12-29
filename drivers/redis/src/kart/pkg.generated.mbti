@@ -1,0 +1,55 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonredis/kart"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonkart",
+  "moonbitstack/moonredis",
+  "moonbitstack/moonredis/resp",
+}
+
+// Values
+pub fn dispatch_pushes(Array[@resp.RespValue], &InvalidationSink) -> Int32
+
+pub fn parse_invalidation(@resp.RespValue) -> Invalidation?
+
+pub fn tracking_args(@moonredis.TrackingOptions, prefixes? : Array[String]) -> Array[Bytes]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Invalidation {
+  Keys(Array[String])
+  FlushAll
+}
+
+pub struct KartSink {
+  cache : @moonkart.Cache[String, Bytes]
+}
+pub fn KartSink::invalidate(Self, String) -> Unit
+pub fn KartSink::invalidate_all(Self) -> Unit
+pub fn KartSink::new(@moonkart.Cache[String, Bytes]) -> Self
+pub impl InvalidationSink for KartSink
+
+pub struct TrackingClient {
+  client : @moonredis.Client
+  cache : @moonkart.Cache[String, Bytes]
+  sink : KartSink
+  take_pushes : () -> Array[@resp.RespValue]
+}
+pub fn TrackingClient::apply_push(Self, @resp.RespValue) -> Int32
+pub async fn TrackingClient::del(Self, Array[String]) -> Int64 raise @moonredis.RedisError
+pub async fn TrackingClient::enable(Self, @moonredis.TrackingOptions, prefixes? : Array[String]) -> Unit raise @moonredis.RedisError
+pub async fn TrackingClient::get(Self, String) -> Bytes? raise @moonredis.RedisError
+pub fn TrackingClient::new(@moonredis.Client, @moonkart.Cache[String, Bytes], take_pushes? : () -> Array[@resp.RespValue]) -> Self
+pub async fn TrackingClient::set(Self, String, String, ex? : Int64, px? : Int64) -> Unit raise @moonredis.RedisError
+pub fn TrackingClient::sync(Self) -> Int32
+
+// Type aliases
+
+// Traits
+pub(open) trait InvalidationSink {
+  fn invalidate(Self, String) -> Unit
+  fn invalidate_all(Self) -> Unit
+}

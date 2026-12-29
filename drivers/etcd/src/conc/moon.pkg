@@ -1,0 +1,12 @@
+// moonetcd/conc: client-side distributed coordination primitives — a
+// lease-backed `Session`, fenced `Mutex`, herd-free `RwLock`, `Election` with
+// `observe`, and optimistic `Stm` transactions.
+//
+// Native only: it builds on the native client transport.
+supported_targets = "native"
+
+import {
+  "moonbitstack/moonetcd",
+  "moonbitstack/moonetcd/client",
+  "moonbitlang/async",
+}

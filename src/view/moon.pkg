@@ -1,0 +1,12 @@
+import {
+  "moonbitstack/moonsd",
+  "moonbitstack/moonsd/policy",
+  "moonbitstack/moonknob",
+  "moonbitlang/async",
+}
+
+import {
+  "moonbitstack/moonsd",
+  "moonbitstack/moonsd/view",
+  "moonbitstack/moonsd/policy",
+} for "test"

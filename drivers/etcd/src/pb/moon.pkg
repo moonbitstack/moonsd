@@ -1,0 +1,4 @@
+// Sans-I/O protobuf message codecs for the etcd v3 API.
+import {
+  "moonbitstack/moonproto/wire" @proto,
+}

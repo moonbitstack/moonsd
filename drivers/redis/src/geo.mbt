@@ -151,3 +151,62 @@ pub async fn Client::geosearch(
   let items = expect_array(self.command(args))
   items.map(x => @utf8.decode_lossy(expect_bytes(x).unwrap()))
 }
+
+///|
+/// `GEOSEARCHSTORE dst src ... [STOREDIST]`: store the result of a `GEOSEARCH` in `dst`,
+/// returning the number of stored elements.
+pub async fn Client::geosearchstore(
+  self : Client,
+  destination : String,
+  source : String,
+  from_member? : String,
+  longitude? : Double,
+  latitude? : Double,
+  radius? : Double,
+  width? : Double,
+  height? : Double,
+  unit~ : String = "m",
+  count? : Int32,
+  asc? : Bool,
+  desc? : Bool,
+  storedist? : Bool,
+) -> Int64 raise RedisError {
+  let args : Array[Bytes] = [
+    b"GEOSEARCHSTORE",
+    arg_string(destination),
+    arg_string(source),
+  ]
+  push_some(args, b"FROMMEMBER", from_member.map(arg_string))
+  match (longitude, latitude) {
+    (Some(lon), Some(lat)) => {
+      args.push(b"FROMLONLAT")
+      args.push(arg_double(lon))
+      args.push(arg_double(lat))
+    }
+    _ => ()
+  }
+  match (radius, width, height) {
+    (Some(r), _, _) => {
+      args.push(b"BYRADIUS")
+      args.push(arg_double(r))
+    }
+    (_, Some(w), Some(h)) => {
+      args.push(b"BYBOX")
+      args.push(arg_double(w))
+      args.push(arg_double(h))
+    }
+    _ => ()
+  }
+  args.push(arg_string(unit))
+  push_some(args, b"COUNT", count.map(arg_int))
+  if asc.unwrap_or(false) {
+    args.push(b"ASC")
+  }
+  if desc.unwrap_or(false) {
+    args.push(b"DESC")
+  }
+  if storedist.unwrap_or(false) {
+    args.push(b"STOREDIST")
+  }
+  expect_int64(self.command(args))
+}

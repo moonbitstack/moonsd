@@ -1,0 +1,18 @@
+import {
+  "moonbitstack/moonsd",
+}
+
+import {
+  "moonbitstack/moonsd",
+  "moonbitstack/moonsd/resolve",
+  "moonbitstack/moonsd/memory",
+  "moonbitlang/async",
+} for "test"
+
+// Work around upstream moonc v1.0.0-rc3 + moonbitlang/async@0.22.11 wasm-gc scheduler global type mismatch.
+
+warnings = "-unused_package"
+
+options(
+  targets: { "resolve_test.mbt": [ "native", "wasm", "js" ] },
+)
