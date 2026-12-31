@@ -1,6 +1,6 @@
 name = "moonbitstack/moonredis"
 
-version = "0.5.0"
+version = "0.5.1"
 
 readme = "README.md"
 
@@ -47,14 +47,14 @@ description = "A Redis client for MoonBit: RESP2 and RESP3, pipelines, transacti
 source = "src"
 
 import {
-  "moonbitstack/moondate@0.6.0",
-  "moonbitstack/moonjson@0.8.0",
-  "moonbitstack/moonkart@0.5.0",
-  "moonbitstack/moonknob@0.5.0",
-  "moonbitstack/moonsd@0.4.0",
-  "moonbitstack/moonnet@0.7.0",
-  "moonbitstack/moontls@0.13.0",
-  "moonbitstack/moonward@0.5.0",
+  "moonbitstack/moondate@0.6.1",
+  "moonbitstack/moonjson@0.8.1",
+  "moonbitstack/moonkart@0.5.1",
+  "moonbitstack/moonknob@0.5.1",
+  "moonbitstack/moonsd@0.4.1",
+  "moonbitstack/moonnet@0.7.1",
+  "moonbitstack/moontls@0.13.1",
+  "moonbitstack/moonward@0.5.1",
   "moonbitlang/async@0.22.11",
-  "moonbitstack/moonpool@0.7.0",
+  "moonbitstack/moonpool@0.7.1",
 }
